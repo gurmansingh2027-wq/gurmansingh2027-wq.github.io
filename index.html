@@ -22,7 +22,7 @@
 <meta name="color-scheme" content="only light">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
-<script>var lost=0;document.documentElement.className='js locked';try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>var lost=0;document.documentElement.className='js locked'+(/SamsungBrowser|MiuiBrowser|HeyTapBrowser|VivoBrowser|HuaweiBrowser|UCBrowser|OPR\//.test(navigator.userAgent)?' repaints':'');try{history.scrollRestoration='manual'}catch(e){}</script>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -145,7 +145,7 @@ canvas:focus-visible{outline-offset:-3px;outline-color:var(--paper);box-shadow:n
 @media (max-width:379px){#dock>*{font-size:14.5px}#book{width:118px}#go .t{gap:7px}#go .t::after{width:7px;height:7px}}
 @media (max-width:319px){#go .t::after{display:none}}
 @media (max-width:339px){#dock{gap:6px}#dock>*{font-size:13px}#dock #chap{width:46px;height:46px}#book{width:102px}}
-@media (max-width:269px){.js:not([data-w=contact]) #dock{flex-wrap:wrap;gap:4px 6px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.js:not([data-w=contact]) #dock #go{order:-1;flex:1 0 100%;height:34px}.js:not([data-w=contact]) #dock #chap{width:40px;height:40px}.js:not([data-w=contact]) #dock #book{flex:1 1 0;width:auto;height:40px}}
+@media (max-width:293px){.js:not([data-w=contact]) #dock{flex-wrap:wrap;gap:4px 6px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.js:not([data-w=contact]) #dock #go{order:-1;flex:1 0 100%;height:34px}.js:not([data-w=contact]) #dock #chap{width:40px;height:40px}.js:not([data-w=contact]) #dock #book{flex:1 1 0;width:auto;height:40px}}
 
 #sheet:not([open]){display:none}
 #sheet{position:fixed;z-index:6;inset:auto 0 0 0;left:0;right:0;bottom:0;top:auto;width:100%;max-width:none;max-height:90vh;max-height:90svh;margin:0;padding:10px var(--pad) max(26px,env(safe-area-inset-bottom));border:0;border-radius:22px 22px 0 0;background:var(--ink);color:var(--paper);overflow:auto;overscroll-behavior:contain}
@@ -313,6 +313,7 @@ html:not(.js) #ather .blk{display:block;margin:0 0 4px;padding:0;border:0;backgr
 html:not(.js) #wins .cue{display:none}
 .js #wins .cue{position:absolute;left:0;top:calc(100% + 4px);min-height:44px;padding:0 14px;border:2px solid #E9B44C;border-radius:0;background:#A3283F;color:#FFF9EA;font-size:15px;font-weight:600;opacity:0;pointer-events:none!important}
 .js #wins .cue:focus-visible{opacity:1;outline-color:#FFF1CF}
+@media (max-width:293px){.js:not(.wide) #wins :is([data-b=won] .line,[data-b=won] .note,[data-b=wonme] .line){max-width:calc(100vw - 86px)}.js:not(.wide) #wins [data-b=wonme] .line{font-size:18px}.js:not(.wide) #wins [data-b=won] .note{font-size:12.5px}}
 
 .js #ai-builds .beat{right:auto;width:-webkit-fit-content;width:fit-content;max-width:calc(100% - 2*var(--pad));padding:10px 14px 11px;background:#fff;border:solid #15130F;border-width:3px 4px 5px 3px;color:#15130F;transform:translateY(-14px) rotate(-2.5deg) scale(.94);transform-origin:20% 0}
 .js #ai-builds .beat.on{transform:none;transition:opacity .12s .1s,transform .45s .1s cubic-bezier(.2,1.1,.3,1.5)}
@@ -534,8 +535,16 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 @media (max-width:619px){.js.short[data-w=contact] #dock #go{width:132px}.js.short[data-w=contact] #dock #book{width:152px}}
 @media (min-width:600px){.js:not(.wide)[data-w=contact] #dock #go,.js:not(.wide)[data-w=contact] #dock #book{font-size:21px}.js:not(.wide)[data-w=contact] #dock #book{font-size:24px}}
 @media (max-width:339px){.js[data-w=contact] #dock #chap{margin-right:-6px}.js[data-w=contact] #dock #go{font-size:15.5px}.js[data-w=contact] #dock #book{font-size:18px}}
+@media (max-width:319px){.js:not(.wide) #contact .wa:has(svg) .ow{font-size:0}}
 @media (max-width:269px){.js[data-w=contact] #dock #go{font-size:13px}.js[data-w=contact] #dock #book{font-size:14.5px}.js:not(.wide) #contact .wa:has(svg){width:44px;padding:0;gap:0;font-size:0}.js:not(.wide) #contact .wa svg{margin:0}}
+@media (max-width:214px){.js[data-w=contact] #dock #go{font-size:11px}.js[data-w=contact] #dock #book{font-size:12.5px}}
 
+.js.repaints{--ink-again:brightness(0) invert(.07);--paper-again:brightness(0) invert(.95)}
+.js.repaints :is(#say p:not(.po),#ather .beat:not(.dusk)>:is(.why,.note:not(.inbar)),#ather .beat:not(.dusk)>.line>:is(.up,.dn,.who),#ather [data-b=ksum]:not(.dusk)>.line,#ather [data-b=k5] .plan>p,#contact .beat>:is(.line,.job,.note),#contact .end-links a:not(.wa)),.js.repaints.gm-lit #game :is(.line,.gm-end,.gm-again),.js.repaints[data-w=wins] #go .t{filter:var(--ink-again)}
+.js.repaints #chap .bars,.js.repaints #sheet .x::before,.js.repaints #sheet .x::after,.js.repaints:is([data-w=ather],[data-w=contact]) #go .t::after{filter:var(--paper-again)}
+.js.repaints[data-w=wins] #go,.js.repaints #ather [data-b=k5] .plan{background:none;isolation:isolate}
+.js.repaints[data-w=wins] #go::before,.js.repaints #ather [data-b=k5] .plan::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#000;filter:brightness(0) invert(.64) sepia(1) saturate(2.8) hue-rotate(2deg)}
+.js.repaints #ather [data-b=k5] .plan::after{filter:brightness(0) invert(.61) sepia(1) saturate(3.7) hue-rotate(-8deg) brightness(.95)}
 </style>
 </head>
 <body>
@@ -590,7 +599,7 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 </section>
 
 <section id="ai-builds"><h2 class="ch">AI builds</h2>
-<article class="beat" data-b="b1" data-told="a comic page. Gurman tells his story into a microphone, and his speech bubble is a picture of him that keeps changing: a hero, a detective, a blueprint, a computer game, a painted truck. It is the same face each time."><h3 class="line">I built comicworld.me. Tell it a story, AI&nbsp;draws&nbsp;it.</h3><p class="note">14 art styles. The same face in every panel. These samples were drawn for this page.</p><a class="go" href="https://comicworld.me" target="_blank" rel="noopener" data-big>Make a comic</a></article>
+<article class="beat" data-b="b1" data-told="a comic page. Gurman tells his story into a microphone, and his speech bubble is a picture of him that keeps changing: a hero, a detective, a blueprint, a computer game, a painted truck. It is the same face each time."><h3 class="line">I built comicworld.me. Tell&nbsp;it&nbsp;a&nbsp;story, AI&nbsp;draws&nbsp;it.</h3><p class="note">14 art styles. The same face in every panel. These samples were drawn for this page.</p><a class="go" href="https://comicworld.me" target="_blank" rel="noopener" data-big>Make a comic</a></article>
 <article class="beat" data-b="b2" data-told="Gurman holds a stopwatch behind a board with the numbers 1 to 9, out of order. Press them from 1 to 9. If nobody does, a hand shows how."><h3 class="line">I built a gym for the mind. <span class="try">Tap 1 to 9, fast.</span></h3><p class="note">Drills for attention and memory, made with AI.</p><p class="sr" id="bd-say" role="status"></p><a class="go" href="https://mind-gym-cognitive-fitness.ai.studio" target="_blank" rel="noopener" data-big>Try Mind Gym</a></article>
 <article class="beat" data-b="b3" data-told="a big black telephone rings, and an orange customer picks it up. In its middle sits a yellow key that says CALL."><h3 class="line">I built an AI agent. It can phone you about my work.</h3><p class="note">Made on Bolna.</p><a class="go" href="https://gurman-singh-portfolio.ai.studio/#voice-agent" target="_blank" rel="noopener" data-sheet="m-call" aria-haspopup="dialog" data-big>Call my agent</a></article>
 <article class="beat" data-b="b4" data-told="an orange customer runs up to a desk with an empty chair behind it, and hands in a loan form. The clock on the wall goes round once, a stamp on a spring comes down, and the form flies back to him with a tick on it. He jumps for joy."><h3 class="line">A loan desk that answers in about 15 seconds.</h3><p class="note">An automation, tested on dummy applications.</p><a class="go" href="https://youtu.be/8JjuhnsN41U" target="_blank" rel="noopener" data-big>Watch it work</a></article>
@@ -628,7 +637,7 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 <li><a href="#ai-builds">A loan desk that answers in about 15 seconds.</a></li>
 </ul>
 <p class="sr">Worked for: Epsilon, Publicis Groupe, Ather, CEAT, SlydS, Happay, ClickPost, Ambee, StanceBeam, TyresNmore, The Children’s Place and Gymboree.</p>
-<p class="end-links"><a class="wa" href="https://wa.me/?text=Have%20a%20look%20at%20Gurman%20Singh%27s%20portfolio.%20He%20does%20growth%20and%20marketing%20with%20AI%3A%20https%3A%2F%2Fgurmansingh2027-wq.github.io%2F" target="_blank" rel="noopener">Share on WhatsApp</a><a href="https://www.linkedin.com/in/gurman-d-singh/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:gurman.singh2027@mastersunion.org">Email</a><a href="simple.html">Simple version</a></p>
+<p class="end-links"><a class="wa" href="https://wa.me/?text=Have%20a%20look%20at%20Gurman%20Singh%27s%20portfolio.%20He%20does%20growth%20and%20marketing%20with%20AI%3A%20https%3A%2F%2Fgurmansingh2027-wq.github.io%2F" target="_blank" rel="noopener"><span>Share<span class="ow"> on WhatsApp</span></span></a><a href="https://www.linkedin.com/in/gurman-d-singh/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:gurman.singh2027@mastersunion.org">Email</a><a href="simple.html">Simple version</a></p>
 <p class="sr">That’s all folks!</p>
 <a class="go" href="cv/Gurman-Singh-CV.pdf" target="_blank" rel="noopener">Get my CV</a>
 <a class="end-book" href="https://calendar.app.google/vGSEkmwfcgGWtxW98" target="_blank" rel="noopener">Book a call</a></article></section>
