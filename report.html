@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A growth plan for Ather, by Gurman Singh</title>
+<meta name="description" content="A growth plan for Ather Energy, worked out alone by Gurman Singh. Independent work, not official Ather work.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C1F16">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Sans;src:url(fonts/sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Sans;src:url(fonts/sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--pad:16px}
+*{box-sizing:border-box}
+html{background:#0C1F16;color:#F4F0E6;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 17px/1.5 Sans,system-ui,sans-serif;padding-bottom:110px}
+h1,h2{font-family:Bricolage,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;text-wrap:balance;margin:0}
+header{padding:calc(24px + env(safe-area-inset-top)) var(--pad) 22px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,9.4vw,76px);line-height:1}
+header p{margin:14px 0 0;max-width:34em;text-wrap:balance}
+.lab{color:#A9C3B4;font-size:15px}
+nav{position:sticky;top:0;z-index:2;background:#0C1F16;display:flex;gap:8px;overflow-x:auto;padding:10px var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:#1B3A2A;color:#F4F0E6;text-decoration:none;font-weight:600;font-size:15px}
+main{max-width:1240px;margin:0 auto;padding:0}
+h2{font-size:clamp(26px,6.6vw,44px);line-height:1.06;padding:44px var(--pad) 14px;color:#3DDC84}
+.s{display:block;width:100%;margin:0 0 6px;padding:0;border:0;background:#17301F;cursor:zoom-in}
+.s img{display:block;width:100%;height:auto}
+.note{margin:0 var(--pad);padding:16px 0 12px;font-weight:600;font-size:16px;line-height:1.35;text-wrap:balance}
+.note+.s{scroll-margin-top:62px}
+.end{padding:44px var(--pad) 30px}
+.end p{margin:12px 0 0}
+#bar{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;gap:8px;padding:14px var(--pad) max(16px,env(safe-area-inset-bottom));background:linear-gradient(rgba(12,31,22,0),#0C1F16 46%)}
+#bar a{display:flex;align-items:center;justify-content:center;flex:1 1 0;height:52px;border-radius:99px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+#bar .b{background:#F4F0E6;color:#15130F}
+#bar .c{background:#FF4A1C;color:#15130F}
+a:focus-visible,button:focus-visible{outline:3px solid #F4F0E6;outline-offset:3px}
+.s:focus-visible{outline-offset:-3px}
+#big{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
+#big::backdrop{background:#000}
+#strip{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#strip::-webkit-scrollbar{display:none}
+#strip div{height:100%;padding-top:56px;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#strip img{display:block;flex:none;width:min(100vw,calc((100vh - 72px)*16/9));width:min(100vw,calc((100dvh - 72px)*16/9));height:auto}
+@media (orientation:portrait) and (max-width:820px){#strip img{width:min(calc(100vh - 72px),calc(100vw*16/9));width:min(calc(100dvh - 72px),calc(100vw*16/9));transform:rotate(90deg)}}
+#shut{position:absolute;z-index:1;left:10px;top:max(8px,env(safe-area-inset-top));width:48px;height:48px;border:0;border-radius:50%;background:#2B2B2B;color:#fff;font:600 26px/1 Sans,system-ui,sans-serif;cursor:pointer}
+#nth{position:absolute;right:16px;top:max(20px,calc(env(safe-area-inset-top) + 12px));font-weight:600;font-size:15px;margin:0}
+.locked{overflow:hidden}
+@media (min-width:760px){:root{--pad:32px}.note{padding:6px 0 12px}.note+.s{scroll-margin-top:34px}.s{width:calc(100% - 64px);margin:0 auto 18px;border-radius:14px;overflow:hidden}#bar{justify-content:flex-end}#bar a{flex:none;padding:0 28px}}
+@media (min-width:1300px){.s{width:100%}.note{margin-left:0;margin-right:0}header,h2,.end{padding-left:0;padding-right:0}nav,#bar{padding-left:calc((100% - 1240px)/2);padding-right:calc((100% - 1240px)/2)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1>My growth plan for Ather</h1>
+<p>60 of my 62 slides, worked out on my own, December 2026. Tap one to see it full size.</p>
+<p class="lab">Independent work, not official Ather work. The numbers are my rough sizing, not a forecast.</p>
+</header>
+<nav aria-label="Parts of the report"><a href="#sizing">The 42,000</a><a href="#towns">Small towns</a><a href="#price">Price</a><a href="#riders">Delivery riders</a><a href="#sum">The whole plan</a><a href="#working">The working</a></nav>
+<main>
+<button class="s" id="s1"><img src="report/01.webp" width="1600" height="900" alt="Slide 1: Where Ather’s next 42,000 customers a month come from." fetchpriority=high></button>
+<button class="s" id="s2"><img src="report/02.webp" width="1600" height="900" alt="Slide 2: I’m Gurman. I grow sales by finding a business’s next group of buyers." loading=lazy decoding=async></button>
+<h2 id="buyers">Who still buys petrol</h2>
+<button class="s" id="s3"><img src="report/03.webp" width="1600" height="900" alt="Slide 3: 1 in 4 new scooters sold in India is electric." loading=lazy decoding=async></button>
+<button class="s" id="s4"><img src="report/04.webp" width="1600" height="900" alt="Slide 4: The next customers are the four groups still on petrol." loading=lazy decoding=async></button>
+<button class="s" id="s5"><img src="report/05.webp" width="1600" height="900" alt="Slide 5: Abroad, three things made riders switch." loading=lazy decoding=async></button>
+<button class="s" id="s6"><img src="report/06.webp" width="1600" height="900" alt="Slide 6: Outside the cities, electric is about half as common." loading=lazy decoding=async></button>
+<button class="s" id="s7"><img src="report/07.webp" width="1600" height="900" alt="Slide 7: In the North and East, 93 of 100 buyers still choose petrol." loading=lazy decoding=async></button>
+<button class="s" id="s8"><img src="report/08.webp" width="1600" height="900" alt="Slide 8: They want a tough, good-looking scooter on a loan." loading=lazy decoding=async></button>
+<button class="s" id="s9"><img src="report/09.webp" width="1600" height="900" alt="Slide 9: The extra ₹10,000 for electric comes back in six months." loading=lazy decoding=async></button>
+<button class="s" id="s10"><img src="report/10.webp" width="1600" height="900" alt="Slide 10: Nearly half of delivery riders would switch to electric." loading=lazy decoding=async></button>
+<button class="s" id="s11"><img src="report/11.webp" width="1600" height="900" alt="Slide 11: One rupee in five goes on petrol and upkeep." loading=lazy decoding=async></button>
+<button class="s" id="s12"><img src="report/12.webp" width="1600" height="900" alt="Slide 12: They do two jobs, and each needs its own bike." loading=lazy decoding=async></button>
+<button class="s" id="s13"><img src="report/13.webp" width="1600" height="900" alt="Slide 13: Most Indians buy motorcycles, and almost all still run on petrol." loading=lazy decoding=async></button>
+<h2 id="sizing">Why 42,000</h2>
+<button class="s" id="s14"><img src="report/14.webp" width="1600" height="900" alt="Slide 14: Ather is growing, but its rivals are growing faster." loading=lazy decoding=async></button>
+<button class="s" id="s15"><img src="report/15.webp" width="1600" height="900" alt="Slide 15: By September 2027 Ather will have room for 42,000 more customers a month." loading=lazy decoding=async></button>
+<button class="s" id="s16"><img src="report/16.webp" width="1600" height="900" alt="Slide 16: Short of scooters today, short of buyers by late 2027." loading=lazy decoding=async></button>
+<button class="s" id="s17"><img src="report/17.webp" width="1600" height="900" alt="Slide 17: Ather’s factories will be ready before its stores." loading=lazy decoding=async></button>
+<button class="s" id="s18"><img src="report/18.webp" width="1600" height="900" alt="Slide 18: Filling the gap is worth about ₹5,000 crore a year." loading=lazy decoding=async></button>
+<button class="s" id="s19"><img src="report/19.webp" width="1600" height="900" alt="Slide 19: VinFast sells 95,000 a month from about 750 stores." loading=lazy decoding=async></button>
+<button class="s" id="s20"><img src="report/20.webp" width="1600" height="900" alt="Slide 20: Three groups of buyers can fill the 42,000 together." loading=lazy decoding=async></button>
+<h2 id="towns">Small towns: 28,400</h2>
+<button class="s" id="s21"><img src="report/21.webp" width="1600" height="900" alt="Slide 21: Play 1 of 4: Small-town buyers." loading=lazy decoding=async></button>
+<button class="s" id="s22"><img src="report/22.webp" width="1600" height="900" alt="Slide 22: A new store takes up to a year to make money." loading=lazy decoding=async></button>
+<button class="s" id="s23"><img src="report/23.webp" width="1600" height="900" alt="Slide 23: Where Ather opens stores, customers follow." loading=lazy decoding=async></button>
+<button class="s" id="s24"><img src="report/24.webp" width="1600" height="900" alt="Slide 24: In rural India, TVS plus Bajaj outsell Ather four to one." loading=lazy decoding=async></button>
+<button class="s" id="s25"><img src="report/25.webp" width="1600" height="900" alt="Slide 25: China’s Yadea sells about 34 a month per store." loading=lazy decoding=async></button>
+<button class="s" id="s26"><img src="report/26.webp" width="1600" height="900" alt="Slide 26: Open every new store with buyers already waiting." loading=lazy decoding=async></button>
+<h2 id="price">Price first: 5,300</h2>
+<button class="s" id="s27"><img src="report/27.webp" width="1600" height="900" alt="Slide 27: Play 2 of 4: Price-first buyers." loading=lazy decoding=async></button>
+<button class="s" id="s28"><img src="report/28.webp" width="1600" height="900" alt="Slide 28: The Konarc costs ₹24,000 more than an Activa." loading=lazy decoding=async></button>
+<button class="s" id="s29"><img src="report/29.webp" width="1600" height="900" alt="Slide 29: Of Honda’s 31.6 lakh scooters, almost none are electric." loading=lazy decoding=async></button>
+<button class="s" id="s30"><img src="report/30.webp" width="1600" height="900" alt="Slide 30: Konarc costs more to buy, but less every month." loading=lazy decoding=async></button>
+<button class="s" id="s31"><img src="report/31.webp" width="1600" height="900" alt="Slide 31: The Konarc already matches its electric rivals on price." loading=lazy decoding=async></button>
+<button class="s" id="s32"><img src="report/32.webp" width="1600" height="900" alt="Slide 32: VinFast does the whole exchange in one visit." loading=lazy decoding=async></button>
+<button class="s" id="s33"><img src="report/33.webp" width="1600" height="900" alt="Slide 33: Put the monthly bill on the price tag." loading=lazy decoding=async></button>
+<h2 id="riders">Delivery riders: 8,300</h2>
+<button class="s" id="s34"><img src="report/34.webp" width="1600" height="900" alt="Slide 34: Play 3 of 4: Delivery riders." loading=lazy decoding=async></button>
+<button class="s" id="s35"><img src="report/35.webp" width="1600" height="900" alt="Slide 35: An Ather costs a delivery rider nearly five months’ pay." loading=lazy decoding=async></button>
+<button class="s" id="s36"><img src="report/36.webp" width="1600" height="900" alt="Slide 36: Fleets buy in thousands and don’t need a showroom." loading=lazy decoding=async></button>
+<button class="s" id="s37"><img src="report/37.webp" width="1600" height="900" alt="Slide 37: Big fleets already have suppliers, but they do switch." loading=lazy decoding=async></button>
+<button class="s" id="s38"><img src="report/38.webp" width="1600" height="900" alt="Slide 38: Let riders pay by the day, and own it in two years." loading=lazy decoding=async></button>
+<p class="note">These bikes would be sold under a new brand, not Ather’s name.</p>
+<button class="s" id="s39"><img src="report/39.webp" width="1600" height="900" alt="Slide 39: Build one bike for each job, and sell them to fleets." loading=lazy decoding=async></button>
+<h2 id="motorcycles">Motorcycles, later</h2>
+<button class="s" id="s42"><img src="report/42.webp" width="1600" height="900" alt="Slide 42: Play 4 of 4: Motorcycle riders." loading=lazy decoding=async></button>
+<button class="s" id="s43"><img src="report/43.webp" width="1600" height="900" alt="Slide 43: Six in ten buyers pick a motorcycle, and Ather has none." loading=lazy decoding=async></button>
+<button class="s" id="s44"><img src="report/44.webp" width="1600" height="900" alt="Slide 44: Electric motorcycles could grow 27 times by 2030." loading=lazy decoding=async></button>
+<button class="s" id="s45"><img src="report/45.webp" width="1600" height="900" alt="Slide 45: Hero and Bajaj plan to get there before Ather." loading=lazy decoding=async></button>
+<button class="s" id="s46"><img src="report/46.webp" width="1600" height="900" alt="Slide 46: Get the North ready for electric motorcycles." loading=lazy decoding=async></button>
+<h2 id="sum">The whole plan</h2>
+<button class="s" id="s47"><img src="report/47.webp" width="1600" height="900" alt="Slide 47: That takes Ather to nearly three times today’s sales." loading=lazy decoding=async></button>
+<button class="s" id="s48"><img src="report/48.webp" width="1600" height="900" alt="Slide 48: The plan still adds up if my guesses are half right." loading=lazy decoding=async></button>
+<button class="s" id="s49"><img src="report/49.webp" width="1600" height="900" alt="Slide 49: What could go wrong, and what I’d do." loading=lazy decoding=async></button>
+<button class="s" id="s50"><img src="report/50.webp" width="1600" height="900" alt="Slide 50: Four small tests show whether the numbers hold." loading=lazy decoding=async></button>
+<button class="s" id="s51"><img src="report/51.webp" width="1600" height="900" alt="Slide 51: Test now, then scale when the factories are ready." loading=lazy decoding=async></button>
+<button class="s" id="s52"><img src="report/52.webp" width="1600" height="900" alt="Slide 52: Recap: where the next 42,000 customers come from." loading=lazy decoding=async></button>
+<button class="s" id="s53"><img src="report/53.webp" width="1600" height="900" alt="Slide 53: What I’d do in my first 90 days at Ather." loading=lazy decoding=async></button>
+<h2 id="working">The working and the sources</h2>
+<button class="s" id="s54"><img src="report/54.webp" width="1600" height="900" alt="Slide 54: How each number was worked out." loading=lazy decoding=async></button>
+<button class="s" id="s55"><img src="report/55.webp" width="1600" height="900" alt="Slide 55: How the monthly bill is worked out." loading=lazy decoding=async></button>
+<button class="s" id="s56"><img src="report/56.webp" width="1600" height="900" alt="Slide 56: The four groups in detail." loading=lazy decoding=async></button>
+<button class="s" id="s57"><img src="report/57.webp" width="1600" height="900" alt="Slide 57: India’s electric two-wheeler market at a glance." loading=lazy decoding=async></button>
+<button class="s" id="s58"><img src="report/58.webp" width="1600" height="900" alt="Slide 58: Markets and buyers." loading=lazy decoding=async></button>
+<button class="s" id="s59"><img src="report/59.webp" width="1600" height="900" alt="Slide 59: Delivery riders, and New York." loading=lazy decoding=async></button>
+<button class="s" id="s60"><img src="report/60.webp" width="1600" height="900" alt="Slide 60: Vietnam and China." loading=lazy decoding=async></button>
+<button class="s" id="s61"><img src="report/61.webp" width="1600" height="900" alt="Slide 61: Ather: results, stores, Konarc and fleets." loading=lazy decoding=async></button>
+<button class="s" id="s62"><img src="report/62.webp" width="1600" height="900" alt="Slide 62: Rivals, and the Konarc’s rollout." loading=lazy decoding=async></button>
+<section class="end"><h2 style="padding:0">Want one for your business?</h2><p>Book a call and tell me what you sell.</p></section>
+</main>
+<div id="bar"><a class="b" id="back" href="index.html#ather">Back to the site</a><a class="c" href="https://calendar.app.google/vGSEkmwfcgGWtxW98" target="_blank" rel="noopener">Book a call</a></div>
+<dialog id="big" aria-label="One slide, full size"><button id="shut" aria-label="Close">&times;</button><p id="nth" aria-live="polite"></p><div id="strip" tabindex="0"></div></dialog>
+<script>
+(function(){
+  var back=document.getElementById('back'),big=document.getElementById('big'),strip=document.getElementById('strip'),nth=document.getElementById('nth'),all=[].slice.call(document.querySelectorAll('.s')),root=document.documentElement,from=null;
+  var came=performance.now();addEventListener('pageshow',function(e){if(e.persisted)came=performance.now()});
+  document.addEventListener('click',function(e){if(e.isTrusted&&e.detail&&performance.now()-came<600&&e.target.closest&&e.target.closest('#bar')){e.preventDefault();e.stopPropagation()}},true);
+  back.addEventListener('click',function(e){if(history.length>1&&document.referrer.indexOf(location.origin+'/')===0&&!/report\.html/.test(document.referrer)){e.preventDefault();history.back()}});
+  if(!big||!big.showModal)return;
+  all.forEach(function(b,i){var d=document.createElement('div');strip.appendChild(d);b.addEventListener('click',function(){from=b;big.showModal();root.classList.add('locked');strip.style.scrollSnapType='none';strip.scrollTop=i*strip.clientHeight;fill();strip.style.scrollSnapType='';strip.focus({preventScroll:true});history.pushState({big:1},'')})});
+  function fill(){var h=strip.clientHeight||1,k=Math.round(strip.scrollTop/h);nth.textContent=(k+1)+' of '+all.length;for(var i=k-1;i<=k+1;i++){var d=strip.children[i];if(d&&!d.firstChild){var m=all[i].firstElementChild,n=new Image();n.width=m.width||1600;n.height=m.height||900;n.src=m.getAttribute('src');n.alt=m.alt;n.setAttribute('width','1600');n.setAttribute('height','900');d.appendChild(n)}}return k}
+  strip.addEventListener('scroll',fill,{passive:true});
+  function shut(){if(!big.open)return;var k=fill();big.close();root.classList.remove('locked');var b=all[k]||from;b.scrollIntoView({block:'center',behavior:'auto'});b.focus({preventScroll:true})}
+  document.getElementById('shut').addEventListener('click',function(){history.back()});
+  big.addEventListener('cancel',function(e){e.preventDefault();history.back()});
+  addEventListener('popstate',shut);
+  addEventListener('keydown',function(e){if(!big.open)return;var d=e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();strip.scrollTop=(fill()+d)*strip.clientHeight}});
+  addEventListener('resize',function(){if(big.open){var k=all.indexOf(from);strip.scrollTop=Math.max(0,fill())*strip.clientHeight}});
+})();
+</script>
+</body>
+</html>
