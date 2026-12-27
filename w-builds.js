@@ -584,7 +584,7 @@
     },
   ];
   function comicOf(steps = 9) {
-    const m = spot(), key = [v.W, v.H, S.dpr, m.x | 0, m.y | 0, m.h | 0, (Worlds.marks || {}).ledge | 0].join(); if (comic.key !== key) { const a = comic.a || (comic.a = canvas(1, 1)); a.width = Math.ceil(v.W * S.dpr); a.height = Math.ceil(v.H * S.dpr); comic.key = key; comic.n = 0; }
+    const m = spot(), key = [v.W, v.H, S.dpr, m.x | 0, m.y | 0, m.h | 0, (Worlds.marks || {}).ledge | 0].join(); if (comic.key !== key) { const a = comic.a || (comic.a = canvas(1, 1)); a.width = Math.round(v.W * S.dpr); a.height = Math.round(v.H * S.dpr);  comic.key = key; comic.n = 0; }
     while (comic.n < PARTS.length && steps-- > 0) { const g = comic.a.getContext('2d'); g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); PARTS[comic.n++](g, m, v.W, v.H); } return comic.a;
   }
   const heart = m => [m.x, m.y - m.h * 0.45];

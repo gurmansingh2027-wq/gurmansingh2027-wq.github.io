@@ -27,6 +27,7 @@
 <link rel="preload" href="fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:800;font-display:block}
+@supports (-moz-appearance:none) or (-moz-user-select:none){@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:800;font-display:block;font-variation-settings:"opsz" 96}}
 @font-face{font-family:Sans;src:url(fonts/sans-400.woff2) format("woff2");font-weight:400}
 @font-face{font-family:Sans;src:url(fonts/sans-600.woff2) format("woff2");font-weight:600}
 :root{color-scheme:only light;--ink:#15130F;--paper:#F4F0E6;--hot:#FF4A1C;--grey:#5E574A;--pad:max(4vw,16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
@@ -92,6 +93,9 @@ canvas:focus-visible{outline-offset:-3px;outline-color:var(--paper);box-shadow:n
 #skip{position:absolute;top:max(6px,env(safe-area-inset-top));right:6px;min-width:56px;height:44px;padding:0 12px;border:0;border-radius:99px;background:var(--ink);color:rgba(244,240,230,.8);font-size:15px;font-weight:600;transition:opacity .3s}
 .found #skip,.lit #skip{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 #svh{position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;padding-left:var(--pad);visibility:hidden;pointer-events:none}
+@supports not (height:1svh){
+  #say{padding-left:calc(var(--pad) + .043*min(calc((100vw - 32px)/4.3),22vh))}.js #say{left:calc(var(--pad) + .043*min(calc((100vw - 32px)/4.3),22vh))}#svh{position:absolute;height:100%}
+}
 
 .js #track{position:relative;max-width:none;padding:0;pointer-events:none}
 .js .beat{position:fixed;z-index:2;left:var(--pad);right:var(--pad);top:var(--top,24px);margin:0;opacity:0;transform:translateY(var(--y,18px));transition:opacity .2s,transform .3s cubic-bezier(.5,0,.9,.5),color .5s;pointer-events:none}
@@ -220,7 +224,7 @@ canvas:focus-visible{outline-offset:-3px;outline-color:var(--paper);box-shadow:n
 .js.short .line{font-size:22px}
 .js.short .note{font-size:13px;line-height:1.3;margin-top:5px}
 @keyframes side{from{transform:translateX(60px);opacity:0}}
-@media (forced-colors:active){#sheet .x::before,#sheet .x::after{background:ButtonText}[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-4px}}
+@media (forced-colors:active){#sheet .x::before,#sheet .x::after{background:ButtonText}[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-4px}#go.big .t,#go.bd-home .t,.js #ather .blk{forced-color-adjust:none}#chap .bars::before{background:ButtonText}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #chapter2 blockquote{margin:18px 0 0;padding:0}
 #chapter2 blockquote p{margin:0;font:700 17px/1.35 "Courier Prime","Courier New",Courier,monospace}
@@ -262,6 +266,7 @@ html:not(.js) #chapter2 [data-b=c2said2] .line,html:not(.js) #chapter2 [data-b=c
 .js.short #ather .beat:not([data-b=krep]){width:calc(100vw - 2*var(--pad))}
 .js #ather .line{color:#0E1A14}
 .js #ather [data-b=krep] .line{transform-origin:0 0;transform:translate(var(--lx,0px),var(--ty,0px)) scale(var(--z,1));color:#F4F3EE}
+.js.wide:not(.short) #ather [data-b=krep] .line{font-size:min(clamp(30px,3.1vw,44px),5.6vh)}
 .js #ather .mk{display:block;height:var(--mk,45px);margin:7px 0 9px;overflow:hidden;color:transparent;font-size:2px;line-height:2px}
 .js #ather .own{display:block}
 .js.wide #ather .mk{margin:12px 0 14px}
@@ -540,7 +545,7 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 @media (max-width:214px){.js[data-w=contact] #dock #go{font-size:11px}.js[data-w=contact] #dock #book{font-size:12.5px}}
 
 .js.repaints{--ink-again:brightness(0) invert(.07);--paper-again:brightness(0) invert(.95)}
-.js.repaints :is(#say p:not(.po),#ather .beat:not(.dusk)>:is(.why,.note:not(.inbar)),#ather .beat:not(.dusk)>.line>:is(.up,.dn,.who),#ather [data-b=ksum]:not(.dusk)>.line,#ather [data-b=k5] .plan>p,#contact .beat>:is(.line,.job,.note),#contact .end-links a:not(.wa)),.js.repaints.gm-lit #game :is(.line,.gm-end,.gm-again),.js.repaints[data-w=wins] #go .t{filter:var(--ink-again)}
+.js.repaints :is(#say p:not(.po),#ather .beat:not(.dusk)>:is(.why,.note:not(.inbar)),#ather .beat:not(.dusk)>.line>:is(.up,.dn,.who),#ather [data-b=ksum]:not(.dusk)>.line,#ather [data-b=k5] .plan>p,#contact .beat>:is(.line,.job,.note),#contact .end-links a:not(.wa)),.js.repaints.gm-lit #game :is(.line,.gm-end span,.gm-again),.js.repaints[data-w=wins] #go .t{filter:var(--ink-again)}
 .js.repaints #chap .bars,.js.repaints #sheet .x::before,.js.repaints #sheet .x::after,.js.repaints:is([data-w=ather],[data-w=contact]) #go .t::after{filter:var(--paper-again)}
 .js.repaints[data-w=wins] #go,.js.repaints #ather [data-b=k5] .plan{background:none;isolation:isolate}
 .js.repaints[data-w=wins] #go::before,.js.repaints #ather [data-b=k5] .plan::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#000;filter:brightness(0) invert(.64) sepia(1) saturate(2.8) hue-rotate(2deg)}
@@ -548,6 +553,17 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 </style>
 </head>
 <body>
+<script>
+(function (h) {
+  if (!/Android/.test(navigator.userAgent)) return; const e = document.createElement('div'), css = document.querySelector('style'); e.style.cssText = 'position:absolute;visibility:hidden;font-size:200px;line-height:1'; e.textContent = 'H'; document.body.append(e); let z = e.offsetHeight / 200; e.remove();
+  if (!(z > .4 && z < 4) || Math.abs(z - 1) < .01) return; if (z > 1) z *= 1 + Math.min(.03, (z - 1) * .08); h.classList.add('letters');
+  const less = v => 'calc((' + v + ')/' + z + ')';
+  css.textContent = css.textContent.replace(/([\w-]+):([^;{}]+)(?=[;}])/g, (all, p, v) => {
+    if (p === 'font-size') return /^(0|inherit|[\d.]+em)$/.test(v) ? all : p + ':' + less(v); if (p !== 'font') return p.startsWith('--') ? all : p + ':' + v.replace(/(\d*\.?\d+)em\b/g, (a, n) => n * z + 'em');
+    const m = /^(\d+ +)?/.exec(v)[0]; let i = m.length, n = 0; for (; i < v.length && (n || v[i] !== '/' && v[i] !== ' '); i++) n += (v[i] === '(') - (v[i] === ')'); return v === 'inherit' ? all : 'font:' + m + less(v.slice(m.length, i)) + v.slice(i);
+  });
+})(document.documentElement);
+</script>
 
 <main id="stage">
   <h1>I find your next customer.</h1>
@@ -683,7 +699,7 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 </div>
 
 <nav id="dock" aria-label="Chapters, this picture's own link, and booking a call">
-  <button id="chap" aria-haspopup="dialog"><svg class="ring" aria-hidden="true"><rect pathLength="1"/></svg><span class="bars" aria-hidden="true"></span><span class="sr">Chapters. Now: </span><span id="chname">Start</span><span id="cnt" hidden><span class="sr">. </span><b>0</b><span class="sr"> customers found</span></span></button>
+  <button id="chap" aria-haspopup="dialog"><svg class="ring" aria-hidden="true"><rect width="100%" height="100%" pathLength="1"/></svg><span class="bars" aria-hidden="true"></span><span class="sr">Chapters. Now: </span><span id="chname">Start</span><span id="cnt" hidden><span class="sr">. </span><b>0</b><span class="sr"> customers found</span></span></button>
   <a id="go" href="#contact" hidden></a>
   <a id="book" href="https://calendar.app.google/vGSEkmwfcgGWtxW98" target="_blank" rel="noopener">Book a call</a>
 </nav>
@@ -692,16 +708,16 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 <script src="people.js?v=291955ea" onerror="lost=1"></script>
 <script src="hero.js?v=10b038a5" onerror="lost=1"></script>
 <script src="gurman.js?v=5e750f1b" onerror="lost=1"></script>
-<script src="scene.js?v=2e79e311" onerror="lost=1"></script>
+<script src="scene.js?v=3bf058b8" onerror="lost=1"></script>
 <script src="kit.js?v=c5c522f6" fetchpriority="low" onerror="lost=1"></script>
 <script src="logos.js?v=ae0afda9" fetchpriority="low" onerror="lost=1"></script>
-<script src="w-chapter2.js?v=0e504f30" fetchpriority="low" onerror="lost=1"></script>
-<script src="w-ather.js?v=07d6ef12" fetchpriority="low" onerror="lost=1"></script>
+<script src="w-chapter2.js?v=23f4a601" fetchpriority="low" onerror="lost=1"></script>
+<script src="w-ather.js?v=e20d87c4" fetchpriority="low" onerror="lost=1"></script>
 <script src="w-wins.js?v=0c7f7110" fetchpriority="low" onerror="lost=1"></script>
-<script src="w-builds.js?v=38f27050" fetchpriority="low" onerror="lost=1"></script>
-<script src="w-game.js?v=2a99a5c1" fetchpriority="low" onerror="lost=1"></script>
+<script src="w-builds.js?v=71ace31f" fetchpriority="low" onerror="lost=1"></script>
+<script src="w-game.js?v=08441b58" fetchpriority="low" onerror="lost=1"></script>
 <script src="w-end.js?v=604dfcfa" fetchpriority="low" onerror="lost=1"></script>
-<script src="journey.js?v=2ccd0db9" fetchpriority="low" onerror="lost=1"></script>
+<script src="journey.js?v=fe5fbe91" fetchpriority="low" onerror="lost=1"></script>
 <script src="call.js?v=c396891e" fetchpriority="low"></script>
 <script>
 (function(){var again=false;try{again=!sessionStorage.getItem('again');if(lost)sessionStorage.setItem('again','1');else sessionStorage.removeItem('again')}catch(e){}

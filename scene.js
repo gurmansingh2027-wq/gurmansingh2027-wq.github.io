@@ -51,7 +51,7 @@ scene: {
   const RIDE = 1.1;
   const HOLD = 0.9, WIPE = 1.0, JUMP = Hero.moves.leap.d;
 
-  let W = 0, H = 0, boxH = 0, dpr = 1, PH = 80, type = null, sprites = [], people = [], hero = null, bandTop = 0, textEnd = 0;
+  let W = 0, H = 0, boxW = 0, boxH = 0, dpr = 1, PH = 80, type = null, sprites = [], people = [], hero = null, bandTop = 0, textEnd = 0;
   let phase = 'dark', clock = 0, last = 0, foundT = 0, holdT = 0, seconds = 0, alone = false, lineKick = -9, kickBy = 1;
   let auto = true, homeT = null, homeX = 0, homeY = 0, seek = false, skipped = false, down = false, touched = -9, byTouch = false;
   let calling = false, askBox = null, talkBox = null, plain = [], said = 0, mute = false, muteT = -99, cueBox = null;
@@ -410,7 +410,7 @@ scene: {
     const off = torch.x - man.x, dt = clamp(clock - man.ta, 0, 0.1); man.ta = clock; if (!man.arm || Math.abs(off) > man.h * 0.12) man.side = off < 0 ? -1 : 1; man.arm = man.arm ? man.arm + clamp(man.side - man.arm, -dt * 7, dt * 7) || 0.001 : man.side;
     const high = clamp((man.y - man.h * 0.62 - torch.y) / (man.h * 1.1), 0, 1), up = 0.9 + 1.25 * high, bend = 0.85 - 0.2 * high, r = s => { const u = clamp(0.5 + s * man.arm, 0, 1); return u * u * (3 - 2 * u); }, L = r(-1), Rr = r(1);
     const q = man.q = HIM.at('torch', clock, { aL: 0.22 + (up - 0.22) * L, eL: 0.16 + (bend - 0.16) * L, aR: 0.22 + (up - 0.22) * Rr, eR: 0.16 + (bend - 0.16) * Rr, hL: L > 0.5 ? 'fist' : 'rest', hR: Rr > 0.5 ? 'fist' : 'rest' });
-    const w = Math.ceil(man.h * 1.1), h = Math.ceil(man.h * 1.45); if (!shade) shade = document.createElement('canvas'); if (shade.width !== w * dpr || shade.height !== h * dpr) { shade.width = w * dpr; shade.height = h * dpr; }
+    const w = Math.ceil(man.h * 1.1), h = Math.ceil(man.h * 1.45); if (!shade) shade = document.createElement('canvas'); const sw = Math.round(w * dpr), sh = Math.round(h * dpr); if (shade.width !== sw || shade.height !== sh) { shade.width = sw; shade.height = sh; }
     const g = shade.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, shade.width, shade.height); g.setTransform(dpr * k, 0, 0, dpr * k, w / 2 * dpr, (h - 10) * dpr); const at = HIM.draw(g, q, 'tee');
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(16,13,9,.8)'; g.fillRect(0, 0, w, h);
     const m = (man.arm + 1) / 2, tx = man.x + (at.L.x + (at.R.x - at.L.x) * m) * k, ty = man.y + (at.L.y + (at.R.y - at.L.y) * m) * k, ang = Math.atan2(torch.y - ty, torch.x - tx), hx = tx + Math.cos(ang) * 16 * k, hy = ty + Math.sin(ang) * 16 * k, d = Math.hypot(torch.x - hx, torch.y - hy);
@@ -419,7 +419,7 @@ scene: {
       ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + Math.cos(ang - h2) * reach, hy + Math.sin(ang - h2) * reach); ctx.arc(torch.x, torch.y, R, ang - h2 - Math.PI / 2, ang + h2 + Math.PI / 2, true); ctx.closePath(); ctx.fill();
     }
     ctx.save(); ctx.translate(tx, ty); ctx.rotate(ang); ctx.fillStyle = '#4A4236'; ctx.fillRect(-19 * k, -5 * k, 30 * k, 10 * k); ctx.fillRect(9 * k, -8 * k, 9 * k, 16 * k); ctx.fillStyle = '#FFE9BE'; ctx.fillRect(17 * k, -7.5 * k, 3.6 * k, 15 * k); ctx.restore();
-    ctx.drawImage(shade, man.x - w / 2, man.y - h + 10, w, h);
+    ctx.drawImage(shade, man.x - w / 2, man.y - h + 10, sw / dpr, sh / dpr);
   }
 
   let told = { p: null }, went = null;
@@ -468,11 +468,12 @@ scene: {
     else if (calling) askBox = bubble(hero, ASK, true, pop(clock - CALL));
     ctx.translate(0, -up);
   }
-  const SHARP = [2, 1.5, 1.2]; let level = 0, late = 0, count = 0, before = 0, calm = 1000, fixed = false, ratio = devicePixelRatio;
+  const SHARP = [2, 1.5, 1.2]; let level = 0, last1 = 0, late = 0, count = 0, before = 0, calm = 1000, fixed = false, ratio = devicePixelRatio;
+  const coarser = () => { const now = Math.min(devicePixelRatio || 1, SHARP[level]); for (let n = level + 1; n < SHARP.length; n++) if (SHARP[n] <= now * 0.9) return n; return 0; };
   function pace(ms) {
     if (fixed || phase !== 'lit' || !hero.landed || flight) return; if (ms > 1000 || document.hidden) { late = count = 0; return; }
     if (calm > 0) { calm -= ms; return; } late += Math.min(ms, 250); if (++count < 70 && late < 2600) return; const mean = late / count, was = before; late = count = before = 0;
-    if (was && mean > was * 0.88) { level--; fixed = true; } else if (mean > 25 && level < 2 && (devicePixelRatio || 1) > SHARP[level + 1]) { before = mean; level++; } else return;
+    if (was && mean > was * 0.88) { level = last1; fixed = true; } else if (mean > 25 && coarser()) { before = mean; last1 = level; level = coarser(); } else return;
     calm = 900; size();
   }
   function turn(now) {
@@ -535,9 +536,9 @@ scene: {
 
   const least = () => W >= 520 ? 270 : 400;
   function size() {
-    const oldW = W, oldH = H, oldTop = bandTop, was = sprites.length ? PH * dpr : 0; W = stage.clientWidth; boxH = stage.clientHeight; H = Math.max(boxH, least()); cv.style.height = H > boxH ? H + 'px' : '';  ratio = devicePixelRatio; dpr = Math.min(devicePixelRatio || 1, SHARP[level], Math.max(1, Math.sqrt(9e6 / (W * H || 1))));
-    if (H === boxH && dpr === devicePixelRatio) H = stage.getBoundingClientRect().height;
-    cv.width = W * dpr; cv.height = Math.round(H * dpr); PH = clamp(W * 0.056, 54, 84); torch.r = clamp(Math.min(W, H) * 0.19, 84, 165);
+    const oldW = W, oldH = H, oldTop = bandTop, was = sprites.length ? PH * dpr : 0; W = boxW = stage.clientWidth; boxH = stage.clientHeight; H = Math.max(boxH, least()); cv.style.height = H > boxH ? H + 'px' : '';  ratio = devicePixelRatio; const most = Math.max(1, Math.sqrt(9e6 / (W * H || 1))); dpr = Math.min(devicePixelRatio || 1, SHARP[level], most);
+    if (H === boxH && Math.min(SHARP[0], most) >= devicePixelRatio) { const r = stage.getBoundingClientRect(); H = r.height; W = r.width; }
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); PH = clamp(W * 0.056, 54, 84); torch.r = clamp(Math.min(W, H) * 0.19, 84, 165);
     if (PH * dpr !== was) makeSprites();
     setType(); seat(); flight = null;
     if (oldW && hero) {
@@ -598,6 +599,7 @@ scene: {
     } else { mouse.x = x; mouse.y = y; if (!away()) cv.style.cursor = phase === 'lit' && !still && (onHim(x, y) || onMan(x, y)) ? 'pointer' : ''; }
     if (still && phase === 'lit' && !away()) { listen(); frame(); }
   });
+  cv.addEventListener('contextmenu', e => { if (e.pointerType ? e.pointerType === 'touch' : byTouch) e.preventDefault(); });
   cv.addEventListener('pointerdown', e => {
     const [x, y] = where(e);
     if (e.isPrimary === false) { if (phase === 'dark' && onHim(x, y)) send(); return; }
@@ -661,8 +663,8 @@ scene: {
     let seen = location.hash.length > 1; try { seen = seen || !!sessionStorage.getItem('crowd-seen'); } catch (e) {}
     if (still) settle(); else { if (seen) arrive(); requestAnimationFrame(t => { last = t; tick(t); }); }
     if (late) fonts.then(safely(() => { setType(); seat(); if (hero.landed) hero.spot = type.perch.home; if (Stage.journey) Stage.journey.size(); if (still && !away()) settle(); }));
-    const typing = () => stage.clientWidth === W && stage.clientHeight < boxH && document.activeElement && document.activeElement.id === 'tel' && matchMedia('(pointer:coarse)').matches;
-    let w; const fit = () => { clearTimeout(w); if (typing()) { cv.style.height = H + 'px'; return; } w = setTimeout(safely(() => { if (stage.clientWidth === W && stage.clientHeight === boxH) { cv.style.height = H > boxH + 1 ? H + 'px' : ''; return; } size(); if (still && !away()) settle(); }), 120); };
+    const typing = () => stage.clientWidth === boxW && stage.clientHeight < boxH && document.activeElement && document.activeElement.id === 'tel' && matchMedia('(pointer:coarse)').matches;
+    let w; const fit = () => { clearTimeout(w); if (typing()) { cv.style.height = H + 'px'; return; } w = setTimeout(safely(() => { if (stage.clientWidth === boxW && stage.clientHeight === boxH) { cv.style.height = H > boxH + 1 ? H + 'px' : ''; return; } size(); if (still && !away()) settle(); }), 120); };
     if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else addEventListener('resize', fit);
   }));
   window.sceneOn = true;

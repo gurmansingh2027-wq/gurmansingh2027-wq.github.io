@@ -218,7 +218,7 @@
     { n: 83, num: '8,300', name: 'Delivery riders', way: 'A new brand', col: '#2B5CE8', ink: C.white },
   ], ALL = 420, before = i => SUM.slice(0, i).reduce((a, g) => a + g.n, 0);
 
-  let v0 = { W: 390, H: 780, VH: 780 }, D = 800, k0 = 0.25, G = 600, num = {}, bbot = {}, wr = {}, tones = false, lane = null, X = [], Z = [], MN = {}, NB = {}, SH = {}, KR = {}, LT = {}, DB = {}, BK = null;
+  let v0 = { W: 390, H: 780, VH: 780 }, D = 800, k0 = 0.25, G = 600, num = {}, bbot = {}, wr = {}, tones = false, lane = null, X = [], Z = [], UP = 1, MN = {}, NB = {}, SH = {}, KR = {}, LT = {}, DB = {}, BK = null;
   const B = [{ id: 'krep', hold: 0.5, bar: C.ink }, { id: 'k42', hold: 1.5, sec: 1.6, far: 0.95, bar: C.ink }, { id: 'k28', hold: 2.5, sec: 1.25, bar: C.ink }, { id: 'k5', hold: 3.5, sec: 1.25, bar: C.ink }, { id: 'k8', hold: 4.5, sec: 1.25, bar: C.ink }, { id: 'ksum', hold: 5.5, sec: 1.6, far: 0.95 }], LEN = 6.05, ZE = 0.56;
   B.forEach((b, i) => { b.from = i; b.to = i < 5 ? i + 1 : LEN; b.rest = [b.hold - 0.08, b.hold + 0.08]; });
   const SIDE = [0.56, 0.8, 0.6, 0.6, 0.6, 0.2, 0.7], NEAR = [1, 1, 0.69, 0.69, 0.69, 1, 1];
@@ -238,7 +238,7 @@
     const N = { k42: '42,000', k28: '28,400', k5: '5,300', k8: '8,300' }, sideN = Math.min(VH * 0.18, W * 0.083), sideUp = z => Math.max(12, z * 0.66), ds = v.short ? sideType(c, N, sideN) : wide ? Math.min(VH * 0.058, W * 0.0305) : K.fit(c, 'more find electric too costly.', col - 2, Math.min(W * 0.07, 40), { track: -0.02 }), us = v.short ? sideUp(ds) : ds * (v.wide ? 0.66 : 0.8), ws = v.short ? 12.5 : wide ? clamp(ds * 0.43, 14, 21) : clamp(Math.min(W * 0.0363, VH * 0.0236), 12, 19), hs = v.short ? K.fit(c, 'Where the 42,000 come from.', W * 0.44 - pad - 14, 21, { track: -0.02 }) : wide ? Math.min(VH * 0.062, W * 0.034) : K.fit(c, 'Where the 42,000 come from.', col - 3, 44, { track: -0.02 });
     const qs = v.short ? ds : wide ? ds * 0.84 : Math.min(ds, VH * 0.039), d2 = v.short ? ds * 0.98 : wide ? ds * 0.86 : Math.min(ds, VH * 0.0395), u2 = Math.max(12, d2 * (wide ? 0.46 : 0.54)), px = v.short ? 13 : wide ? clamp(ds * 0.56, 16, 28) : low ? 15 : 18, py = v.short ? 7 : wide ? px * 0.72 : low ? 11 : 15;
     for (const b of B) if (b.el) for (const [n, z] of [['--ds', ds], ['--us', us], ['--ws', ws], ['--hs', hs], ['--qs', qs], ['--d2', d2], ['--u2', u2], ['--px', px], ['--py', py], ['--pr', v.short ? 11 : wide ? 18 : 14]]) b.el.style.setProperty(n, z.toFixed(2) + 'px');
-    const wm = v.short ? Math.min(col, 290, W * 0.56 - 356 * k0 - pad - 14) : v.wide ? Math.min(col, Math.max(500, W * 0.3), W * 0.41) : Math.min(W - pad * 2, 480);
+    const wm = v.short ? Math.min(col, 290, W * 0.56 - 356 * k0 - pad - 14) : v.wide ? Math.min(col, Math.max(500, W * 0.3), W * 0.41, VH * 0.72) : Math.min(W - pad * 2, 480);
     for (const b of B) {
       const n = N[b.id], el = b.el, set = (k, x) => el && el.style.setProperty(k, x.toFixed(1) + 'px'), of = q => { const e = el && el.querySelector(q); return e ? { h: e.offsetHeight, w: e.offsetWidth } : { h: 0, w: 0 }; };
       if (b === B[1]) {
@@ -256,9 +256,10 @@
       else { b.top = v.short ? 11 : wide ? VH * 0.05 : low ? 12 : 22; const l = of('.line'), y = of('.why'); set('--dl', 0); set('--dw', v.short ? W * 0.44 - pad - 16 : W - pad * 2); set('--wt', l.h + (low || v.short ? 4 : 8)); bbot[b.id] = b.top + l.h + (low || v.short ? 4 : 8) + of('.why').h; }
       if (el) { const close = !v.wide && VH < 500;  set('--ny', Math.round(G + (close ? 6 : 9) - b.top)); el.classList.toggle('close', close); (b.parts || []).forEach(e => { e.el.style.clipPath = ''; }); b.dx = null; }
     }
-    if (!v.short) k0 = Math.min(k0, (G - (v.wide ? bbot.krep + 34 : Math.max(bbot.krep, bbot.k42) + 4) - 8) / 1115);
+    const full = Math.min(k0, 0.3895 * VH / 1115); if (!v.short) k0 = Math.min(k0, (G - (v.wide ? bbot.krep + 34 : Math.max(bbot.krep, bbot.k42) + 4) - 8) / 1115);
+    UP = wide ? Math.max(1, full / k0) : 1;
     const p = v.short ? SIDE : wide ? [0.3, 0.32, 0.17, 0.24, 0.24, 0.15, 0.3] : [0.3, 0.37, 0.235, 0.225, 0.205, 0.2, 0.37], fits = (id, most, air) => Math.max(0.05, Math.min(most, (G - bbot[id] - air) / 1115 / k0));
-    X = p.map(q => q * W); Z = v.short ? NEAR.slice() : wide ? [1, fits('k42', 1.2, 26), fits('k28', 0.95, 20), fits('k5', 1, 20), fits('k8', 0.95, 20), 1, 1] : [1, 1, fits('k28', 0.78, 9), fits('k5', 0.78, 9), fits('k8', 0.78, 9), 0.74, 1];
+    X = p.map(q => q * W); Z = v.short ? NEAR.slice() : wide ? [1, fits('k42', 1.2 * UP, 26), fits('k28', 0.95 * UP, 20), fits('k5', UP, 20), fits('k8', 0.95 * UP, 20), 1, UP] : [1, 1, fits('k28', 0.78, 9), fits('k5', 0.78, 9), fits('k8', 0.78, 9), 0.74, 1];
     { const b = B[0], mk = b.el && b.el.querySelector('.mk'), my = b.top + (mk ? mk.offsetTop : 40), face = X[0] - 146 * k0, q = KR = { mk: { x: pad, y: my, w: wm } };
       if (v.short) { q.lx = Math.min(pad + Math.min(col, wm + 30) + 14, X[0] - 356 * k0); q.lb = bbot.krep + 12; q.by = Math.min(30, G - 1115 * k0 - 12); q.rx = X[0] + 340 * k0 + 6; q.cx = q.rx + 14; q.cy = 14; q.cw = Math.min(W - 26 - q.cx, (G - 70) / 0.5625); q.posts = [q.cx + q.cw * 0.3, q.cx + q.cw * 0.86]; }
       else if (v.wide) { q.lx = pad + col + 40; q.lb = bbot.krep + 30; q.by = q.lb; q.cy = VH * 0.075; q.cw = Math.min(W * 0.44, (G - q.cy - 170) / 0.5625, 760); q.cx = W - pad - 30 - q.cw; q.rx = q.cx - 34; q.posts = [q.cx + q.cw * 0.2, q.cx + q.cw * 0.82]; }
@@ -267,7 +268,7 @@
       q.pb = q.cy + q.cw * CH / CW + (v.short ? 12 : v.wide ? 30 : 15); const c0 = q.cw / CW, c1 = Math.max(4.2 * k0, 1.3 * W / CW, (G + 10) / CG); q.z = c1 / c0; q.x1 = -(CW * c1 - W) * 0.4; q.y1 = G - CG * c1; q.gone = (CW * c1 - W) * (v.wide ? 0.5 : 0.2); }
     { const lo = Math.max(W + 20, 380) / 35, hi = Math.max(lo * 1.6, Math.min(lo * 3.4, 40)), rows = []; let y = 0; for (let r = 0; r < 12; r++) { const pt = lerp(lo, hi, Math.pow(r / 11, 1.25)); y += pt * 0.86; rows.push({ pt, y, pw: pt * 35, k: pt * 0.9 / 1010 }); } const f = Math.min(1, (v.short ? 0.46 : v.wide ? 0.4 : 0.37) * VH / y, (G - 9 - bbot.k42 - (v.short ? 17 : 34)) / y); rows.forEach(q => { q.y *= f; }); lane = { rows, h: y * f }; KR.sink = Math.max(0, G - 9 - lane.h - (305 * KR.z * KR.cw / CW + KR.y1)) + 14; }
     { const nf = v.short ? 12.5 : wide ? clamp(VH * 0.021, 14, 19) : clamp(W * 0.0345, 11, 19), names = Math.max(...SUM.map(g => K.width(c, g.name, nf, { body: true }))), top = v.short ? 10 : bbot.ksum + (wide ? VH * 0.032 : low ? 11 : 20), T = G - 1 - top, q = BK = { nf, wide }, two = SUM[1].name.split(' ').slice(1).join(' ');
-      if (wide) { const hk = Math.min(1.1, (G - bbot.ksum - 40) / 1115 / k0); Z[5] = hk; X[5] = pad * 0.8 + 508 * k0 * hk; const x0 = X[5] + 495 * k0 * hk + 26; let x = x0; q.list = SUM.map(g => { const w = (W - pad - x0) * g.n / ALL, r = { x, y: top, w, h: T }; x += w; return r; }); const least = K.width(c, 'scooter', 12.5, { body: true }); q.in = q.list.map(b => Math.min(13, b.w * 0.15, (b.w - least) / 2)); q.ns = SUM.map((g, i) => K.fit(c, g.num, q.list[i].w - q.in[i] - Math.min(9, q.in[i]), Math.min(VH * [0.092, 0.06, 0.072][i], 110)));
+      if (wide) { const hk = Math.min(1.1 * UP, (G - bbot.ksum - 40) / 1115 / k0); Z[5] = hk; X[5] = pad * 0.8 + 508 * k0 * hk; const x0 = X[5] + 495 * k0 * hk + 26; let x = x0; q.list = SUM.map(g => { const w = (W - pad - x0) * g.n / ALL, r = { x, y: top, w, h: T }; x += w; return r; }); const least = K.width(c, 'scooter', 12.5, { body: true }); q.in = q.list.map(b => Math.min(13, b.w * 0.15, (b.w - least) / 2)); q.ns = SUM.map((g, i) => K.fit(c, g.num, q.list[i].w - q.in[i] - Math.min(9, q.in[i]), Math.min(VH * [0.092, 0.06, 0.072][i], 110)));
         q.nf = Math.min(nf, K.fit(c, two, q.list[1].w - 24, 30, { body: true })); q.slim = q.nf < 12.5; if (q.slim) { q.nf = Math.max(12.5, K.fit(c, 'scooter', q.list[1].w - q.in[1] * 1.5, nf, { body: true })); const one = K.fit(c, SUM[2].name, q.list[2].w - q.in[2] - 9, q.nf, { body: true }); if (one >= 12.5) q.nf = one; }
         q.base = 16 + q.ns[0] * 0.7; q.drop = Math.max(q.nf * 1.45, q.ns[0] * 0.128 + q.nf * 0.72 + 2);  q.lh = q.base + q.drop + (q.slim ? q.nf * 2.45 : nf * 2.75 - q.nf * 1.45) + 6; }
       else { q.lx = v.short ? W * 0.44 : pad; const x0 = Math.round(q.lx + names + (v.short ? 12 : 10)); let y = G - 1; q.list = SUM.map(g => { const h = T * g.n / ALL; y -= h; return { x: x0, y, w: W + 2 - x0, h }; }); const ns = K.fit(c, SUM[0].num, names, Math.min(46, T * 0.105)); q.ns = [ns, ns * 0.62, ns * 0.78]; q.low = q.list[0].y + ns * 0.7 + nf * 1.25 + 14; const free = v.short ? G - bbot.ksum - 12 : G - q.list[0].y - ns * 0.7 - nf * 1.25 - 20; Z[5] = Math.min(0.84, free / 1115 / k0); X[5] = v.short ? W * 0.2 : Math.max(6, pad * 0.4) + 508 * k0 * Z[5]; q.lh = 0; }
@@ -278,9 +279,9 @@
     B.forEach(b => { b.parts = !b.el ? null : [...b.el.querySelectorAll(b === B[0] ? '.line' : b === B[5] ? '.line,.why' : b === B[1] ? '.up,.dn,.why' : '.who,.plan')].map(el => ({ el, x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight, cp: '' })); });
     SH = v.short ? { x: W * 0.7, w: W * 0.36, h: Math.min(150, (G - DB.h) * 0.6), sx: 0.42 } : wide ? { x: W * 0.5, w: W * 0.5 + 70, h: Math.min(VH * 0.42, 350, G - bbot.k28 - 74), sx: 0.4 } : { x: -W * 0.08, w: W * (W < 345 ? 1.07 : 1.03), h: Math.min(VH * 0.385, G - bbot.k28 - 58), sx: 0.5 }; SH.h = Math.max(60, SH.h); SH.f = v.short ? 13 : wide ? 21 : low ? 16 : 18; SH.up = v.wide || G - SH.h - SH.f * 2.95 > bbot.k28 + 3; if (!SH.up) { SH.f = 11; SH.sx = 0.525; }
     { const w = v.short ? Math.min(W * 0.11, 84) : wide ? clamp(W * 0.115, 100, 210) : Math.min(W * 0.205, 170), free = Math.max(1, G - (v.short ? DB.h : bbot.k5) - (wide ? 16 : 8)), k = Math.min(w * 0.98 / 1010, free * 0.4 / 1130), room = free - 1130 * k; MN = { w, k, none: free < 40,  h: clamp(room / PAY[0].n, 1.6, w * 0.088), x: (v.short ? [W < 640 ? 0.762 : 0.78, 0.915] : wide ? [0.555, 0.79] : [W < 350 ? 0.575 : 0.6, 0.85]).map(q => q * W), f: v.short ? 14 : wide ? clamp(w * 0.165, 20, 28) : W * 0.25 > 126 ? Math.min(26, W * 0.0385)  : clamp(w * 0.25, 15, 26) }; }
-    { const h = v.short ? k0 * 700 + 24 : wide ? Math.min(VH * 0.445, 392, G - bbot.k8 - 40) : Math.max(1, G - bbot.k8 - 12), k = v.short ? k0 * 0.69 : wide ? Math.min(k0, (h - 28) / 1055)  : Math.min(k0 * 0.8, Math.max(1, G - bbot.k8 - 10) / 1115); NB = { h, k, x: W * (v.short ? 0.86 : wide ? 0.68 : 0.755), f: K.fit(c, 'brand', 306, 150) }; }
+    { const h = v.short ? k0 * 700 + 24 : wide ? Math.min(VH * 0.445, 392, G - bbot.k8 - 40) : Math.max(1, G - bbot.k8 - 12), k = v.short ? k0 * 0.69 : wide ? Math.min(k0 * UP, (h - 28) / 1055)  : Math.min(k0 * 0.8, Math.max(1, G - bbot.k8 - 10) / 1115); NB = { h, k, x: W * (v.short ? 0.86 : wide ? 0.68 : 0.755), f: K.fit(c, 'brand', 306, 150) }; }
     { const up = !v.wide, gy = v.short ? VH * 0.9 : up ? v.bot - 4 : v.bot + 12, r = v.short ? VH * 0.058 : up ? Math.min(W * 0.062, VH * 0.038) : Math.min(W * 0.05, VH * 0.054), y0 = up ? 8 : v.short ? 8 : 14, k = up ? Math.min(1.218e-3 * W, (gy - 36) / 1115) : v.short ? 0.6 * VH / 1115 : Math.min(0.66e-3 * VH, 0.42e-3 * W), hx = up ? 455 * k : W * (v.short ? 0.27 : 0.31), x = up ? W - 8 - r * 1.42 : W * (v.short ? 0.52 : 0.63), bh = r * (up ? 5.9 : 7.56), bw = bh * (up ? 0.76 : 0.78), q = LT = { k, r, x, y: y0 + r * 1.42, pit: r * 2.36, hx, gy, by: y0, bh, bw, bx: x - r * 1.42 - (up ? 8 : 16) - bw, far: up ? 0.88 : 0.9 }; q.bx = Math.max(q.bx, hx - 180 * k); CREW = up ? [[600, 0.86, 'm', -900, 0.08, 0.28, 0.3], [-1300, 0.86, 'w', 0, 0, 1, 0]] : [[1290, 0.86, 'm', 0, 0, 1, 0.2], [2270, 0.8, 'w', 0, 0, 1, 0.05], [-1090, 0.86, 'w', -1500, 0.24, 0.46, 0.1]]; }
-    Worlds.marks = Worlds.marks || {}; Worlds.marks.lamp = { x: X[6] + (752 - MID) * k0, y: G - (GY - 498) * k0 };
+    Worlds.marks = Worlds.marks || {}; Worlds.marks.lamp = { x: X[6] + (752 - MID) * k0 * Z[6], y: G - (GY - 498) * k0 * Z[6] }; rolled();
   }
 
   const zone = x => { const q = x / D; return q < 1.55 ? 0 : q < 2.55 ? 1 : q < 3.6 ? 2 : q < 4.62 ? 3 : 4; };
@@ -487,7 +488,7 @@
     if (q > 2 && q < 4) prices(c, q);
     if (o.live) words(q, du, off);
     if (q > 3 && q < 4.8) newBike(c, q, t, v);
-    const z = zAt(q), hx = q > 5 ? lerp(X[5], X[6], smooth(seg(q, 5, LEN - 0.5))) : mix(X, q), a = (cam + hx - X[0]) / (R * k0 * z);
+    const z = zAt(q), hx = q > 5 ? lerp(X[5], X[6], smooth(seg(q, 5, LEN - 0.5))) : mix(X, q), a = roll(q);
     if (du > 0) beam(c, hx, z, du, W);
     if (o.apart) return g => him(g, hx, G, k0 * z, t, { a, pitch, lean });
     const lower = v.short && q <= 4.06; if (lower) dash(c, q);
@@ -496,6 +497,9 @@
     if (o.live) behind(q);
   }
   const zAt = q => q > 2 && q < 3 ? lerp(Z[2], Z[3], smooth(seg(q, 2, 2.18))) : v0.short && q > 1 && q < 2 ? lerp(Z[1], Z[2], smooth(seg(q, 1.82, 2))) : v0.wide && !v0.short && q > 4 && q < 5 ? lerp(Z[4], Z[5], smooth(seg(q, 4.56, 5))) : mix(Z, q);
+  let ROLL = [0]; const BITS = 60, where = q => q * D + (q > 5 ? lerp(X[5], X[6], smooth(seg(q, 5, LEN - 0.5))) : mix(X, q)) - X[0];
+  function rolled() { ROLL = [0]; for (let i = 1; i <= Math.ceil(LEN * BITS) + 1; i++) ROLL.push(ROLL[i - 1] + (where(i / BITS) - where((i - 1) / BITS)) / (R * k0 * zAt((i - 0.5) / BITS))); }
+  const roll = q => { if (q <= 0) return q * D / (R * k0); const i = Math.min(ROLL.length - 2, Math.floor(q * BITS)); return lerp(ROLL[i], ROLL[i + 1], q * BITS - i); };
   function words(q, du, off) {
     const W = v0.W; B.forEach((b, i) => { if (!b.el) return; const o = Math.round(off(i) * 2) / 2, d = clamp(o, -W * 1.3, W * 1.3); if (b.dx !== d) { b.dx = d; b.el.style.setProperty('--dx', d + 'px'); } });
     const b = B[0]; if (b.el) { const u = clamp(q, 0, 0.6), z = zoom(u), x = q <= 0 ? b.dx : z.x + (v0.pad - KR.cx) * z.r - v0.pad, y = z.y + (b.top - KR.cy) * z.r - b.top, id = x.toFixed(1) + '|' + y.toFixed(1); if (b.at !== id) { b.at = id; const s = b.el.style; s.setProperty('--lx', x.toFixed(1) + 'px'); s.setProperty('--ty', (q <= 0 ? 0 : y).toFixed(1) + 'px'); s.setProperty('--z', q <= 0 ? 1 : z.r.toFixed(4)); } }
@@ -509,7 +513,7 @@
   const SOFT = 0.75, LAND = 0.8, bend = (x, a, b, u, w) => { const y = x * x, z = y * x; return (2 * z - 3 * y + 1) * a + (z - 2 * y + x) * u + (3 * y - 2 * z) * b + (z - y) * w; };
   const road = s => { const q = s - 0.5; if (!led || v0.still) return q; if (q < 0) return bend(clamp(q / 0.5 + 1, 0, 1), -0.5, 0, 0.5, 0.5 * (1 - SOFT)); if (q >= 5) return bend(clamp((q - 5) / (LEN - 5.5), 0, 1), 5, LEN - 0.5, (LEN - 5.5) * (1 - SOFT), LEN - 5.5); const i = Math.floor(q); return bend(q - i, i, i + 1, 1 - SOFT, LAND); };
   function draw(c, s, t, v) { drive(c, road(s), t, v, { live: true }); if (!v.still && Math.abs(s - 0.5) < 0.12) { wake(); laneBite(3); } }
-  function beam(c, x, z, u, W) { const [lx, ly] = lamps(x, z), g2 = c.createLinearGradient(lx, 0, lx + W * 0.75, 0); g2.addColorStop(0, 'rgba(255,231,174,.62)'); g2.addColorStop(1, 'rgba(255,231,174,0)'); c.save(); c.globalAlpha = u; c.fillStyle = g2; K.poly(c, [[lx, ly - 24 * k0], [lx + W, ly - 120 * k0], [lx + W, G + 1], [lx + 900 * k0, G + 1], [lx, ly + 30 * k0]]); c.fill(); c.restore(); }
+  function beam(c, x, z, u, W) { const [lx, ly] = lamps(x, z), g2 = c.createLinearGradient(lx, 0, lx + W * 0.75, 0); g2.addColorStop(0, 'rgba(255,231,174,.62)'); g2.addColorStop(1, 'rgba(255,231,174,0)'); c.save(); c.globalAlpha = u; c.fillStyle = g2; K.poly(c, [[lx, ly - 24 * k0 * z], [lx + W, ly - 120 * k0 * z], [lx + W, G + 1], [lx + 900 * k0 * z, G + 1], [lx, ly + 30 * k0 * z]]); c.fill(); c.restore(); }
   function posts(c, cam, v) {
     const k = v.short ? 0.62 : v.wide ? 1.15 : 0.95, top = Math.round(v.VH * (v.short ? 0.12 : 0.17)), arm = `M0 ${G} L0 ${(top + 46 * k).toFixed(1)} Q0 ${top} ${(46 * k).toFixed(1)} ${top} L${(62 * k).toFixed(1)} ${top}`;
     for (const i of [1.5, 2.5, 3.5]) { const x = v.W * 0.5 + D * i - cam; if (x < -120 * k || x > v.W + 30) continue;

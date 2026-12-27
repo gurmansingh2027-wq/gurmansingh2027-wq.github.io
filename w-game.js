@@ -235,7 +235,7 @@
   }
   function finish() {
     const a = foot(); g.won = g.it; g.left = false; slip(a, 0.7, true, -0.14); if (!S.still) party(); if (g.mode !== 'round') return; Object.assign(g, { mode: 'end', endT: clock(), press: -9, want: false });
-    if (N.end) { const n = g.done, b = document.createElement('b'); b.textContent = n; N.end.textContent = ''; N.end.append(b, ` ${n === 1 ? 'customer' : 'customers'} found.`); } show(); S.journey.label('game', 'Launch'); give();
+    if (N.end) { const n = g.done, b = document.createElement('b'), rest = document.createElement('span'); b.textContent = n; rest.textContent = ` ${n === 1 ? 'customer' : 'customers'} found.`; N.end.textContent = ''; N.end.append(b, rest); } show(); S.journey.label('game', 'Launch'); give();
   }
   function launch() {
     if (!G.key || S.still || g.won === null || page.contains('away') ) return S.journey.to('end', false); if (g.go) return; g.go = true; g.sent = g.it; g.thudV += 46;

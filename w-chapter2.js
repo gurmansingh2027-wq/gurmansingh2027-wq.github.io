@@ -91,7 +91,7 @@
   function words(n) {
     if (ink[n]) return ink[n]; const el = beats[n].el, q = ink[n] = { letters: [], strips: [], cuts: [] }; if (!el) return q;
     const o = S.cv.getBoundingClientRect(); el.classList.add('flat');
-    const each = (root, how, one) => { for (const z of K.spots(root, how, '.num,.sr,.go')) { z.b = z.e.tagName === 'B'; one(z); } };
+    const each = (root, how, one) => { for (const z of K.spots(root, how, '.num,.sr,.go')) { z.b = z.e.tagName === 'B'; z.col = z.e.closest('footer') ? '#5A4F45' : COAL; one(z); } };
     const box = e => { const b = e.getBoundingClientRect(), k = { id: ++count, x: b.left - o.left, y: b.top - o.top, w: b.width, h: b.height, t: [] }; each(e, /[^\s-]+-?|-+/g, z => { z.x -= k.x; z.y = led && !K.unit() ? z.y - k.y : K.dot(z.v - k.y); z.low -= k.y; const l = k.t[k.t.length - 1]; if (l && l.b && z.b && abs(l.y - z.y) < 2) l.gap = z.x - l.x - l.w; k.t.push(z); }); return k; };
     const u = led ? K.unit() : 0, whole = e => { if (!u) return box(e); const r = e.getBoundingClientRect(); e.style.translate = `${round(r.left * u) / u - r.left}px ${round(r.top * u) / u - r.top}px`; const b = box(e); e.style.translate = ''; return b; };
     const line = el.querySelector('.line'); if (line && !line.classList.contains('sr')) each(line, /\S/gu, z => q.letters.push(z));
@@ -456,6 +456,7 @@
   }
 
   const PAGES = [pageName, pageArr, pageVid, pageX2, pageGrow, pageSaid];
+  const has = n => document.documentElement.classList.contains(n), PAINTED = has('letters') || has('repaints') && matchMedia('(prefers-color-scheme:dark)').matches || !!(window.CSS && (CSS.supports('-moz-appearance', 'none') || CSS.supports('-moz-user-select', 'none')));
   let snap = null, img = null, shown = -1, todo = [], tick = 0; const made = new Set();
   function show(n) { if (n === shown) return; shown = n; beats.forEach((b, i) => b.el && b.el.classList.toggle('here', i === n)); }
   function paint(n, c, x, t, v, words) { PAGES[n](c, x, t, v, ageOf(n, t)); if (words) { printed(c, n); strips(c, n, v.still ? 1 : x); } }
@@ -477,7 +478,7 @@
       if (f > DISC || f === DISC && (x >= NEAR || v.still)) { snap = null; drop = null; return quotes(c, f, x, gone, still, t, v); }
       const p = turned(x, n), over = n === 4 ? pulled() : n === DISC ? DROP : led ? 0.9999 : 1, air = (n < 4 ? led ? x : p : x) < over, last = n && air && (!led || n > 3 || p < 0.8);
       if (last) { const m = clocks[n - 1], fresh = led && (s < HOLD[n - 1] + PAST || mine(n - 1, t) % 4.3 > 4.17) ; if (m.start === null) m.start = mine(n - 1, t) - 99; if (fresh && m.held !== null) { m.off = t - m.held; m.held = null; } if (fresh || snap !== n - 1) { const q = mine(n - 1, t); if (!fresh) m.held = q; alone = n === DISC ? {} : null; img = K.screen('c2sheet', g => paint(n - 1, g, 1, q, v, true)); drop = alone && { img, man: alone.man, t: q }; alone = null; snap = fresh ? null : n - 1; } } else snap = null; if (!last || n !== DISC) drop = null;
-      show(still ? n : -1); if (n === DISC) { act.i = -1; pageSaid(c, x, mine(n, t), v, 0, 0, false); } else if (last && n === 4) pull(c, 1 - pow(1 - gently(x / pulled()), 1.35), img, v, () => paint(4, c, x, mine(4, t), v, true)); else { paint(n, c, x, mine(n, t), v, !still); if (air) turn(c, p, last ? img : null, v, n ? { hand: led } : FIRST_SHEET()); }
+      show(still && !PAINTED ? n : -1); if (n === DISC) { act.i = -1; pageSaid(c, x, mine(n, t), v, 0, 0, false); } else if (last && n === 4) pull(c, 1 - pow(1 - gently(x / pulled()), 1.35), img, v, () => paint(4, c, x, mine(4, t), v, true)); else { paint(n, c, x, mine(n, t), v, !still || PAINTED); if (air) turn(c, p, last ? img : null, v, n ? { hand: led } : FIRST_SHEET()); }
       if (still && !v.still) { plan(n + 1); if (++tick % 5 === 0) work(); }
     },
     off() { show(-1); snap = null; act.i = -1; },
@@ -496,7 +497,7 @@
   const at = s => HOLD.findIndex(h => abs(s - h) < (led ? PAST + 1e-4 : 0.05));
   function quotes(c, f, x, gone, still, t, v) {
     const q = mine(DISC, t), wave = f > DISC && x < 1 && !still, i = f - DISC - (wave ? 1 : 0); if (still) { if (act.i !== i) { act.i = i; act.at = q; } } else if (wave && x > 0.1 && x < 0.9) act.i = -1;
-    show(still ? f : -1); pageSaid(c, 1, q, v, 0, gone, still, i, wave ? x : 0); if (still && !v.still) { plan(DISC); if (++tick % 3 === 0) work(); }
+    show(still && !PAINTED ? f : -1); pageSaid(c, 1, q, v, 0, gone, still && !PAINTED, i, wave ? x : 0); if (still && !v.still) { plan(DISC); if (++tick % 3 === 0) work(); }
   }
   const again = q => { if (q - toy.again < 1.3) return true; toy.from = min(ALL, showing(max(0, q - clocks[4].start), q)[1]); toy.again = q; toy.waves = []; return true; };
   const wave = (x, y, q) => { toy.waves = toy.waves.filter(z => q - z.t < 2.6).slice(-2); toy.waves.push({ x, y, t: q }); return true; };
