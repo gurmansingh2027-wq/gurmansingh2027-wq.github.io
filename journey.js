@@ -165,7 +165,7 @@ journey: {
     if (swipe || free || gone || e.ctrlKey || e.metaKey) return; const vv = window.visualViewport; if (vv && vv.scale > 1.01 && (e.deltaY > 0 ? vv.offsetTop + vv.height < root.clientHeight - 1 : vv.offsetTop > 1)) return;
     if (Math.abs(e.deltaX) > 2 * Math.abs(e.deltaY)) return;
     const box = e.target.closest && e.target.closest('.beat.tall'), d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1); if (box && (d > 0 ? box.scrollTop + box.clientHeight < box.scrollHeight - 1 : box.scrollTop > 1)) return;
-    if (!back && e.cancelable) e.preventDefault(); if (!d) return; if (byFinger) { ranOn(); byFinger = false; sat = true; } const heard = performance.now(); late(heard);
+    if (!back && e.cancelable) e.preventDefault(); if (!d) return; const kept = byFinger && !back; if (kept) { ranOn(); byFinger = false; sat = true; } const heard = performance.now(); late(heard);
     if (!back && !e.cancelable) { if (aim < 0) aim = put0 = window.scrollY || 0; aimT = heard; }
     const T = Math.abs(heard - e.timeStamp) < 3000 ? e.timeStamp : heard,  real = Math.max(0, T - P.t), lost = jam(P.t, T), gap = Math.max(0, real - lost), a = Math.abs(d), dir = d > 0 ? 1 : -1, busy = lost > 0, n = busy || gap <= 60 ? clamp(Math.round(real / 16), 1, 60) : 1; P.t = Math.max(P.t, T); if (busy) P.jam = T;
     P.even = a === P.last ? P.even + 1 : 0; P.last = a; P.run = gap > 60 ? 0 : P.run + 1; const notch = P.notch = a >= 40 && (gap > 60 || P.even > 1 && P.even >= P.run);
@@ -184,7 +184,7 @@ journey: {
       else {
         const w = [0, 130, 260, 390].map(i => heardIn(T - i - 130, T - i)), even = !P.dead && since > (still ? 900 : 520)  && T - P.jam > 520 && speed < 1.8 && w[0] + w[1] > (w[2] + w[3]) * 0.86 && Math.max(...w) < Math.min(...w) * 1.4; P.more = even ? P.more + a : 0; if (even && (speed > 0.25 || P.more > 90)) fresh();
       }
-      if (P.caught) return;
+      if (P.caught) { if (kept) { byFinger = true; sat = false; idle = 0; } return; }
     }
     const y0 = at, M = marks(), Y = j => M[clamp(j, 0, M.length - 1)].y; edge = j => Math.min(60, Math.abs(Y(j) - Y(j - dir)) * NEAR); let k = dir > 0 ? 0 : M.length - 1; while (M[k] && ((Y(k) - y0) * dir <= 1 || M[k + dir] && P.near && (Y(k) - P.from) * dir < edge(k))) k += dir;
     if (!M[k]) { P.caught = true; P.step = T; P.more = 0; return; }
@@ -296,18 +296,19 @@ journey: {
     }
   });
   for (const n of ['touchstart', 'touchend', 'touchcancel']) addEventListener(n, e => {
-    if (n === 'touchstart') { letGo(); aim = -1; land = null; if (!swipe && !free && ready && !fingers) { ranOn(); lead = Math.round(Q0); play = 1; } }
+    if (n === 'touchstart' && e.touches.length === 1) fingers = 0;
+    if (n === 'touchstart') { letGo(); aim = -1; land = null; if (!swipe && !free && ready && !fingers) { ranOn(); lead = Math.round(Q0); play = 1; if (!live && !still) { byFinger = true; sat = false; idle = 0; }  } }
     if (tight && ready && !fingers && e.touches.length) { const u = qOf((window.scrollY || 0) / v.real) - mid; if (Math.abs(u) > 0.12) near(mid + (Math.abs(u) > 1.5 ? Math.round(u) : Math.sign(u))); }
     fingers = e.touches.length;
   }, { passive: true });
   track.addEventListener('focusin', e => { if (hush) return; const el = e.target.closest('.beat'), b = el && BEATS.find(q => q.el === el); if (b && ready && (!live || part !== b)) toStop(b.k, true); });
-  let pointed = false; addEventListener('pointerdown', () => { pointed = true; }, true); addEventListener('keydown', e => { if (e.key === 'Tab') pointed = false; }, true);
+  let pointed = false; addEventListener('pointerdown', e => { pointed = true; if (byFinger && e.pointerType === 'mouse' && e.clientX >= root.clientWidth) play = 1e3;  }, true); addEventListener('keydown', e => { if (e.key === 'Tab') pointed = false; }, true);
   addEventListener('keydown', e => {
+    if (byFinger && !back && (e.key === 'End' || e.key === 'Home')) { lead = e.key === 'End' ? STOPS.length - 1 : 0; play = 0; }
     if (!ready || back || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !root.classList.contains('open')) return; const f = document.activeElement, busy = f && f.closest && f.closest('button,a,input,textarea,select');
     const field = !!busy && busy.matches('input,textarea,select'), space = e.key === ' '; if (!field) { const h = here(); if (h && h.w.key && h.w.key(e.key, h.s, T(), !!busy, e.repeat)) { e.preventDefault(); redraw(); return; } }
     if (space && busy && !field) { if (!pointed && busy.tagName === 'BUTTON') return; if (!pointed && busy.matches('[data-sheet],[data-act]')) { e.preventDefault(); if (!e.repeat) busy.click(); return; }  f.blur(); }
     const d = e.key === 'PageDown' || !field && (e.key === 'ArrowDown' || space && !e.shiftKey) ? 1 : e.key === 'PageUp' || !field && (e.key === 'ArrowUp' || space && e.shiftKey) ? -1 : 0;
-    if (byFinger && !field && (e.key === 'End' || e.key === 'Home')) { lead = e.key === 'End' ? STOPS.length - 1 : 0; play = 0; }
     if (!d) return; if (e.repeat && Math.abs(q - Q0) > 0.02) { e.preventDefault(); return; }  const u = Q0, k = d > 0 ? Math.floor(u + 0.03) + 1 : Math.ceil(u - 0.03) - 1; if (k < 0 || k >= STOPS.length) return; e.preventDefault(); toStop(k);
   });
   addEventListener('keydown', e => {

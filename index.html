@@ -123,6 +123,7 @@ canvas:focus-visible{outline-offset:-3px;outline-color:var(--paper);box-shadow:n
 @keyframes pip{30%{transform:scale(1.35)}}
 #go{flex:1 1 0;overflow:hidden;background:var(--go,var(--paper));color:var(--gofg,var(--ink))}
 #go .t{display:flex;align-items:center;gap:9px}
+.swipe #go .t{pointer-events:none}
 #go .t::after{content:"";flex:none;width:9px;height:9px;margin-right:2px;border:solid;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
 #go .t.out{position:absolute;inset:0;justify-content:center;animation:goout .26s both cubic-bezier(.5,0,.8,.4)}
 #go.pop .t:not(.out){animation:goin .42s .1s both cubic-bezier(.2,.9,.3,1.3)}
@@ -717,7 +718,7 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 <script src="w-builds.js?v=71ace31f" fetchpriority="low" onerror="lost=1"></script>
 <script src="w-game.js?v=08441b58" fetchpriority="low" onerror="lost=1"></script>
 <script src="w-end.js?v=604dfcfa" fetchpriority="low" onerror="lost=1"></script>
-<script src="journey.js?v=fe5fbe91" fetchpriority="low" onerror="lost=1"></script>
+<script src="journey.js?v=465a6aab" fetchpriority="low" onerror="lost=1"></script>
 <script src="call.js?v=c396891e" fetchpriority="low"></script>
 <script>
 (function(){var again=false;try{again=!sessionStorage.getItem('again');if(lost)sessionStorage.setItem('again','1');else sessionStorage.removeItem('again')}catch(e){}
