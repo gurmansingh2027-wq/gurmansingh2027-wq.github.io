@@ -36,7 +36,7 @@ scene: {
   const KIDS = ['Are we done yet?', "I’m with my dad.", 'Can we go home?'];
   const ASK = 'Where do I buy?';
   const FOUND = "There’s one.";
-  const CUE = 'This way.';
+  const CUE = 'This way.', FINGER = /[?&]snap\b/.test(location.search) || !!(window.matchMedia && matchMedia('(pointer:coarse)').matches), SAYS = FINGER ? 'Swipe up.' : CUE;
   const LABEL = {
     dark: 'A crowd in the dark. One person is asking where to buy. Press Enter to find them.',
     lit: 'The lights are on. A crowd, and one customer in orange standing on the headline. Press Enter and the customer does a trick.',
@@ -54,13 +54,13 @@ scene: {
   let W = 0, H = 0, boxW = 0, boxH = 0, dpr = 1, PH = 80, type = null, sprites = [], people = [], hero = null, bandTop = 0, textEnd = 0;
   let phase = 'dark', clock = 0, last = 0, foundT = 0, holdT = 0, seconds = 0, alone = false, lineKick = -9, kickBy = 1;
   let auto = true, homeT = null, homeX = 0, homeY = 0, seek = false, skipped = false, down = false, touched = -9, byTouch = false;
-  let calling = false, askBox = null, talkBox = null, plain = [], said = 0, mute = false, muteT = -99, cueBox = null;
+  let calling = false, askBox = null, talkBox = null, plain = [], said = 0, mute = false, muteT = -99, cueBox = null, cueWas = false;
   let act = null, flight = null, nextMove = 0, trickN = 0, dead = false, landT = 0;
   const finger = { on: false, x: 0, y: 0, x0: 0, y0: 0, t0: 0, moved: false, drag: false, dragT: 0 };
   let nudge = null;
   const torch = { x: 0, y: 0, tx: 0, ty: 0, r: 130 };
   const mouse = { x: -999, y: -999 };
-  let speaker = null, speakT = 0;
+  let speaker = null, speakT = 0, handX = 0, taps = 0;
 
   const rnd = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -230,13 +230,14 @@ scene: {
     }
   }
 
+  const onCue = (x, y) => { const u = cueBox; return !!u && phase === 'lit' && x > u.x - 10 && x < u.x + u.w + 10 && y > u.y - 10 && y < u.y + u.h + 10; };
   function pill(x, y, w, h) { const r = h / 2; ctx.beginPath(); ctx.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5); ctx.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2); ctx.closePath(); }
   function where_(p, text, down) {
-    const a = p.flying ? { x: p.x, y: p.y - p.h * 1.1 } : head(p), slim = W < 350 || !!down && W < 370 , fs = slim ? 14 : W < 600 ? 16 : 18;
+    const a = p.flying ? { x: p.x, y: p.y - p.h * 1.1 } : head(p), slim = W < 350 || !!down && W < 370 , less = down && W < 336 ? W / 350 : 1 , fs = (slim ? 14 : W < 600 ? 16 : 18) * less;
     ctx.font = `600 ${fs}px Sans, sans-serif`;
-    const tw = ctx.measureText(text).width, in_ = slim ? 10 : 14, w = tw + in_ * 2 + (down ? 20 : 0), h = fs + 20;
-    const beside = p.flying && a.y - h - 12 < 6, right = a.x + p.h * 0.24 + 9 + w <= W - 4, ex = a.x + (right ? 1 : -1) * p.h * 0.24, ey = p.y - p.h * 0.86;
-    let x = beside ? (right ? ex + 9 : ex - 9 - w) : clamp(a.x - w / 2, 10, W - w - 10), y = beside ? clamp(ey - h / 2, 6, H) : Math.max(a.y - h - 12, phase === 'lit' && !p.flying ? textEnd + 6 : 6), over = false;
+    const tw = ctx.measureText(text).width, in_ = (slim ? 10 : 14) * less, w = tw + in_ * 2 + (down ? 20 * less : 0), h = fs + 20;
+    const beside = p.flying && a.y - h - 12 < 6, right = a.x + p.h * 0.24 + 9 * less + w <= W - 4, ex = a.x + (right ? 1 : -1) * p.h * 0.24, ey = p.y - p.h * 0.86;
+    let x = beside ? (right ? ex + 9 * less : ex - 9 * less - w) : clamp(a.x - w / 2, 10, W - w - 10), y = beside ? clamp(ey - h / 2, 6, H) : Math.max(a.y - h - 12, phase === 'lit' && !p.flying ? textEnd + 6 : 6), over = false;
     if (HIM && !(p.flying && phase === 'lit')) {
       const M = brow(); if (x < M.x1 && x + w > M.x0 && y < M.y1 && y + h + 9 > M.y0) { const x2 = a.x > man.x ? M.x1 : M.x0 - w; if (x2 >= 3 && x2 + w <= W - 3 && a.x > x2 + 6 && a.x < x2 + w - 6) x = x2; else { over = true; if (p.hot) x = clamp(x2, 3, W - 3 - w); } }
     }
@@ -252,9 +253,9 @@ scene: {
     ctx.fillStyle = hot ? HOT : INK; pill(x, y, w, h); ctx.fill(); tail(); ctx.fill();
     ctx.fillStyle = hot ? INK : PAPER; ctx.textBaseline = 'middle'; ctx.fillText(text, x + in_, y + h / 2 + 1); ctx.textBaseline = 'alphabetic';
     if (down) {
-      const mx = x + in_ + tw + 12, my = y + h / 2 - 1 + (still ? 0 : 2.5 * Math.sin(clock * 5));
+      const z = FINGER ? -1 : 1, mx = x + in_ + tw + Math.min(12, w - in_ * 2 - tw - 8), my = y + h / 2 - z + (still ? 0 : 2.5 * Math.sin(clock * 5));
       ctx.strokeStyle = hot ? INK : PAPER; ctx.lineWidth = 2.4; ctx.lineCap = ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(mx - 5, my - 2); ctx.lineTo(mx, my + 4); ctx.lineTo(mx + 5, my - 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(mx - 5, my - 2 * z); ctx.lineTo(mx, my + 4 * z); ctx.lineTo(mx + 5, my - 2 * z); ctx.stroke();
     }
     ctx.restore();
     return { x, y, w, h: h + 9 };
@@ -279,7 +280,7 @@ scene: {
     else if (phase === 'dark') { if (clock - speakT > 0.3) speaker = null; }
     else if (still) speaker = null;
     else if (clock - foundT > 9 && clock - speakT > 4) {
-      const front = people.filter(p => !p.hot && !p.run && !(HIM && Math.abs(p.x - man.x) < man.h * 0.27 && p.y > man.y - man.h * 1.1) && p.x > 90 && p.x < W - 90 && s0(p) > 0.8 && head(p).y - 54 > textEnd && !(withCall && p.x > W - 210 && p.y > H - 120) && !where_(p, p.line).over);
+      const front = people.filter(p => !p.hot && !p.run && !(HIM && Math.abs(p.x - man.x) < man.h * 0.27 && p.y > man.y - man.h * 1.1) && p.x > 90 && p.x < W - 90 && s0(p) > 0.8 && head(p).y - 54 > textEnd && !(withCall && p.x > W - 210 && p.y > H - 120) && !where_(p, p.line).over && !(FINGER && !Stage.scrolled && !(where_(p, p.line).x + where_(p, p.line).w < handX)));
       speaker = front[Math.floor(Math.random() * front.length)] || null; speakT = clock;
     }
   }
@@ -317,7 +318,7 @@ scene: {
     if (n > 0.38) for (const p of people) if (!p.hot && !p.run && Math.random() < 0.07) p.cheer = clock + rnd(0.4, 1.3);
   }
 
-  const mum = i => { const q = type.perch, s = q.spots[i]; if (!s) return false; const B = where_({ flying: true, x: s.x, y: s.y, h: q.h }, CUE, true); return B.beside && !B.right && B.x < q.left + 6; };
+  const mum = i => { const q = type.perch, s = q.spots[i]; if (!s) return false; const B = where_({ flying: true, x: s.x, y: s.y, h: q.h }, SAYS, true); return B.beside && !B.right && B.x < q.left + 6; };
   const later = () => { nextMove = clock + (hero.landed && mum(hero.spot) ? rnd(0.9, 1.7) : rnd(3.4, 6.4)); };
   const openSide = x => W - x > x - type.perch.left ? 1 : -1;
   const turnThen = f => act.play('turn', clock, () => { hero.face *= -1; act.mirror(); f(); });
@@ -455,18 +456,19 @@ scene: {
     if (speaker !== told.p || speaker && speaker.line !== told.line) { if (told.p) went = { p: told.p, line: told.line, t: clock }; told = { p: speaker, line: speaker && speaker.line, t: clock }; }
     if (went && clock - went.t < 0.16 && !still) bubble(went.p, went.line, false, 1 - (clock - went.t) / 0.16); else went = null;
     if (speaker) { const u = clamp((clock - told.t - (went ? 0.1 : 0)) / 0.26, 0, 1) - 1; talkBox = bubble(speaker, speaker.line, false, still ? 1 : Math.max(0.02, 1 + 2.7 * u * u * u + 1.7 * u * u)); } else talkBox = null;
-    ctx.translate(0, up); cueBox = null;
+    ctx.translate(0, up); cueWas = !!cueBox; cueBox = null;
     if (hero.flying) {
       paintHero();
       if (clock - foundT < HOLD + 0.3) askBox = bubble(hero, ASK, true);
       else if (hero.landed && !Stage.scrolled && (still || clock - landT > 2.2)) {
-        const no = !still && (!!flight || mum(hero.spot)); if (no !== mute) { mute = no; muteT = clock; }
+        const no = !still && (!!flight || mum(hero.spot)); if (no !== mute) { mute = no; muteT = no && !cueWas ? -99 : clock; }
         const praise = alone && !still && clock - landT < 4.6;
-        const z = still ? 1 : mute ? 1 - (clock - muteT) / 0.12 : pop(clock - Math.max(landT + (alone && !praise ? 4.6 : 2.2), muteT)); if (z > 0.02) cueBox = praise ? bubble(hero, `${seconds} second${seconds === 1 ? '' : 's'}!`, true, z) : bubble(hero, CUE, true, z, true);
+        const z = still ? 1 : mute ? 1 - (clock - muteT) / 0.12 : pop(clock - Math.max(landT + (alone && !praise ? 4.6 : 2.2), muteT)); if (z > 0.02) cueBox = praise ? bubble(hero, `${seconds} second${seconds === 1 ? '' : 's'}!`, true, z) : bubble(hero, SAYS, true, z, true);
       }
     }
     else if (calling) askBox = bubble(hero, ASK, true, pop(clock - CALL));
     ctx.translate(0, -up);
+    handX = 0; if (full && hero.landed && Stage.journey && Stage.journey.sign) handX = Stage.journey.sign(ctx, clock - landT - (alone ? 2.4 : 0) , HIM ? brow().x1 : 0, textEnd) || 0;
   }
   const SHARP = [2, 1.5, 1.2]; let level = 0, last1 = 0, late = 0, count = 0, before = 0, calm = 1000, fixed = false, ratio = devicePixelRatio;
   const coarser = () => { const now = Math.min(devicePixelRatio || 1, SHARP[level]); for (let n = level + 1; n < SHARP.length; n++) if (SHARP[n] <= now * 0.9) return n; return 0; };
@@ -507,7 +509,7 @@ scene: {
     listen(); frame();
   }
   function fail(e) {
-    dead = true; root.className = ''; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = PAPER;
+    dead = true; root.className = ''; stage.style.minHeight = ''; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = PAPER;
     try { const sy = $('say'); if (sy) sy.removeAttribute('style'); const J = window.Stage && window.Stage.journey; if (J && J.plain) J.plain(); } catch (e2) {}
     if (window.console) console.error(e);
   }
@@ -555,7 +557,7 @@ scene: {
   }
   const show = yes => { const el = $('say'); if (el) el.classList.toggle('on', yes); };
   function begin() {
-    phase = 'dark'; clock = 0; man.t0 = man.move = man.q = null; man.arm = man.ta = 0; holdT = 0; lineKick = -9; kickBy = 1; speaker = null; speakT = -9;
+    phase = 'dark'; clock = 0; man.t0 = man.move = man.q = null; man.arm = man.ta = 0; holdT = 0; lineKick = -9; kickBy = 1; speaker = null; speakT = -9; taps = 0;
     auto = true; homeT = null; seek = false; skipped = false; down = false; touched = -9; calling = false; askBox = null; flight = null; mute = false; muteT = -99; trickN = 0; nextMove = 0;
     finger.on = finger.drag = false; nudge = null; mouse.x = mouse.y = -999;
     act = Hero.actor(thud);
@@ -596,7 +598,7 @@ scene: {
         if (e.timeStamp - finger.qt >= 40) { finger.py = finger.qy; finger.pt = finger.qt; finger.qy = y; finger.qt = e.timeStamp; }
         if (!finger.moved && Math.hypot(x - finger.x0, y - finger.y0) > 10) { finger.moved = true; if (!finger.drag) { finger.drag = true; finger.dragT = clock; } }
       }
-    } else { mouse.x = x; mouse.y = y; if (!away()) cv.style.cursor = phase === 'lit' && !still && (onHim(x, y) || onMan(x, y)) ? 'pointer' : ''; }
+    } else { mouse.x = x; mouse.y = y; if (!away()) cv.style.cursor = phase === 'lit' && !still && (onHim(x, y) || onMan(x, y) || onCue(x, y)) ? 'pointer' : ''; }
     if (still && phase === 'lit' && !away()) { listen(); frame(); }
   });
   cv.addEventListener('contextmenu', e => { if (e.pointerType ? e.pointerType === 'touch' : byTouch) e.preventDefault(); });
@@ -620,7 +622,7 @@ scene: {
       const [x, y] = where(e), dx = x - finger.x0, dy = y - finger.y0;
       const held = e.timeStamp - finger.t0, upright = Math.abs(dx) < -dy * 0.6, speed = (y - finger.py) / Math.max(16, e.timeStamp - finger.pt);
       if (upright && ((held < 320 && dy < -70) || (held < 700 && dy < -50 && speed < -0.5))) send(true);
-      else if (!finger.moved) { finger.drag = false; take(finger.x0, finger.y0); }
+      else if (!finger.moved) { finger.drag = false; take(finger.x0, finger.y0); if (++taps > 2 && Math.hypot(finger.x0 - hero.x, finger.y0 - hero.y + PH * 0.5) > torch.r * 0.8) send(true); }
     }
     finger.on = false; down = false; touched = clock;
   }
@@ -650,7 +652,7 @@ scene: {
     get W() { return W; }, get H() { return H; }, get room() { return boxH; }, get dpr() { return dpr; }, get PH() { return PH; },
     get people() { return people; }, get hero() { return hero; }, get act() { return act; }, get sprites() { return sprites; },
     get clock() { return clock; }, get phase() { return phase; }, get type() { return type; }, get bandTop() { return bandTop; }, get textEnd() { return textEnd; },
-    get kick() { return hero && hero.landed ? kickAt(clock - lineKick) : 0; },
+    onCue, get kick() { return hero && hero.landed ? kickAt(clock - lineKick) : 0; },
     im, pal, depth, s0, pill, paintType, paint: () => frame(), letterTops, thud, back, openSide, finish, tidy, settle: () => { if (still) settle(); },
     journey: null, busy: false, scrolled: false, lift: 0,
   };
@@ -666,6 +668,8 @@ scene: {
     const typing = () => stage.clientWidth === boxW && stage.clientHeight < boxH && document.activeElement && document.activeElement.id === 'tel' && matchMedia('(pointer:coarse)').matches;
     let w; const fit = () => { clearTimeout(w); if (typing()) { cv.style.height = H + 'px'; return; } w = setTimeout(safely(() => { if (stage.clientWidth === boxW && stage.clientHeight === boxH) { cv.style.height = H > boxH + 1 ? H + 'px' : ''; return; } size(); if (still && !away()) settle(); }), 120); };
     if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else addEventListener('resize', fit);
+    let tallest = 0, across = 0; const reach = () => { if (dead) return; const w = document.documentElement.clientWidth, h = innerHeight, z = window.visualViewport; if (z && Math.abs(z.scale - 1) > 0.01) return;  if (w !== across || h < tallest - 160) { across = w; tallest = 0; stage.style.minHeight = ''; } tallest = Math.max(tallest, h); if (stage.clientHeight < tallest - 20) stage.style.minHeight = tallest + 'px'; };
+    if (matchMedia('(pointer:coarse)').matches) { reach(); addEventListener('resize', reach); }
   }));
   window.sceneOn = true;
   window.__scene = { get s() { return { phase, clock, hero: hero && { x: hero.x, y: hero.y, h: hero.h, face: hero.face, spot: hero.spot }, n: people.length, torch, seconds, W, H, bandTop, PH, size: type.size, auto, calling, seek, move: act && act.now, perch: type.perch, askBox, talkBox, cueBox, brow: HIM ? brow() : null, textEnd }; } };

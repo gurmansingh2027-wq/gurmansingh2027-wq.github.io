@@ -12,9 +12,11 @@ journey: {
   let STOPS = [], Q0 = 0, q = 0, qv = 0, jump = false, fingers = 0;
   const FOLD = swipe ? 1 : 0.9, WAY = swipe ? 1.1 : 1.8, REST = 0.06;
 
+  let least = { W: 0, h: 0 };
   function layout() {
     if (gone) return; const W = v.W = S.W, H = v.H = S.H; if (!W) return;
-    const real = v.real = Math.min(H, $('svh').offsetHeight || innerHeight || H);
+    let real = $('svh').offsetHeight || innerHeight || H;
+    if (swipe) { if (least.W !== W || real > least.h + 160) least = { W, h: real }; else real = least.h = Math.min(least.h, real); } v.real = real = Math.min(H, real);
     v.wide = W >= real * 1.1 && (W >= 760 || (W >= 520 && real < 480)); v.short = v.wide && real < 480; const VH = v.VH = Math.max(real, W >= 520 ? 270 : 400);
     v.pad = S.gap(); v.dpr = S.dpr; v.bot = VH - (v.short ? 66 : v.wide ? 92 : 84);
     root.classList.toggle('wide', v.wide); root.classList.toggle('short', v.short);
@@ -40,7 +42,14 @@ journey: {
     if (swipe) { while (pins.length < STOPS.length) { const e = document.createElement('i'); e.className = 'pin'; e.setAttribute('aria-hidden', 'true'); track.appendChild(e); pins.push(e); } pins.forEach((e, i) => { if (STOPS[i]) e.style.top = yPx(i) + 'px'; }); near(mid); }
   }
   const pins = []; let mid = 0, restY = 0, restT = 0;
+  const putsBack = swipe && !tight && !CSS.supports('selector(:heading)') , holds = yes => { clearTimeout(holdT); root.style.scrollSnapType = yes ? '' : 'none'; }; let sent = -1, sends = 0, holdT = 0, downY = 0;
+  function send(k) { sent = k; holds(false); scrollTo(0, yPx(k)); if (++sends < 4) holdT = setTimeout(holds, 400, true); }
+  function stays(y) {
+    if (root.clientWidth !== keepW) return yPx(sent);  if (Math.abs(y - yPx(sent)) <= 1) return y; if (Math.abs(y - yPx(Math.round(qOf(y / v.real)))) <= 1) { if (fingers) return yPx(sent);  send(sent); return window.scrollY || 0; } if (!root.style.scrollSnapType) sent = -1; return y;
+  }
+  if (putsBack) addEventListener('touchmove', e => { if (sent >= 0 && Math.abs(e.touches[0].clientY - downY) > 12 && Math.abs((window.scrollY || 0) - yPx(sent)) > 1) sent = -1; }, { passive: true });
   function near(k) { mid = clamp(k, 0, Math.max(0, STOPS.length - 1)); pins.forEach((e, i) => { const off = !STOPS[i] || tight && Math.abs(i - mid) > 1; if (e.hidden !== off) e.hidden = off; }); }
+  function home(u) { const k = Math.round(u), z = window.visualViewport; if (Math.abs(u - k) > 0.02 && !(z && z.scale > 1.01) ) { restT = 0; toStop(k); Q0 = k; } else if (k !== mid) near(k); }
   const yPx = k => Math.ceil(STOPS[clamp(k, 0, STOPS.length - 1)].y * v.real - 0.001);
   function qOf(y) { let k = 0; while (k < STOPS.length - 2 && y >= STOPS[k + 1].y) k++; const A = STOPS[k], B = STOPS[k + 1]; return k + clamp((y - A.y) / (B.y - A.y), 0, 1); }
   function xAt(p) {
@@ -90,7 +99,7 @@ journey: {
     if (ring && live && b && (swipe || still)) ring.style.setProperty('--far', (b.k / (STOPS.length - 1)).toFixed(3));
   }
   let ownA = null, ownW = '', ownAt = 0, goAt = -9e9, goE = -9e9, goT = -9e9, goX = 0, goY = 0;
-  if (go) go.addEventListener('click', e => { const t = performance.now(), p = Math.abs(t - e.timeStamp) < 5000 ? e.timeStamp : t, key = !e.detail, same = key || Math.hypot(e.clientX - goX, e.clientY - goY) < 12; if (e.isTrusted && ownAt > goAt && (p - goE < (same ? 1500 : 900) || key && p - goT < 700)) { e.preventDefault(); e.stopPropagation(); goT = p; } else { goAt = t; goE = goT = p; goX = e.clientX; goY = e.clientY; } }, true);
+  if (go) go.addEventListener('click', e => { const t = performance.now(), p = Math.abs(t - e.timeStamp) < 5000 ? e.timeStamp : t, key = !e.detail, same = key || Math.hypot(e.clientX - goX, e.clientY - goY) < 12; if (e.isTrusted && ownAt >= goAt  && (p - goE < (same ? 1500 : 900) || key && p - goT < 700)) { e.preventDefault(); e.stopPropagation(); goT = p; } else { goAt = t; goE = goT = p; goX = e.clientX; goY = e.clientY; } }, true);
   if ($('book')) $('book').addEventListener('click', e => { if (e.detail && performance.now() - goAt < 2000 && Math.hypot(e.clientX - goX, e.clientY - goY) < 12) { e.preventDefault(); e.stopPropagation(); } }, true);
   function own(b, id) {
     const a = b && b.el && b.el.querySelector('.go'); if (!go || !a) return;
@@ -115,7 +124,7 @@ journey: {
 
   let ringQ = -1, neat = false;
   function takeOver() {
-    live = true; S.finish(); stage.classList.add('far'); lab = S.cv.getAttribute('aria-label'); first = null; q = qv = 0; neat = false;
+    live = true; S.finish(); stage.classList.add('far'); lab = S.cv.getAttribute('aria-label'); first = null; q = signQ; qv = signQ = 0; neat = false;
   }
   function handBack() { off(false); if (part && part.off) part.off(); if (L[on] && L[on].off) L[on].off(); live = false; on = -1; cur = 0; part = null; const el = $('say'); if (el) { el.style.transition = 'none'; el.style.visibility = ''; } stage.classList.remove('far'); if (el) { void el.offsetWidth; el.style.transition = ''; } chrome(); if (!still) S.back(); }
   function opening(c) {
@@ -209,11 +218,11 @@ journey: {
   addEventListener('wheel', wheel, { passive: false });
   function turn(dt) {
     if (gone) return false; now = S.clock; if (!ready) return false;
-    let y = window.scrollY || 0; const t1 = performance.now(); late(t1); frameD = Math.min(80, t1 - frameT); frameT = t1; if (aim >= 0) y = led(y, t1, dt);
+    let y = window.scrollY || 0; const t1 = performance.now(); late(t1); frameD = Math.min(80, t1 - frameT); frameT = t1; if (aim >= 0) y = led(y, t1, dt); if (sent >= 0) y = stays(y);
     Q0 = clamp(held < 0 ? qOf(y / v.real) : held, 0, STOPS.length - 1); if (y > 3) S.scrolled = true;
     if (byFinger && aim < 0 && held < 0) Q0 = clamp(Q0, lead - play, lead + play);
     if (tight) {
-      if (fingers || Math.abs(y - restY) > 0.5) { restY = y; restT = 0; } else if ((restT += Math.min(dt, 0.04)) > (Math.abs(Q0 - Math.round(Q0)) < 0.02 ? 0.12 : 0.7) && Math.round(Q0) !== mid) near(Math.round(Q0));
+      if (fingers || Math.abs(y - restY) > 0.5) { restY = y; restT = 0; } else if ((restT += Math.min(dt, 0.04)) > (Math.abs(Q0 - Math.round(Q0)) < 0.02 ? 0.12 : 0.7)) home(Q0);
       Q0 = clamp(Q0, mid - 1, mid + 1);
     } if (root.clientWidth === keepW) keepQ = Q0;
     if (!live) { if (Q0 < 0.02) { if (byFinger) comeToRest(y, dt);  return false; } takeOver(); }
@@ -224,17 +233,49 @@ journey: {
   let waiting = 0;
   function stillTurn() { try { stillPicture(); } catch (e) { S.fail(e); } }
   function stillPicture() {
-    if (gone || !ready || !still) return; now = S.clock; const y = window.scrollY || 0; Q0 = q = held < 0 ? qOf(y / v.real) : held; if (y > 3) S.scrolled = true; if (root.clientWidth === keepW) keepQ = Q0;
+    if (gone || !ready || !still) return; now = S.clock; let y = window.scrollY || 0; if (sent >= 0) y = stays(y); Q0 = q = held < 0 ? qOf(y / v.real) : held; if (y > 3) S.scrolled = true; if (root.clientWidth === keepW) keepQ = Q0;
     const p = STOPS[Math.round(Q0)]; if (!p.b) { if (live) { handBack(); S.settle(); } return; }
     if (!live) takeOver(); sm = p.x; const at = { i: p.w.i, p: 1, s: p.x - p.w.b }; settleOn(at); paint(at);
   }
   let away = false; const carried = () => away && Math.abs(Q0 - Math.round(Q0)) < 0.004 && Math.abs(Q0 - q) > 0.05, aside = () => away && Math.abs(q - Math.round(q)) < 0.34; function off(yes) { if (yes !== away) root.classList.toggle('away', away = yes); }
   const redraw = () => { if (still && live && !waiting) waiting = requestAnimationFrame(() => { waiting = 0; stillTurn(); }); };
   if (still) { addEventListener('scroll', () => { if (!waiting) waiting = requestAnimationFrame(() => { waiting = 0; stillTurn(); }); }, { passive: true }); if (window.visualViewport) visualViewport.addEventListener('resize', redraw); }
+  if (still && tight) { let w = 0; const calm = ms => { clearTimeout(w); w = setTimeout(() => { if (!ready || gone || fingers || held >= 0) return; const u = qOf((window.scrollY || 0) / v.real); if (ms < 700 && Math.abs(u - Math.round(u)) > 0.02) calm(700); else home(u); }, ms); }; addEventListener('scroll', () => calm(150), { passive: true }); }
+
+  let signQ = 0, signK = 1, signT = null, signOff = false, signAt = null, sayAt = null, sayOn = false, wentT = -9e9, shutT = -9e9; const { seg, smooth, out } = K;
+  const sayWhere = () => { const el = $('say'); if (el && !sayAt) sayAt = K.spots(el, /\S+/g); };
+  const saySheet = on => { const el = $('say'); if (!el || sayOn === on) return; sayOn = on; if (on) { sayWhere(); el.style.transition = 'none'; el.style.visibility = 'hidden'; } else if (!live) { el.style.visibility = ''; void el.offsetWidth; el.style.transition = ''; } };
+  function sign(c, age, brow, low) {
+    if (!swipe || still || live || gone || !ready || S.scrolled && !signQ  || !root.classList.contains('open')) { signQ = 0; signAt = null; saySheet(false); return; }
+    if (signT === null) { signT = S.clock - age + 2; wentT = performance.now() + 1000; }  if (S.clock - signT > 5) signT += 5 * Math.floor((S.clock - signT) / 5); if (fingers) signOff = true; if (signOff && (signK -= frameD / 130) <= 0) { signK = 0; if (!fingers) { signOff = false; signK = 1; signT = S.clock + 0.4; } }  const t = S.clock - signT;
+    const { W, H } = v, x = Math.max(W * (v.wide ? 0.88 : 0.8), brow + 18), up = smooth(seg(t, 0.52, 1.4)); signQ = 0.1 * smooth(seg(t, 0.6, 1.42)) * (1 - smooth(seg(t, 1.5, 2.2))) * signK; if (signQ < 0.0015) signQ = 0; if (t > 0) sayWhere();  saySheet(signQ > 0);
+    if (signQ && L[1].enter) { const pic = K.screen('first', g => { g.drawImage(S.cv, 0, 0, W, H); K.words(g, sayAt, S.INK); }), at = whereAt(xAt(signQ)); c.save(); L[1].enter(c, at.p, T(), v, g => g.drawImage(pic, 0, 0, W, H)); c.restore(); }
+    const k = out(seg(t, 0, 0.42)) * (1 - smooth(seg(t, 1.5, 1.85))), a = Math.min(1, k * 1.6) * signK; signAt = null; if (t < 0 || a < 0.01) return x - 14;
+    const z = clamp(Math.min(W, v.real) / 390, 0.85, 1.5), y0 = v.wide ? v.real * 0.46 : Math.max(v.real * 0.54, low + 24), y1 = Math.min(v.real * 0.97, y0 + v.real * (v.wide ? 0.34 : 0.25)), press = smooth(seg(t, 0.38, 0.52)) * (1 - smooth(seg(t, 1.36, 1.5)));
+    signAt = [x + (1 - k) * 60 * z, lerp(y1, y0, up) + (t < 1 ? (1 - k) * 70 * z : 0)]; c.save(); c.globalAlpha = a; K.hand(c, ...signAt, 0.6 * z * (1 - 0.1 * press), { arm: true, shade: 'rgba(40,30,16,.2)' }); c.restore(); return x - 14;
+  }
+  const close = () => { const z = window.visualViewport; return !!z && z.scale > 1.01; };
+  const foot = () => Math.max(v.bot, dock ? dock.getBoundingClientRect().top - 16 : 0);
+  let tapped = false;
+  function onward(d) {
+    const t = performance.now(), k = Math.round(Q0) + (d || 1); if (!swipe || !ready || gone || back || close() || !root.classList.contains('open') || !live && S.phase !== 'lit' || k < 0 || k >= STOPS.length) return false;
+    if (t - Math.max(wentT, shutT, came) < 450 || Math.abs(Q0 - Math.round(Q0)) > 0.05 || Math.abs(Q0 - q) > 0.35) return false; wentT = t; tapped = !d; toStop(k); return true;
+  }
+  const byHand = e => e.detail || e.pointerType;
+  if (swipe) {
+    document.addEventListener('click', e => {
+      if (!byHand(e) || back || !ready || gone || close() || !e.target.closest || !live && S.phase !== 'lit' ) return; const b = e.target.closest('a,button,input,label,#dock,#sheet'), [x, y] = spot(e); if (b && b.dataset.toy === undefined || live && (L[cur].keeps || y > foot())) return;
+      if (!(x >= v.W * 2 / 3) && (live || !S.onCue(x, y))) return;
+      e.preventDefault(); e.stopPropagation(); onward();
+    }, true);
+    let push = null; const over = () => { push = null; };
+    addEventListener('touchstart', e => { const f = e.touches[0]; push = e.touches.length === 1 && !back && f.clientX > 24 && (live ? !L[cur].keeps : S.phase === 'lit') ? { x: f.clientX, y: f.clientY, t: e.timeStamp, top: window.scrollY || 0 } : null; }, { passive: true }); addEventListener('touchcancel', over, { passive: true });
+    addEventListener('touchend', e => { const p = push, f = e.changedTouches[0]; over(); if (!p || e.touches.length) return; if (Math.abs((window.scrollY || 0) - p.top) > 12) tapped = false; const dx = f.clientX - p.x, dy = f.clientY - p.y; if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.7 && e.timeStamp - p.t < 900 && Math.abs((window.scrollY || 0) - p.top) < 2) setTimeout(onward, 30, dx < 0 ? 1 : -1); }, { passive: true });
+  }
 
   const spot = e => { const r = S.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const here = () => { const at = whereAt(sm); return live && at.p >= 1 && at.i ? { w: L[at.i], s: at.s } : null; };
-  S.cv.addEventListener('click', e => { if (carried()) return; if (aside()) return toStop(Math.round(q)); const h = here(); if (h && h.w.tap && h.w.tap(...spot(e), h.s, T())) redraw(); });
+  S.cv.addEventListener('click', e => { if (carried()) return; if (aside()) return toStop(Math.round(q)); const h = here(), p = spot(e); if (!h) { if (!live && !swipe && ready && !gone && S.onCue(...p)) toStop(1); return; } if (h.w.tap && h.w.tap(...p, h.s, T())) redraw(); else if (swipe && byHand(e) && !h.w.keeps && p[0] > v.W / 3 && p[1] < foot()) onward(); });
   S.cv.addEventListener('pointermove', e => { const h = here(); if (!h || e.pointerType !== 'mouse') return; const [x, y] = spot(e), r = h.w.move && !away ? h.w.move(x, y, h.s, T()) : false; S.cv.style.cursor = r ? 'pointer' : ''; });
 
   const score = {}; let total = 0;
@@ -267,7 +308,7 @@ journey: {
     try { history.pushState({ sheet: id }, ''); pushed = true; } catch (e) {}
   }
   function closeSheet() { if (!back) return; hush = true; if (sheet.close && sheet.open) sheet.close(); else sheet.removeAttribute('open'); shut(); setTimeout(() => { hush = false; }, 0); }
-  function shut() { if (!back) return; restore(); if (pushed) { pushed = false; try { history.back(); } catch (e) {} } hand(from); from = null; }
+  function shut() { if (!back) return; shutT = performance.now(); restore(); if (pushed) { pushed = false; try { history.back(); } catch (e) {} } hand(from); from = null; }
   if (sheet) {
     sheet.addEventListener('close', shut);
     sheet.addEventListener('click', e => { if (e.detail && performance.now() - openedAt < 450) { e.preventDefault(); e.stopPropagation(); } }, true);
@@ -281,7 +322,7 @@ journey: {
     sheet.addEventListener('touchend', e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 90) closeSheet(); y0 = null; }, { passive: true });
     addEventListener('popstate', () => { if (back) { pushed = false; closeSheet(); } });
   }
-  function toStop(k, quick) { held = aim = -1; land = null; tour = 0; P.caught = true; P.again = false; P.step = P.t; P.more = 0;  k = clamp(k, 0, STOPS.length - 1); lead = k; play = 0; if (quick && Math.abs(k - q) > 0.02) jump = true; near(k); scrollTo(0, yPx(k)); seenY = window.scrollY || 0; idle = 0; sat = !byFinger;  keepQ = k; if (still) stillTurn(); }
+  function toStop(k, quick) { held = aim = -1; land = null; tour = 0; P.caught = true; P.again = false; P.step = P.t; P.more = 0;  k = clamp(k, 0, STOPS.length - 1); lead = k; play = 0; if (quick && Math.abs(k - q) > 0.02) jump = true; near(k); seenY = window.scrollY;  if (putsBack) { sends = 0; send(k); } else scrollTo(0, yPx(k)); seenY = window.scrollY || 0; idle = 0; sat = !byFinger;  keepQ = k; if (still) stillTurn(); }
   document.addEventListener('click', e => {
     const t = e.target.closest ? e.target.closest('[data-sheet],[data-go],[data-act],#chap') : null; if (!t) return;
     if (t.id === 'chap') return openSheet('m-chapters', t);
@@ -297,7 +338,7 @@ journey: {
   });
   for (const n of ['touchstart', 'touchend', 'touchcancel']) addEventListener(n, e => {
     if (n === 'touchstart' && e.touches.length === 1) fingers = 0;
-    if (n === 'touchstart') { letGo(); aim = -1; land = null; if (!swipe && !free && ready && !fingers) { ranOn(); lead = Math.round(Q0); play = 1; if (!live && !still) { byFinger = true; sat = false; idle = 0; }  } }
+    if (n === 'touchstart') { letGo(); aim = -1; land = null; if (putsBack) { holds(true); downY = e.touches[0].clientY; } if (!swipe && !free && ready && !fingers) { ranOn(); lead = Math.round(Q0); play = 1; if (!live && !still) { byFinger = true; sat = false; idle = 0; }  } }
     if (tight && ready && !fingers && e.touches.length) { const u = qOf((window.scrollY || 0) / v.real) - mid; if (Math.abs(u) > 0.12) near(mid + (Math.abs(u) > 1.5 ? Math.round(u) : Math.sign(u))); }
     fingers = e.touches.length;
   }, { passive: true });
@@ -323,16 +364,18 @@ journey: {
   addEventListener('pagehide', keepPlace); document.addEventListener('visibilitychange', () => { if (document.hidden) keepPlace(); });
 
   S.journey = {
-    turn, found, redraw, get total() { return total; }, get resting() { return Math.abs(Q0 - q) < 0.002; }, view: v,
+    turn, found, redraw, sign, onward, get tapped() { return tapped; }, get total() { return total; }, get resting() { return Math.abs(Q0 - q) < 0.002; }, view: v,
     plain() {
       try { if (sheet && sheet.open && sheet.close) sheet.close(); restore(); if (pushed) { pushed = false; history.back(); } } catch (e) {}
       const at = live && ((part && part.el) || L[cur].el); gone = true; ready = live = false; delete root.dataset.w; root.removeAttribute('style'); track.removeAttribute('style'); track.querySelectorAll('section,.beat').forEach(el => { el.removeAttribute('style'); el.classList.remove('on'); }); track.querySelectorAll('[tabindex]').forEach(el => el.removeAttribute('tabindex')); if ($('say')) $('say').style.visibility = '';
       if (at) setTimeout(() => at.scrollIntoView(), 0);
     },
     size() {
+      saySheet(false); sayAt = null;
       const was = ready, at = keepQ, vh0 = v.real, w0 = v.W; layout(); keepW = root.clientWidth;
       if (was && ready && at > 0.01 && v.real !== vh0) { const k = swipe ? Math.round(at) : at, y = yOf(k);  near(Math.round(k)); aim = -1; land = null; if (Math.abs((window.scrollY || 0) - y) > 1) scrollTo(0, y); Q0 = q = keepQ = k; qv = 0; sm = xAt(q); seenY = lockY = y; idle = 0; sat = !byFinger;
         if (swipe && !fingers && v.W !== w0) { held = k; clearTimeout(heldT); heldT = setTimeout(letGo, 850); } }
+      if (sent >= 0 && v.W !== w0) { sends = 0; send(sent); }
       if (live && was) { chrome(); if (still) stillTurn(); }
     },
     open() {
@@ -351,7 +394,7 @@ journey: {
     act(id, name) { const w = L.find(p => p.id === id); if (w && w.act) w.act(name, T()); }, firm(on) { firm = !!on; }, label(id, text) { const b = BEATS.find(p => p.id === id), a = b && b.el && b.el.querySelector('.go'); if (a) { a.textContent = text; if (ownA === a) own(b); } }, big(id, yes) { const b = BEATS.find(p => p.id === id), a = b && b.el && b.el.querySelector('.go'); if (a && a.hasAttribute('data-big') !== !!yes) { a.toggleAttribute('data-big', !!yes); if (ownA === a) grow(); } },
     at(p) { near(Math.round(p)); aim = -1; scrollTo(0, yOf(p)); jump = 2; },
     go(id, s = 0.02) { const w = L.find(p => p.id === id); if (w) { const p = qAt(w.b + s); near(Math.round(p)); aim = -1; scrollTo(0, yOf(p)); jump = true; } }, way(id, p) { const w = L.find(o => o.id === id); if (w) { const u = qAt(lerp(w.a, w.b, p)); near(Math.round(u)); aim = -1; scrollTo(0, yOf(u)); } },
-    get s() { return { live, aim, world: L[cur].id, beat: part && part.id, sm, q, Q0, VH: v.real, total, swipe, stops: STOPS.map(p => ({ id: p.b ? p.b.id : 'top', w: p.w.id, x: p.x, a: p.a, z: p.z, y: yPx(p.b ? p.b.k : 0), long: !!p.long })), worlds: L.map(w => ({ id: w.id, a: w.a, b: w.b, len: w.len, beats: w.beats.map(b => ({ id: b.id, k: b.k, from: b.from, to: b.to, hold: b.hold, top: b.top, low: b.low, h: b.h })) })) }; },
+    get s() { return { live, sign: { q: signQ, t: signT === null ? null : S.clock - signT, at: signAt }, aim, world: L[cur].id, beat: part && part.id, sm, q, Q0, VH: v.real, total, swipe, stops: STOPS.map(p => ({ id: p.b ? p.b.id : 'top', w: p.w.id, x: p.x, a: p.a, z: p.z, y: yPx(p.b ? p.b.k : 0), long: !!p.long })), worlds: L.map(w => ({ id: w.id, a: w.a, b: w.b, len: w.len, beats: w.beats.map(b => ({ id: b.id, k: b.k, from: b.from, to: b.to, hold: b.hold, top: b.top, low: b.low, h: b.h })) })) }; },
   };
   if (S.W) try { if (root.classList.contains('open')) S.journey.open(); else layout(); } catch (e) { S.fail(e); }
 }

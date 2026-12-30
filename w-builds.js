@@ -243,13 +243,14 @@
   function label() { if (!pad) return; pad.forEach((b, i) => { const n = mg.order[i]; b.textContent = n; b.setAttribute('aria-label', n + (mg.hit[n] !== undefined ? ', done' : '')); }); again.hidden = mg.end === null; }
   const speak = words => { const e = document.getElementById('bd-say'); if (e) e.textContent = words; };
   function press(n, hand2) {
-    if (mg.end !== null) { if (hand2 || !S.still && tale(1) - mg.end < 0.9) return; deal(); mg.patience = 9; speak('New numbers. Find 1.'); if (S.still && S.journey) S.journey.redraw(); return; }
+    if (mg.end !== null) { if (hand2 || !S.still && tale(1) - mg.end < 0.9) return true; deal(); mg.patience = 9; speak('New numbers. Find 1.'); if (S.still && S.journey) S.journey.redraw(); return true; }
     if (!hand2 && mg.auto !== null) { mg.auto = null; mg.hit = {}; mg.next = 1; }
     const t = tale(1), i = mg.order.indexOf(n); mg.idle = hand2 ? mg.idle : t; if (!hand2) mg.patience = 9; mg.look = [(i % 3) - 1, floor(i / 3)];
-    if (mg.hit[n] !== undefined) return;
-    if (n === mg.next) { if (n === 1) mg.t0 = wait(); mg.hit[n] = t; mg.next++; if (n === 9) { mg.end = t; mg.time = hand2 ? 8 * STEP : wait() - mg.t0; if (!hand2) speak(`All nine, in ${mg.time.toFixed(1)} seconds.`); } label(); } else { mg.bad[n] = t; if (!hand2) speak(`Not yet. Find ${mg.next}.`); }
-    if (S.still && S.journey) S.journey.redraw();
+    if (mg.hit[n] !== undefined) return false; const good = n === mg.next;
+    if (good) { if (n === 1) mg.t0 = wait(); mg.hit[n] = t; mg.next++; if (n === 9) { mg.end = t; mg.time = hand2 ? 8 * STEP : wait() - mg.t0; if (!hand2) speak(`All nine, in ${mg.time.toFixed(1)} seconds.`); } label(); } else { mg.bad[n] = t; if (!hand2) speak(`Not yet. Find ${mg.next}.`); }
+    if (S.still && S.journey) S.journey.redraw(); return good;
   }
+  let dud = -1, dudT = -9; function press2(i, e) { const was = dud, wasT = dudT, t = performance.now(), shown = mg.auto !== null; if (press(mg.order[i]) || shown) { dud = -1; return; } dud = i; dudT = t; if (was === i && t - wasT > 350 && t - wasT < 8000 && (e.detail || e.pointerType) && e.clientX > S.W * 2 / 3) { dud = -1; S.journey.onward(); } }
   function hand(c, x, y, k, down) {
     c.save(); c.translate(x, y); c.scale(k * (1 - 0.05 * down), k * (1 - 0.05 * down)); c.rotate(-0.42);
     K.stamp(c, 'bd-hand', -60, -20, 160, 420, g => {
@@ -693,9 +694,9 @@
     ].map((b, i) => Object.assign(b, { hold: HOLD[i], rest: [HOLD[i] - 0.045, HOLD[i] + 0.045], sec: i ? 0.95 : undefined, off() { focus = null; if (!S.journey.s.beat) keyOut(i, false); } })),
     dom() {
       led = !document.documentElement.classList.contains('swipe'); const at = i => w.beats[i].el; if (!at(1) || pad) return; keyMade(); for (const b of w.beats) { const a = b.el.querySelector('.go'); if (a) a.removeAttribute('data-big'); }
-      const box = layer(); pad = Array.from({ length: 9 }, (_, i) => btn(box, '', () => press(mg.order[i])));
+      const box = layer(); pad = Array.from({ length: 9 }, (_, i) => btn(box, '', e => press2(i, e)));
       again = btn(box, '', () => { deal(); mg.patience = 9; pad[mg.order.indexOf(1)].focus({ preventScroll: true }); if (S.still) S.journey.redraw(); }); again.className = 'bd-again'; again.textContent = 'Play again'; again.hidden = true; at(1).appendChild(box); layers[1] = box;
-      [[0, 'Draw him in another style'], [3, 'Send another form']].forEach(([i, say]) => { const d = layer(); toys.push([i, btn(d, say, () => { play(i); if (S.still) S.journey.redraw(); })]); at(i).appendChild(d); layers[i] = d; });
+      [[0, 'Draw him in another style'], [3, 'Send another form']].forEach(([i, say]) => { const d = layer(); const b = btn(d, say, () => { play(i); if (S.still) S.journey.redraw(); }); b.dataset.toy = '';  toys.push([i, b]); at(i).appendChild(d); layers[i] = d; });
       { const d = layer(); callKey = btn(d, 'The big key on the telephone: call my agent'); callKey.className = 'bd-call'; callKey.dataset.sheet = 'm-call'; callKey.setAttribute('aria-haspopup', 'dialog'); at(2).appendChild(d); layers[2] = d;
         const go = on => () => { if (!on && ph.down) ph.off = tale(2); ph.down = on ? 1 : 0; }; callKey.addEventListener('pointerdown', go(true)); for (const e of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) callKey.addEventListener(e, go(false)); callKey.addEventListener('click', () => { ph.off = tale(2); }); }
       label(); place();

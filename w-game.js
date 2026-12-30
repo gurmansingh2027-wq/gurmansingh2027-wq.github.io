@@ -247,7 +247,7 @@
   const onWell = (x, y) => x > G.x - G.f && x < G.x + G.ww + G.f && y - nod > G.y - G.f * 2 && y - nod < G.floor + G.f * 2;
   const capAt = (x, y) => { const o = S.cv.getBoundingClientRect(); for (const k in N.keys) { if ((k === 'launch') !== stands()) continue; const r = N.keys[k].e.getBoundingClientRect(); if (r.width && x > r.left - o.left - 4 && x < r.right - o.left + 4 && y > r.top - o.top - 4 && y < r.bottom - o.top + 9) return k; } return null; }, CAP = { left: 'ArrowLeft', right: 'ArrowRight', drop: ' ' };
   function tap(x, y) {
-    g.back = false; const cap = capAt(x, y); if (cap && cap !== 'launch') return void keyed(CAP[cap], false);  if (soon()) return; if (cap) return launch(); if (g.won !== null && onWell(x, y) && (g.mode === 'end' || g.it - g.won > 0.8)) return launch();  if (g.mode === 'end') return; if (S.still) return calm();
+    g.back = false; const cap = capAt(x, y); if (cap && cap !== 'launch') return void keyed(CAP[cap], false);  if (soon()) return; if (cap) return launch(); if (g.won !== null && (onWell(x, y) || TOUCH && x > G.mid ) && (g.mode === 'end' || g.it - g.won > 0.8)) return launch();  if (g.mode === 'end') return; if (S.still) return calm();
     if (g.mode !== 'round' && start(onGap(g.m.list[0], x, y, top()) ? 'mine' : 'keep')) { g.tapT = g.it; return; } const m = g.m, c = m.list[0], z = G.q, y0 = top(), quick = g.it - g.tapT < 0.28; g.tapT = g.it; m.idle = 0; if (!c) return;
     if (!m.free()) { if (m.ph === 'next') g.want = onGap(c, x, y, G.face); else if (!quick && m.p && !m.p.go && (onGap(m.list[1], x, y, y0 + c.rows * z) || onGap(m.list[1], x, y, G.face))) g.want = true; return; }
     if (onGap(c, x, y, y0)) return void m.put(); if (x < G.x - G.f * 1.5 || x > G.x + G.ww + G.f * 1.5) { const a = m.p.x; m.to(a + (x < G.mid ? -1 : 1)); if (m.p.x === a) g.no = g.it; return; }
@@ -423,7 +423,7 @@
     const fly = smooth(seg(up, 0.02, 0.2)) * (up && g.m.list.length ? smooth(seg(up, 0.5, 0.8)) : 1); return fly > 0 && up ? mix(q, pose({ hip: 15 + 4 * sin(t * 23), lean: 0.05 * sin(t * 6), aN: 2 + 0.16 * sin(t * 17), eN: 0.42, aF: -2.2 - 0.2 * sin(t * 15 + 1), eF: -0.35, nx: 12, fx: -11, head: -0.1, smile: 1 }), fly) : q;
   }
   function says(c, t, up) {
-    if (g.won === null || up > 0.12 || G.key) return;  const k = S.still ? 1 : K.back(seg(t - g.won, 0.75, 1.05)) * (1 - smooth(seg(up, 0.02, 0.1))); if (k <= 0.02) return; K.bubble(c, G.mid + G.hh * 0.245, foot() - G.hh * 0.86, 'This way.', { side: 1, pop: k, bg: '#15130F', ink: '#F4F0E6', size: v.wide && !v.short ? clamp(G.q * 0.4, 16, 24) : v.short ? 14 : 16 });
+    if (g.won === null || up > 0.12 || G.key) return;  const k = S.still ? 1 : K.back(seg(t - g.won, 0.75, 1.05)) * (1 - smooth(seg(up, 0.02, 0.1))); if (k <= 0.02) return; K.bubble(c, G.mid + G.hh * 0.245, foot() - G.hh * 0.86, document.documentElement.classList.contains('swipe') ? 'Swipe up.' : 'This way.', { side: 1, pop: k, bg: '#15130F', ink: '#F4F0E6', size: v.wide && !v.short ? clamp(G.q * 0.4, 16, 24) : v.short ? 14 : 16 });
   }
   function scrap(c, b) { const f0 = cos(b.f), f = (f0 < 0 ? -1 : 1) * (0.2 + 0.8 * abs(f0)), k = min(1, (b.d - b.t) / 0.25); if (k <= 0 || b.t < 0) return; c.save(); c.translate(b.x, b.y); c.rotate(b.r); c.scale(k, f * k); c.fillStyle = b.col; c.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); c.restore(); }
   function hand(c, t, up) {
@@ -431,10 +431,7 @@
     if (g.won !== null) { const w = t - g.won - 1.9, b = w % 2.4, end = smooth(seg(b, 1.25, 1.6)); if (w < 0) return; k = K.out(seg(b, 0, 0.35)) * (1 - end); if (k <= 0.01) return; far = end ? 0 : 0.6; d = smooth(seg(b, 0.32, 0.46)) * (1 - smooth(seg(b, 1.15, 1.35))); mx = G.mid + 1.75 * z; my = lerp(G.floor - 1.4 * z, G.floor - 7 * z, smooth(seg(b, 0.46, 1.36))); }
     else { if (g.mode !== 'demo' || a.t === undefined || !m.list[0]) return; k = K.out(seg(a.t, 0.45, 0.95)) * (1 - smooth(seg(a.t, 1.5, 1.95))); if (k <= 0.01) return; const ad = a.ad && a.t > 1.2 ? a.ad : a.ad = m.list[0]; mx = G.x + (ad.x + ad.w - 0.42) * z; my = G.face + 0.62 * z; d = bell(seg(a.t, 1.02, 1.32)); ring = seg(a.t, 1.08, 1.45); }
     const s = s0 * (1 - 0.1 * d); c.save(); c.globalAlpha = min(1, k * 1.6); c.translate(mx + (1 - k) * far * 80 * G.u, my + (1 - k) * far * 90 * G.u);
-    if (d > 0 && ring > 0) { c.strokeStyle = `rgba(255,246,220,${1 - d * 0.4})`; c.lineWidth = 3 * G.u; c.beginPath(); c.arc(0, 0, (10 + 22 * ring) * G.u, 0, TAU); c.stroke(); } c.rotate(-0.42); c.scale(s, s); const f = (col, q) => { c.fillStyle = col; c.beginPath(); q(); c.fill(); }, palm = () => { c.moveTo(-13, 12); c.quadraticCurveTo(-13, -4, 0, -4); c.quadraticCurveTo(13, -4, 13, 12); c.lineTo(13, 62); c.quadraticCurveTo(36, 54, 44, 66); c.quadraticCurveTo(62, 64, 64, 82); c.lineTo(62, 120); c.quadraticCurveTo(60, 138, 46, 144); c.lineTo(0, 144); c.quadraticCurveTo(-10, 136, -18, 116); c.quadraticCurveTo(-40, 100, -44, 84); c.quadraticCurveTo(-42, 70, -28, 74); c.lineTo(-13, 86); c.closePath(); };
-    c.save(); c.translate(14, 12); f('rgba(3,5,22,.38)', () => { palm(); c.rect(0, 140, 46, 48); c.rect(-8, 184, 64, 30); }); c.restore(); f('#D79B6B', () => { palm(); c.rect(0, 140, 46, 48); });
-    c.strokeStyle = '#A86E42'; c.lineWidth = 3.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(13, 64); c.lineTo(13, 92); c.moveTo(30, 66); c.lineTo(31, 92); c.moveTo(47, 70); c.lineTo(47, 94); c.stroke();
-    c.lineCap = 'butt'; for (const [dy, wd, col] of [[2.5, 12, '#8F98AC'], [0, 9, '#DDE1E5']]) { c.strokeStyle = col; c.lineWidth = wd; c.beginPath(); c.ellipse(23, 158 + dy, 26, 7, 0, 0.12, PI - 0.12); c.stroke(); } f(CREAM, () => c.rect(-8, 184, 64, 30)); c.restore();
+    if (d > 0 && ring > 0) { c.strokeStyle = `rgba(255,246,220,${1 - d * 0.4})`; c.lineWidth = 3 * G.u; c.beginPath(); c.arc(0, 0, (10 + 22 * ring) * G.u, 0, TAU); c.stroke(); } K.hand(c, 0, 0, s); c.restore();
   }
 
   const END = 0.12, LEN = 0.52, SLACK = 0.05, PAST = 1.045, FY = 0.6;
@@ -455,7 +452,7 @@
   }
   MK().night = night; MK().missile = missile;
   w = {
-    id: 'game', name: 'The game', inn: 1, len: LEN, sec: 1.75, far: 1.8, bar: SKY, edge: [[-0.08, SKY]], on: false,
+    id: 'game', name: 'The game', keeps: true,  inn: 1, len: LEN, sec: 1.75, far: 1.8, bar: SKY, edge: [[-0.08, SKY]], on: false,
     beats: [{ id: 'game', from: 0, to: LEN, hold: END, rest: [END - 0.07, END + SLACK], on(t, dir) { g.back = dir < 0 && !!g.gone; g.gone = false;  w.on = true; if (g.m) g.m.idle = 0; show(); holding(true); if (g.mode === 'round') take(); }, off() { w.on = false; show(); holding(false); } }],
     tint: (s, c) => !v.wide && reach(aloft(s)) > 0.96 ? LAMP : c,
     dom() {

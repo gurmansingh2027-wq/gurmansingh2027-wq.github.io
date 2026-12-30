@@ -550,7 +550,7 @@
       const b = document.createElement('button'); b.type = 'button'; b.className = 'hi'; b.setAttribute('aria-label', T.name.replace(/[.]$/, '') + '. Go back to it');
       const over = e => { if (e.pointerType !== 'mouse') return; const at = e.clientX + ' ' + e.clientY, moved = at !== st.at; st.at = at; st.hot = i; if (moved) { st.aim = S.clock; if (st.sel === i) st.held = true; } };  b.addEventListener('pointerenter', over); b.addEventListener('pointermove', over); b.addEventListener('pointerleave', () => { if (st.hot === i) st.hot = -1; if (st.by !== 'key') st.held = false; });
       b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { pick(i, 'key'); st.by = 'key'; st.held = true; } }); b.addEventListener('blur', () => { st.held = false; if (st.sel === i && st.by === 'key') pick(-1); });
-      b.addEventListener('click', () => { if (i === (st.late ? st.old : st.sel)) leave(i); else { pick(i, 'tap'); st.by = 'tap'; st.selT = st.tapT = S.clock; } }); box.insertBefore(b, go); return b;
+      b.addEventListener('click', e => { const on = S.journey && S.journey.tapped && e.detail && e.clientX > S.W * 2 / 3; if (i === (st.late ? st.old : st.sel) && !on) leave(i); else { pick(i, 'tap'); st.by = 'tap'; st.selT = st.tapT = S.clock; } }); box.insertBefore(b, go); return b;
     }); box.insertBefore(say, go); place();
     addEventListener('pointerdown', () => { st.down = S.clock; }, true); for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => { st.down = Math.min(st.down, S.clock - 0.45); }, true);
     const wa = box.querySelector('.wa'); if (wa) { if (!Logos.names) wa.insertAdjacentHTML('afterbegin', Logos.svg('whatsapp')); wa.addEventListener('pointerdown', passOn); wa.addEventListener('click', passOn, true); passOn(); }
@@ -604,7 +604,7 @@
   marks.end = () => ({ L, ink, homes, air, box: i => half(THINGS[i], L.z), card, cards: THINGS.length, open: st.says ? 'his' : st.sel, tape: () => tape });
   const IN = 1.05, HOLD = 0.3, ALL = IN + HOLD, CALM = (ALL - 0.11) / ALL;
   Worlds.add({
-    id: 'contact', name: 'Say hello', inn: IN, len: 0.6, sec: 1.9, far: 2, bar: PAPER, edge: [[-0.3, PAPER]], img: ['me-head.webp'],
+    id: 'contact', name: 'Say hello', keeps: true, inn: IN, len: 0.6, sec: 1.9, far: 2, bar: PAPER, edge: [[-0.3, PAPER]], img: ['me-head.webp'],
     beats: [{ id: 'end', from: 0, to: 0.6, hold: HOLD, rest: [HOLD - 0.11, HOLD + 0.03],
       on(t) { tally(); if (S.still) st.real = true; st.t0 = t - Math.max(0, st.age); if (st.thud) { st.man = 'wave'; st.manT = t; } },
       off() { st.t0 = null; st.says = false; if (st.sel >= 0) pick(-1); } }],

@@ -55,7 +55,7 @@
     }
     return out;
   }
-  function words(c, el, col) { if (!el) return; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; for (const p of spots(el, /\S+/g)) { c.font = p.f; c.letterSpacing = p.gap + 'px'; c.fillStyle = col || p.col; c.fillText(p.s, p.x, p.y); } c.letterSpacing = '0px'; }
+  function words(c, el, col) { if (!el) return; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; for (const p of Array.isArray(el) ? el : spots(el, /\S+/g)) { c.font = p.f; c.letterSpacing = p.gap + 'px'; c.fillStyle = col || p.col; c.fillText(p.s, p.x, p.y); } c.letterSpacing = '0px'; }
 
   function box(c, x, y, w, h, r) { r = Math.max(0, Math.min(r || 0, w / 2, h / 2)); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function poly(c, pts) { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); }
@@ -101,6 +101,14 @@
     c.globalAlpha = g * a; c.drawImage(p.pic, x - w * (o.ax === undefined ? 0.5 : o.ax), y - h, w, h); c.globalAlpha = g; return w;
   }
 
+  function hand(c, x, y, s, o = {}) {
+    c.save(); c.translate(x, y); c.rotate(-0.42); c.scale(s, s); const f = (col, q) => { c.fillStyle = col; c.beginPath(); q(); c.fill(); }, palm = () => { c.moveTo(-13, 12); c.quadraticCurveTo(-13, -4, 0, -4); c.quadraticCurveTo(13, -4, 13, 12); c.lineTo(13, 62); c.quadraticCurveTo(36, 54, 44, 66); c.quadraticCurveTo(62, 64, 64, 82); c.lineTo(62, 120); c.quadraticCurveTo(60, 138, 46, 144); c.lineTo(0, 144); c.quadraticCurveTo(-10, 136, -18, 116); c.quadraticCurveTo(-40, 100, -44, 84); c.quadraticCurveTo(-42, 70, -28, 74); c.lineTo(-13, 86); c.closePath(); };
+    const wrist = () => { if (!o.arm) return c.rect(0, 140, 46, 48); c.moveTo(0, 140); c.lineTo(46, 140); c.quadraticCurveTo(48, 300, 74, 640); c.lineTo(-20, 640); c.quadraticCurveTo(-2, 300, 0, 140); c.closePath(); };
+    c.save(); c.translate(14, 12); f(o.shade || 'rgba(3,5,22,.38)', () => { palm(); wrist(); if (!o.arm) c.rect(-8, 184, 64, 30); }); c.restore(); f('#D79B6B', () => { palm(); wrist(); });
+    c.strokeStyle = '#A86E42'; c.lineWidth = 3.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(13, 64); c.lineTo(13, 92); c.moveTo(30, 66); c.lineTo(31, 92); c.moveTo(47, 70); c.lineTo(47, 94); c.stroke();
+    c.lineCap = 'butt'; for (const [dy, wd, col] of [[2.5, 12, '#8F98AC'], [0, 9, '#DDE1E5']]) { c.strokeStyle = col; c.lineWidth = wd; c.beginPath(); c.ellipse(23, 158 + dy, 26, 7, 0, 0.12, Math.PI - 0.12); c.stroke(); } if (!o.arm) f('#FBF4E4', () => c.rect(-8, 184, 64, 30)); c.restore();
+  }
+
   function clipHalf(pts, mx, my, nx, ny) {
     const r = []; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], a = (p[0] - mx) * nx + (p[1] - my) * ny, b = (q[0] - mx) * nx + (q[1] - my) * ny; if (a <= 0) r.push(p); if ((a < 0 && b > 0) || (a > 0 && b < 0)) { const t = a / (a - b); r.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } }); return r;
   }
@@ -116,6 +124,6 @@
     c.save(); poly(c, flap); c.clip(); g = c.createLinearGradient(mx, my, mx - nx * Math.max(60, curl * 2.4), my - ny * Math.max(60, curl * 2.4)); g.addColorStop(0, 'rgba(60,40,20,.30)'); g.addColorStop(0.16, 'rgba(255,255,255,.35)'); g.addColorStop(0.5, 'rgba(0,0,0,.05)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
   }
 
-  window.Kit = { TAU, clamp, lerp, smooth, ease, out, back, bell, seg, hold, hash, art, stamp, flush, screen, lay, face, width, type, fit, words, spots, dot, unit, box, poly, inCircle, bubble, customer, me, person, looks, tone, paintTones, load, has, photo, pics, pageTurn, HOT: S.HOT, INK: S.INK, PAPER: S.PAPER };
+  window.Kit = { TAU, clamp, lerp, smooth, ease, out, back, bell, seg, hold, hash, art, stamp, flush, screen, lay, face, width, type, fit, words, spots, dot, unit, box, poly, inCircle, bubble, hand, customer, me, person, looks, tone, paintTones, load, has, photo, pics, pageTurn, HOT: S.HOT, INK: S.INK, PAPER: S.PAPER };
   window.Worlds = { list: [], add(w) { this.list.push(w); } };
 })();
