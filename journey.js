@@ -338,7 +338,7 @@ journey: {
   });
   for (const n of ['touchstart', 'touchend', 'touchcancel']) addEventListener(n, e => {
     if (n === 'touchstart' && e.touches.length === 1) fingers = 0;
-    if (n === 'touchstart') { letGo(); aim = -1; land = null; if (putsBack) { holds(true); downY = e.touches[0].clientY; } if (!swipe && !free && ready && !fingers) { ranOn(); lead = Math.round(Q0); play = 1; if (!live && !still) { byFinger = true; sat = false; idle = 0; }  } }
+    if (n === 'touchstart') { letGo(); aim = -1; land = null; if (putsBack) { holds(true); downY = e.touches[0].clientY; } if (!swipe && !free && ready && !fingers) { ranOn(); lead = Math.round(Q0); play = 1; if (live || !still) { byFinger = true; sat = false; idle = 0; }  } }
     if (tight && ready && !fingers && e.touches.length) { const u = qOf((window.scrollY || 0) / v.real) - mid; if (Math.abs(u) > 0.12) near(mid + (Math.abs(u) > 1.5 ? Math.round(u) : Math.sign(u))); }
     fingers = e.touches.length;
   }, { passive: true });

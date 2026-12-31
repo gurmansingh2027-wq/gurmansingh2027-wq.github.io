@@ -97,11 +97,10 @@
     if (o.wire) fn.fill = () => { g.fill(); if (line) { const m = g.getTransform(); g.lineWidth = line[1] * unit / (hypot(m.a, m.b) || 1); const f = g.fillStyle; g.strokeStyle = line[0]; g.stroke(); g.fillStyle = f; } };
     return new Proxy(g, { get(_, k) { if (fn[k]) return fn[k]; const q = g[k]; return typeof q === 'function' ? fn[k] = q.bind(g) : q; }, set(_, k, q) { g[k] = k === 'fillStyle' ? ink2(q) : k === 'strokeStyle' ? ink2(q, 1) : q; return true; } });
   }
-  const HERO = { turban: { t: '#30335C', m: '#262849', d: '#12132A', l: '#454A80', p: '#0E0C10' }, kind: 'vest', top: '#FAB9CB', top2: '#EE8AAA', vest: '#30335C', vestd: '#1B1D3A', vest2: '#4A4F88', leg: '#3A3742', leg2: '#26242B', shoe: I, sole: I };
+  const HERO = { turban: { t: '#30335C', m: '#262849', d: '#12132A', l: '#454A80', p: '#0E0C10' }, kind: 'vest', top: '#FAB9CB', top2: '#EE8AAA', vest: '#30335C', vestd: '#1B1D3A', vest2: '#4A4F88', pearl: WH, leg: '#3A3742', leg2: '#26242B', shoe: I, sole: I };
   const PRINT = { [SKIN]: '#E2A574', [SHADE]: tile('#B9743F', '#D8975F', 3.6, 1.12), [SKIN2]: '#A9663A' };
-  const button = (g, col, line2, dot) => { K.poly(g, [[-7, -230.5], [0, -223], [7, -230.5], [5.6, -212], [0, -203], [-5.6, -212]]); g.fillStyle = col; g.fill(); g.strokeStyle = line2; g.lineWidth = 1.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(1.6, -222.5); g.lineTo(1.4, -205); g.stroke(); g.fillStyle = dot; g.beginPath(); g.arc(-1.5, -215, 1.05, 0, TAU); g.arc(-1.5, -207.4, 1.05, 0, TAU); g.fill(); };
   function me(g, x, y, k, q, o = {}) {
-    const d = dye(g, o.map || PRINT, o.fit ? o : Object.assign({ fit: HERO }, o)); g.save(); g.translate(x, y); g.scale(k, k); const F = o.fit || HERO; if (F.kind === 'vest') q = Object.assign({}, q, { prop: e => button(e, F.top, F.top2, WH) }); const r = Gurman.draw(d, q, F); g.restore();
+    const d = dye(g, o.map || PRINT, o.fit ? o : Object.assign({ fit: HERO }, o)); g.save(); g.translate(x, y); g.scale(k, k); const F = o.fit || HERO, r = Gurman.draw(d, q, F); g.restore();
     const at = p => ({ x: x + p.x * k, y: y + (p.y - q.y) * k, a: p.a, k }); return { L: at(r.L), R: at(r.R), top: y + r.top * k, k };
   }
   const nopen = new Proxy({}, { get: () => () => {}, set: () => true });
@@ -177,7 +176,7 @@
   ];
   let model = null;
   function sitter() { if (model) return model; const a = canvas(PW0, PH0), d2 = a.getContext('2d', { willReadFrequently: true }), pal = ['#EFB285', '#CE8551', I, WH, '#1F9ED6', '#146C97', '#0D3E57', M, '#A92A62', '#C75B4C'];
-    print(d2, { map: { [SKIN]: pal[0], [SHADE]: pal[1], [SKIN2]: pal[1], [NOSTRIL]: pal[1], [LIP]: pal[9], [HAIR]: I, [WHITE]: WH, [IRIS]: I }, fit: { turban: tb(pal[4], pal[5], pal[6]), kind: 'jacket', top: M, top2: pal[8], tee: I } }); return model = { d2, pal }; }
+    print(d2, { map: { [SKIN]: pal[0], [SHADE]: pal[1], [SKIN2]: pal[1], [NOSTRIL]: pal[1], [LIP]: pal[9], [HAIR]: I, [WHITE]: WH, [IRIS]: I }, fit: { turban: tb(pal[4], pal[5], pal[6]), kind: 'jacket', top: M, top2: pal[8], tee: WH } }); return model = { d2, pal }; }
   function pixels(g) {
     const q = 11, N = PW0 / q, L = Math.ceil(PH0 / q), { d2, pal } = sitter(); model = null;
     const px = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x * q, y * q, w * q, h * q); }; ['#2B2A6B', '#4B3A9A', '#8E4CB4', '#D65BA0', '#FF8E7A', '#FFC76B'].forEach((k, i) => px(0, i * 5, N, 6, k)); px(5, 21, 7, 9, '#FFF1B0'); px(4, 22, 9, 7, '#FFF1B0'); px(3, 6, 6, 2, WH); px(4, 5, 3, 1, WH); px(30, 11, 8, 2, WH); px(33, 10, 3, 1, WH);
@@ -190,6 +189,7 @@
   function card(n) { if (cards[n]) return cards[n]; const a = canvas(PW0 * cardAt, PH0 * cardAt), g = a.getContext('2d'); g.scale(cardAt, cardAt); (DRAW[n] || pixels)(g); return cards[n] = a; }
 
   const PH = { w: 624, h: 920, ex: 321, ey: 140, head: 204, body: 5.35, sx: 312, sy: 362 }; let winPose = null, winHalf = null;
+  const WINFIT = Object.assign({}, HERO, { neck: { k: PH.head / (2 * FC.r) / PH.body, x: (PH.ex - PH.sx) / PH.body, y: (PH.ey - PH.sy) / PH.body + 50.2 } });
   const AWARD = [[178, 612], [182, 600], [196, 592], [236, 584], [300, 584], [398, 579], [410, 573, 1], [428, 573], [437, 584], [434, 600], [422, 610], [380, 626], [371, 632, 1], [371, 641, 1], [436, 640], [447, 650], [444, 672], [441, 691, 1], [188, 689, 1], [184, 650]];
   function award(c, q, lw) {
     const k = q.k, at = pts => path(p => { pts.forEach((a, i) => { const [x, y] = q(a[0], a[1]); i ? p.lineTo(x, y) : p.moveTo(x, y); }); p.closePath(); });
@@ -200,9 +200,9 @@
   const winArms = () => { if (winPose) return winPose; const u = px => (px - PH.sx) / PH.body, w2 = py => (py - PH.sy) / PH.body - 230; if (!winHalf) return winHalf = reach(Gurman.at('idle', 1, { hip: 0, turn: 0, look: 0.1, ex: 0.05, smile: 1, brow: 0.35, blink: 0, sx: 1, sy: 1, aL: 0.44, eL: -1.75, fL: 0.62, hL: 'fist', aR: 0.44, eR: -1.75, fR: 0.62, hR: 'fist', wL: 0, wR: 0 }), 'L', u(176), w2(742)); return winPose = reach(winHalf, 'R', u(452), w2(742)); };
   function winner(c, x, y, h, dpr2, part) {
     const k = h / PH.h, x0 = x - PH.w / 2 * k, y0 = y - h, kb = PH.body * k, q = (u, w2) => [x0 + u * k, y0 + w2 * k]; q.k = k;
-    const [fx, fy] = q(PH.sx, PH.sy + 230 * PH.body), hk = PH.head / (2 * FC.r) / PH.body;
+    const [fx, fy] = q(PH.sx, PH.sy + 230 * PH.body), o = { fit: WINFIT, head: WINFIT.neck };
     while (!winPose) winArms();
-    const dy = (PH.ey - PH.sy) / PH.body + 230 - 280.2 + 0, o = { head: { k: hk, x: (PH.ex - PH.sx) / PH.body, y: (PH.ey - PH.sy) / PH.body + 50.2 } }, lw = max(2.2, h * 0.0072), f = {}, W = v ? v.W : S.W, H = v ? v.H : S.H, draw2 = (g, more) => me(g, fx, fy, kb, winPose, Object.assign({}, o, more));
+    const lw = max(2.2, h * 0.0072), f = {}, W = v ? v.W : S.W, H = v ? v.H : S.H, draw2 = (g, more) => me(g, fx, fy, kb, winPose, Object.assign({}, o, more));
     if (part === 0) { c.drawImage(outline(f, W, H, dpr2, g => { draw2(g); }, lw), 0, 0, W, H); return; } if (part === 1) return award(c, q, max(2, h * 0.006)); const at = draw2(c, { only: [] });
     for (const z of [at.L, at.R]) { const r = 15 * kb, g2 = {}; c.drawImage(outline(g2, r * 2 + 8, r * 2 + 8, dpr2, g => { g.translate(-(z.x - r - 4), -(z.y - r - 4)); g.beginPath(); g.arc(z.x, z.y, r, 0, TAU); g.clip(); draw2(g, { only: FIST }); }, max(1.6, h * 0.0052)), z.x - r - 4, z.y - r - 4, r * 2 + 8, r * 2 + 8); }
   }

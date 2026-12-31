@@ -81,7 +81,7 @@
   }
   const looks = () => S.sprites.length - 1, U = S.U;
   function person(c, i, x, y, h, o = {}) {
-    const s = S.sprites[i % looks()], K = h / 300, k = h / S.PH, tier = k > 1.25 ? 2 : k > 0.56 ? 1 : 0.5, pose = o.pose || 'stand', f = pose === 'walk' ? Math.floor((o.ph || 0) * S.FR) & 7 : 0, pic = S.im(s, o.mode || 'lit', pose, f, tier);
+    const s = i.look ? i : S.sprites[i % looks()], K = h / 300, k = h / S.PH, tier = k > 1.25 ? 2 : k > 0.56 ? 1 : 0.5, pose = o.pose || 'stand', f = pose === 'walk' ? Math.floor((o.ph || 0) * S.FR) & 7 : 0, pic = S.im(s, o.mode || 'lit', pose, f, tier);
     if ((o.dir || 1) > 0) c.drawImage(pic, x - U.ox * K, y - U.oy * K, U.w * K, U.h * K); else { c.save(); c.translate(x, y); c.scale(-1, 1); c.drawImage(pic, -U.ox * K, -U.oy * K, U.w * K, U.h * K); c.restore(); }
   }
   let tones = {}; const tone = (name, pal) => { tones[name] = pal; paintTones(); };

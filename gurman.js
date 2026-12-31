@@ -12,11 +12,12 @@
     formal: { turban: BLACK, kind: 'suit', top: '#2A282E', top2: '#1A181D', leg: '#2A282E', leg2: '#1A181D', shoe: '#17120F', sole: '#0B0908', shirt: '#F7F4EE', shirt2: '#DCD8CF', satin: '#0F0D11' },
   };
   const KINDS = { kind: 'tee', edge: '#3B3538', tee: '#2B2A2F', vestd: '#141216', shirt2: '#D9D4CA', tie2: '#7684B0', scarf: ['#E9DDC2', '#C7303C', '#2B3A55'], leg: '#3A4356', leg2: '#2C3444', shoe: '#F3EEE3', sole: '#CFC8B8' };
-  const BASE = { y: 0, lean: 0, sx: 1, sy: 1, turn: 0, look: 0.12, ex: 0, ey: 0, blink: 0, brow: 0, smile: 0.55, talk: 0, aL: 0.2, eL: -0.1, aR: 0.18, eR: -0.1, hL: 'rest', hR: 'rest', wL: 0, wR: 0, fL: 0, fR: 0, hip: 0, bend: 0, fold: 0, legs: 0, step: 1, side: 0, back: false, bust: false, prop: null };
+  const BASE = { y: 0, lean: 0, sx: 1, sy: 1, turn: 0, look: 0.12, ex: 0, ey: 0, blink: 0, brow: 0, smile: 0.55, talk: 0, aL: 0.2, eL: -0.1, aR: 0.18, eR: -0.1, hL: 'rest', hR: 'rest', wL: 0, wR: 0, fL: 0, fR: 0, hip: 0, bend: 0, fold: 0, nod: 0, legs: 0, step: 1, side: 0, back: false, bust: false, prop: null };
   const pose = o => Object.assign({}, BASE, o);
 
+  let warp = null;
   function thru(c, p, shut) {
-    const n = p.length, T = [];
+    if (warp) p = p.map(warp); const n = p.length, T = [];
     for (let i = 0; i < n; i++) {
       const b = p[i], a = i || shut ? p[(i + n - 1) % n] : null, d = i < n - 1 || shut ? p[(i + 1) % n] : null; if (b[2] || !a || !d) { T.push(null); continue; }
       const x1 = b[0] - a[0], y1 = b[1] - a[1], x2 = d[0] - b[0], y2 = d[1] - b[1], l1 = Math.hypot(x1, y1) || 1, l2 = Math.hypot(x2, y2) || 1, x = x1 / l1 * l2 + x2 / l2 * l1, y = y1 / l1 * l2 + y2 / l2 * l1, m = Math.hypot(x, y) || 1; T.push([x / m, y / m]);
@@ -63,11 +64,12 @@
   }
   function head(c, q, F, collar) {
     const T = F.turban, L = clamp(q.look, -1, 1), th = L * YAW, S = Math.sin(th), C = Math.cos(th), sm = clamp(q.smile, 0, 1), tk = clamp(q.talk, 0, 1);
+    const nod = clamp(q.nod || 0, -1, 1), tip = nod ? p => [p[0], p[1] + nod * (4 + 11 * Math.max(0, 1 - p[0] * p[0] / 3844 - p[1] * p[1] / (p[1] < 0 ? 7396 : 14400))), p[2]] : null; warp = tip;
     const Z = x => 44 * Math.sqrt(Math.max(0, 1 - x * x / 2916)), X = (x, d = 0) => x * C + (Z(x) + d) * S, M = (p, d = 0) => p.map(a => [X(a[0], d), a[1], a[2]]), far = Math.abs(L);
     const cheek = p => { const k = Math.max(0, p[0] * L) / 44, y = p[1]; return [X(p[0]) + (L > 0 ? 1 : -1) * k * (0.5 * Math.exp(-(y - 15) * (y - 15) / 90) - 1.3 * Math.exp(-(y + 1) * (y + 1) / 110)), y, p[2]]; }, burn = (p, i) => { const k = Math.max(0, p[0] * L) / 44, y = p[1] < 40 ? lerp(p[1], 40, 0.62 * k * k) : p[1], edge = i < 3 || i > 13 && i < 17; let x = X(p[0]); if (k && edge) { const f = cheek([p[0] < 0 ? -46.4 : 45.3, y])[0]; x = p[0] < 0 ? Math.min(x, f) : Math.max(x, f); } return [x, y, p[2]]; };
     const W = y => y < -15 ? 61 * Math.sqrt(Math.max(0.02, 1 - (y + 15) * (y + 15) / 5184)) : 61 - 15 * (y + 15) * (y + 15) / 2601, XT = p => { const w = W(p[1]), r = p[0] / w, f = r >= 1 ? 1.571 + (r - 1) * 1.5 : r <= -1 ? -1.571 + (r + 1) * 1.5 : Math.asin(r); return [w * Math.sin(clamp(f + th, -1.571, 1.571)) - 0.8, p[1]]; };
     for (const s of [-1, 1]) { if (s * L < 0.03) continue; const O = s > 0 ? key(OUR, L) : key(OUT, L).slice(0, 8).reverse(), e = O[O.length - 1], f = y => cheek([s * (y < 16 ? lerp(42.6, 45.4, clamp((y + 2) / 18, 0, 1)) : 45.2), y])[0], y = Math.min(34, e[1] + 9); fill(c, T.d, [[O[0][0], O[0][1], 1], ...O.slice(1), [f(y) - s * 0.3, y, 1], [f(y) - s * 9, y, 1], [s * 18, -30, 1]]); }
-    if (!collar) nape(c, q); fill(c, SHADE, FACE.map(cheek)); fill(c, SKIN, M(LIT));
+    if (!collar) { warp = null; nape(c, q); warp = tip; } fill(c, SHADE, FACE.map(cheek)); fill(c, SKIN, M(LIT));
     fill(c, HAIR, BEARD.map(burn));
     if (sm > 0.1) for (const s of [-1, 1]) brush(c, SHADE, M([[s * 18.4, 21.4], [s * 22.6, 24.4], [s * 25.2, 29 - sm]], 3), 0.2, 0.2 + sm * 0.7, 0.2);
     fill(c, SHADE, M(NOSE, 6)); for (const z of [-1, 1]) brush(c, NOSTRIL, M([[z * 10.4, 22.6], [z * 7.2, 21.9], [z * 4, 23.4]], 6), 0.4, 1.5, 0.4);
@@ -77,7 +79,7 @@
       const o = x => X(-0.6 + s * x), lo = 3 - sm * 1.3, I = [o(10.8), 1.3, 1], O = [o(31.4), 1, 1], t1 = [o(15), up(-2.9, 2)], t2 = [o(21.2), up(-4.6, 2.8)], t3 = [o(27), up(-3.4, 2.3)];
       brush(c, SKIN2, [[o(11), -3], [o(15.4), -6.6 + b], [o(21.6), -8.4 + b * 1.6], [o(28), -7 + b], [o(33), -3]], 0.4, 1.2, 0.4);
       if (b < 0.8) {
-        const ix = X(-0.6 + s * 21 + ex * 4.6), iy = -0.7 + ey * 1.6;
+        let ix = X(-0.6 + s * 21 + ex * 4.6), iy = -0.7 + ey * 1.6; if (tip) [ix, iy] = tip([ix, iy]);
         c.save(); c.beginPath(); thru(c, [I, t1, t2, t3, O, [o(27), lo - 0.4], [o(21), lo], [o(15), lo - 0.4]], true); c.fillStyle = WHITE; c.fill(); c.clip();
         c.beginPath(); c.arc(ix, iy, 5, 0, TAU); c.fillStyle = IRIS; c.fill(); c.beginPath(); c.arc(ix + 1.5, iy - 1.6, 1, 0, TAU); c.fillStyle = WHITE; c.fill(); c.restore();
       }
@@ -99,7 +101,7 @@
     FANS.forEach((p, i) => brush(c, T.d, p.map(XT), [1, 1.9, 1.7, 1.4][i], [1.4, 2.6, 2.4, 2][i], 0.5)); c.restore();
     c.save(); fill(c, T.t, [...oL, cut(0.66), cut(0.33), top, [X(-8.5, 6), -45.6], ...iL]); c.clip();
     CALM.forEach(p => brush(c, T.d, p.map(XT), 0.4, 1.2, 0.4)); c.restore();
-    c.save(); c.beginPath(); for (const [s, I] of [[-1, iL], [1, iR]]) { const e = I[I.length - 1], y = Math.max(24, e[1]), f = X(s * 37), g = X(s * (s < 0 ? 47.6 : 46.3)); c.moveTo(f, y); c.lineTo(e[0], y); c.quadraticCurveTo(g + s * 0.2, 33, g + s * 0.6, 43); c.lineTo(s * 90, 43); c.lineTo(s * 90, 66); c.lineTo(f, 66); c.closePath(); } c.clip(); fill(c, HAIR, BEARD.map(burn)); c.restore();
+    const low = tip ? tip([46, 43])[1] - 43 : 0; c.save(); c.translate(0, low); c.beginPath(); for (const [s, I] of [[-1, iL], [1, iR]]) { const e = I[I.length - 1], y = Math.max(24, e[1]), f = X(s * 37), g = X(s * (s < 0 ? 47.6 : 46.3)); c.moveTo(f, y); c.lineTo(e[0], y); c.quadraticCurveTo(g + s * 0.2, 33, g + s * 0.6, 43); c.lineTo(s * 90, 43); c.lineTo(s * 90, 66); c.lineTo(f, 66); c.closePath(); } c.clip(); c.translate(0, -low); fill(c, HAIR, BEARD.map(burn)); c.restore(); warp = null;
   }
 
   const HANDS = {
@@ -182,24 +184,25 @@
     const u = lerp(26.6, 20, go); fill(c, F.leg, [J.P(-u, -130, 1), J.P(u, -130, 1), J.P(u, -118), J.P(9, -106), J.P(0, -109), J.P(-9, -106), J.P(-u, -118)]);
   }
 
-  function neck(c, F, J) { const C = J.C; fill(c, SHADE, [C(-12.4, -264, 1), C(-12.8, -250), C(-15, -243.6), C(-21, -238.4, 1), C(0, -222), C(21, -238.4, 1), C(15, -243.6), C(12.8, -250), C(12.4, -264, 1)]); }
+  function neck(c, J, back) { const K = J.K, [a, b, d, y] = back ? [12.8, 15, 21, -238.4] : [12, 13.6, 17, -239]; fill(c, SHADE, [K(-a, -270, 1), K(-a, -251), K(-b, -244), K(-d, y, 1), K(0, -222), K(d, y, 1), K(b, -244), K(a, -251), K(a, -270, 1)]); }
   function torso(c, q, F, J) {
-    const { P, C, B } = J, k = F.kind, back = q.back, U = s => Math.max((s < 0 ? J.L : J.R).up, q.fold * 0.45, clamp((s < 0 ? q.aL : q.aR) - 0.55, 0, 0.6) / 0.6 * 0.5), both = f => { f(-1); f(1); }, main = k === 'vest' ? F.vest : F.top, dark = k === 'vest' ? F.vestd : F.top2;
+    const { P, C, B, K } = J, k = F.kind, back = q.back, U = s => Math.max((s < 0 ? J.L : J.R).up, q.fold * 0.45, clamp((s < 0 ? q.aL : q.aR) - 0.55, 0, 0.6) / 0.6 * 0.5), both = f => { f(-1); f(1); }, main = k === 'vest' ? F.vest : F.top, dark = k === 'vest' ? F.vestd : F.top2;
     const hem = { tee: -117, kurta: -72, suit: -105, jacket: -115, vest: -115 }[k], hw = { tee: 31, kurta: 35.6, suit: 34, jacket: 30, vest: 31.6 }[k], sh = k === 'suit' ? 1.4 : 0;
     const line = (p, a, b2, d, col = dark) => brush(c, col, p, a, b2, d);
+    const wings = (l, r, sh, tie) => { both(s => fill(c, sh, [K(s * 13, -244, 1), K(s * 17, -243, 1), K(s * 11.4, -224.4, 1), K(0, -235, 1), K(s * 6.6, -238)])); if (tie) tie(); both(s => fill(c, s < 0 ? l : r, [K(s * 12.4, -251.4, 1), K(s * 16.6, -245.4, 1), K(s * 11.6, -226.4, 1), K(0, -235, 1), K(s * 7.2, -241.4)])); };
     const side = s => [...(k === 'vest' ? [C(s * 20, -240, 1), C(s * 27, -235), C(s * 33.6, -230, 1), C(s * 30.6, -217), C(s * 30.4, -206), C(s * 34, -197, 1)] : [C(s * 20, -239.4 - sh * 0.6, 1), C(s * 28.6, -235.4 - sh), C(s * (36.6 + sh - 1.5 * U(s)), -229.4 - sh), C(s * (42.6 + sh * 0.5 - 4.5 * U(s)), -222.4 - sh * 0.6), C(s * (44.6 - 7.2 * U(s)), -213), C(s * (39.4 - 2.4 * U(s)), -202), C(s * 34.4, -190)]), C(s * 31, -166), B(s * 29.8, -148), P(s * 30.6, -128), P(s * hw, hem, 1)];
     const R = side(1), L = side(-1), front = k === 'suit' && !back ? [P(21, hem + 1.6), P(9, hem - 1), P(3.4, -122), B(1.8, -143, 1), P(-3, -120), P(-8, hem - 0.6), P(-20, hem + 1.8)] : [P(0, hem + 2.4)];
-    const cloth = [...R, ...front, ...L.slice().reverse(), back || k === 'suit' || k === 'vest' || k === 'jacket' ? C(0, -244) : C(0, -228)], creases = f => { c.save(); c.beginPath(); thru(c, cloth, true); c.clip(); f(); c.restore(); }; fill(c, main, cloth);
+    const cloth = [...R, ...front, ...L.slice().reverse(), back ? C(0, -244) : C(0, -230)], creases = f => { c.save(); c.beginPath(); thru(c, cloth, true); c.clip(); f(); c.restore(); }; fill(c, main, cloth);
     fill(c, dark, [C(k === 'vest' ? 33.6 : 34.6, -198, 1), C(26, -192), C(20.6, -172), B(18.4, -150), P(19.6, -128), P(20.4, hem + (k === 'suit' ? 1.6 : 1.4), 1), ...R.slice(k === 'vest' ? 6 : 6).reverse()]);
     if (back) { if (k === 'suit') line([C(0, -238), C(0, -190), P(0, hem)], 0.8, 1, 0.8); line([C(-20, -240), C(-9, -243.4), C(0, -244.4), C(9, -243.4), C(20, -240)], 2.4, 3.2, 2.4); return; }
     if (k === 'tee') {
-      fill(c, dark, [C(-20.6, -239, 1), C(-12, -229.4), C(0, -225.6), C(12, -229.4), C(20.6, -239, 1), C(16.6, -242, 1), C(10, -233), C(0, -229.4), C(-10, -233), C(-16.6, -242, 1)]);
+      fill(c, dark, [K(-20.4, -239.1, 1), K(-11.4, -230.4), K(0, -227.2), K(11.4, -230.4), K(20.4, -239.1, 1), K(13.8, -243.8, 1), K(8.8, -235.2), K(0, -231.8), K(-8.8, -235.2), K(-13.8, -243.8, 1)]);
       creases(() => { line([C(-34, -196), C(-25, -189), C(-14, -187)], 0.5, 1.6, 0.4); line([B(-29.6, -148), B(-20, -142.6), B(-9, -143.6)], 0.6, 1.6, 0.4); line([P(-30, -128), P(-22, -124), P(-13, -125)], 0.5, 1.3, 0.4); });
     }
     if (k === 'kurta') {
-      const ed = F.edge; creases(() => { line([P(-36, -96), P(-24, -90), P(-10, -91.6)], 0.5, 1.4, 0.4, F.top2); line([P(-35, -84), P(-26, -80.6), P(-17, -81.4)], 0.5, 1.2, 0.4, F.top2); }); fill(c, SHADE, [C(-13, -249, 1), C(0, -240), C(13, -249, 1), C(6, -228), C(0, -214, 1), C(-6, -228)]);
-      both(s => fill(c, ed, [C(s * 12.6, -250.5, 1), C(s * 18.6, -243, 1), C(s * 15, -228), C(s * 0.6, -211.6, 1), C(s * 0.4, -216, 1), C(s * 8, -231)]));
-      line([C(0, -214), C(0.4, -192), C(0.4, -168)], 0.8, 1.2, 0.8, ed); c.fillStyle = ed; c.beginPath(); for (const y of [-204, -191, -178]) { const o = C(3.6, y); c.moveTo(o[0] + 1.2, o[1]); c.arc(o[0], o[1], 1.2, 0, TAU); } c.fill();
+      const ed = F.edge; creases(() => { line([P(-36, -96), P(-24, -90), P(-10, -91.6)], 0.5, 1.4, 0.4, F.top2); line([P(-35, -84), P(-26, -80.6), P(-17, -81.4)], 0.5, 1.2, 0.4, F.top2); });
+      both(s => fill(c, ed, [K(s * 12.8, -251, 1), K(s * 17.6, -244, 1), K(s * 14, -232), K(s * 7.4, -227), K(0, -225.6, 1), K(0, -232.6, 1), K(s * 1, -234.6), K(s * 3, -235.8), K(s * 8.2, -239.4)]));
+      line([K(0, -226), C(0.4, -192), C(0.4, -168)], 0.8, 1.2, 0.8, ed); c.fillStyle = ed; c.beginPath(); for (const y of [-217, -204, -191, -178]) { const o = C(3.6, y); c.moveTo(o[0] + 1.2, o[1]); c.arc(o[0], o[1], 1.2, 0, TAU); } c.fill();
       both(s => {
         const [cr, red, ind] = F.scarf, e = s < 0 ? -101 : -92, X = (y, u) => { const v = clamp((-y - 226) / 24, 0, 1), x = s * (lerp(12.4, 28.4, u) + Math.max(0, y + 150) * 0.03 - v * v * 8.4 * u + v * 0.6), f = y < -164 ? C : y < -140 ? B : P; return f(x, y + v * v * 8 * u); };
         const strip = (a, b, y0, y1) => { const n = [0, 0.18, 0.45, 0.72, 1].map(t => lerp(y0, y1, t)), o = [...n.map(y => X(y, a)), ...n.reverse().map(y => X(y, b))]; for (const i of [0, 4, 5, 9]) o[i] = [o[i][0], o[i][1], 1]; return o; };
@@ -210,25 +213,24 @@
       });
     }
     if (k === 'jacket') {
-      fill(c, SHADE, [C(-11.4, -249, 1), C(11.4, -249, 1), C(9, -240), C(0, -235), C(-9, -240)]); fill(c, F.tee, [C(-13, -248, 1), C(0, -238), C(13, -248, 1), C(5, -226), C(0, -212, 1), C(-5, -226)]); both(s => fill(c, F.top2, [C(s * 12.4, -251, 1), C(s * 19, -243, 1), C(s * 16.4, -229), C(s * 1.4, -207, 1), C(s * 5, -225)]));
-      line([C(0, -208), B(0.5, -160), P(0, -117)], 1.2, 1.2, 1.2); fill(c, F.top2, [P(-30.4, -123, 1), P(0, -120), P(30.4, -123, 1), P(29.4, -113, 1), P(0, -110), P(-29.4, -113, 1)]);
+      fill(c, F.tee, [K(-13, -247, 1), K(-8, -237.4), K(0, -234.4), K(8, -237.4), K(13, -247, 1), K(8, -224), K(0, -217, 1), K(-8, -224)]); both(s => fill(c, F.top2, [K(s * 12, -250.6, 1), C(s * 21, -239.2, 1), C(s * 17.2, -227), K(0, -214, 1), K(0, -222, 1), K(s * 7.8, -229.8), K(s * 11.4, -239.4)]));
+      line([K(0, -215), B(0.5, -160), P(0, -117)], 1.2, 1.2, 1.2); fill(c, F.top2, [P(-30.4, -123, 1), P(0, -120), P(30.4, -123, 1), P(29.4, -113, 1), P(0, -110), P(-29.4, -113, 1)]);
       creases(() => { line([B(-29, -152), B(-20, -147), B(-10, -148)], 0.6, 1.6, 0.4); line([C(-34, -194), C(-25, -186), C(-15, -184)], 0.5, 1.6, 0.4); }); line([P(-22, -143), P(-17, -131)], 1.2, 1.4, 1.2); line([P(22, -143), P(17, -131)], 1.2, 1.4, 1.2, '#3D434D');
     }
     if (k === 'suit') {
       const lap = F.satin || F.top2, bt = B(1.8, -145, 1);
-      fill(c, F.shirt, [C(-13, -248, 1), C(0, -236), C(13, -248, 1), C(11, -206), bt, C(-8, -206)]); fill(c, F.shirt2, [C(3, -234), C(12.6, -244), C(10.4, -206), bt, C(4, -196)]);
-      if (F.tie) { fill(c, SHADE, [C(-11.4, -249, 1), C(11.4, -249, 1), C(10, -242), C(0, -232, 1), C(-10, -242)]); fill(c, F.tie2, [C(-2.6, -226, 1), C(2.6, -226, 1), C(5.6, -190), B(1.8, -160, 1), C(-3.6, -190)]); fill(c, F.tie, [C(-2.6, -226, 1), C(1.2, -226, 1), C(2.6, -190), B(1.2, -164, 1), C(-3.6, -190)]); fill(c, F.tie2, [C(-3.4, -227.4, 1), C(3.4, -227.4, 1), C(2.6, -224, 1), C(-2.6, -224, 1)]); fill(c, F.tie, [C(-5.4, -236.4, 1), C(5.4, -236.4, 1), C(3.4, -226, 1), C(0, -225.2), C(-3.4, -226, 1)]); }
-      else fill(c, SHADE, [C(-13, -250, 1), C(13, -250, 1), C(7, -231), C(0, -214, 1), C(-7, -231)]);
-      both(s => fill(c, F.shirt, F.tie ? [C(s * 12.4, -251.5, 1), C(s * 16.4, -246, 1), C(s * 12.4, -226.6, 1), C(s * 0.6, -235.6, 1), C(s * 7, -242)] : [C(s * 12.4, -251.5, 1), C(s * 17, -246, 1), C(s * 15, -223, 1), C(s * 5, -226, 1), C(s * 9, -238)]));
-      both(s => fill(c, lap, F.satin ? [C(s * 14.4, -250.5, 1), C(s * 20.6, -241.6, 1), C(s * 21, -231, 1), C(s * 31, -230.4, 1), C(s * 25, -208), C(s * 13, -176), bt, C(s * 8.6, -190), C(s * 15.4, -222)] : [C(s * 14.4, -250.5, 1), C(s * 20.6, -241.6, 1), C(s * 22.6, -229.4, 1), C(s * 18.4, -226.6, 1), C(s * 28, -223.4, 1), C(s * 23.4, -205), C(s * 12.6, -174), bt, C(s * 8.6, -190), C(s * 15, -222)]));
+      fill(c, F.shirt, [K(-16, -246, 1), K(-9, -240), K(0, -235), K(9, -240), K(16, -246, 1), C(16.6, -222), C(13.4, -198), bt, C(-13, -198), C(-16.6, -222)]); fill(c, F.shirt2, [K(1.7, -234, 1), K(16, -246, 1), C(16.6, -222), C(13.4, -198), bt]);
+      wings(F.shirt, F.shirt, F.shirt2, F.tie && (() => { fill(c, F.tie2, [C(-2.6, -226, 1), C(2.6, -226, 1), C(5.6, -190), B(1.8, -160, 1), C(-3.6, -190)]); fill(c, F.tie, [C(-2.6, -226, 1), C(1.2, -226, 1), C(2.6, -190), B(1.2, -164, 1), C(-3.6, -190)]); fill(c, F.tie2, [C(-3.4, -227.4, 1), C(3.4, -227.4, 1), C(2.6, -224, 1), C(-2.6, -224, 1)]); fill(c, F.tie, [C(-5.4, -235, 1), C(5.4, -235, 1), C(3.4, -226, 1), C(0, -225.2), C(-3.4, -226, 1)]); }));
+      if (F.satin) { c.fillStyle = F.shirt2; for (const y of [-226, -215, -204, -193]) { const p = C(-1.2, y); c.beginPath(); c.arc(p[0], p[1], 0.95, 0, TAU); c.fill(); } }
+      both(s => fill(c, lap, F.satin ? [K(s * 14.2, -248.8, 1), C(s * 20.6, -241.6, 1), C(s * 21, -231, 1), C(s * 31, -230.4, 1), C(s * 25, -208), C(s * 13, -176), bt, C(s * 8.6, -190), C(s * 15.4, -222)] : [K(s * 14.2, -248.8, 1), C(s * 20.6, -241.6, 1), C(s * 22.6, -229.4, 1), C(s * 18.4, -226.6, 1), C(s * 28, -223.4, 1), C(s * 23.4, -205), C(s * 12.6, -174), bt, C(s * 8.6, -190), C(s * 15, -222)]));
       c.fillStyle = lap; { const o = B(4.4, -142); c.beginPath(); c.arc(o[0], o[1], 1.8, 0, TAU); c.fill(); }
       if (F.satin) fill(c, F.satin, [C(17, -192, 1), C(28, -194.6, 1), C(28.4, -191, 1), C(17.4, -188.4, 1)]); else fill(c, F.shirt, [C(17.4, -192.4, 1), C(18.6, -198, 1), C(22.4, -195, 1), C(26, -199.4, 1), C(28.4, -194.6, 1), C(17.6, -191.4, 1)]);
       creases(() => { line([P(-29, -126), P(-22.6, -124.4), P(-15, -124.8)], 1.3, 1.5, 1.3); line([P(15.6, -124.8), P(22, -124.6), P(28, -126)], 1.3, 1.5, 1.3, lap); line([B(-29.4, -150), B(-20, -145), B(-10, -146)], 0.5, 1.5, 0.4); });
     }
     if (k === 'vest') {
-      fill(c, F.top, [C(-13, -248, 1), C(0, -238), C(13, -248, 1), C(7, -216), C(0, -192, 1), C(-7, -216)]); fill(c, SHADE, [C(-13, -250, 1), C(13, -250, 1), C(6.4, -231), C(0, -216, 1), C(-6.4, -231)]);
       creases(() => { for (const y of [-208, -193, -178, -163, -148, -133]) { const f = y < -164 ? C : y < -140 ? B : P; line([f(-35, y - 0.6), f(-16, y + 2.6), f(0, y + 0.6), f(16, y + 2.6), f(35, y - 0.6)], 1.2, 1.5, 1.2); } });
-      both(s => fill(c, s < 0 ? F.top : F.top2, [C(s * 12.4, -251.5, 1), C(s * 17, -245.6, 1), C(s * 14, -222, 1), C(s * 4.6, -226.6, 1), C(s * 8.6, -238)])); both(s => fill(c, F.vest2, [C(s * 15, -250, 1), C(s * 21.6, -241.4, 1), C(s * 20, -228), C(s * 0.8, -188, 1), C(s * 0.6, -194, 1), C(s * 13.4, -221)]));
+      fill(c, F.top, [K(-16, -246, 1), K(-9, -240), K(0, -235), K(9, -240), K(16, -246, 1), C(15.6, -222), C(0, -191.6, 1), C(-15.6, -222)]); line([K(1.6, -233), C(1.5, -201)], 1.1, 1.1, 1.1, F.top2); wings(F.top, F.top2, F.top2);
+      c.fillStyle = F.pearl || '#FBF1EE'; for (const u of [0.17, 0.41, 0.65]) { const p = mid(K(-1.5, -233), C(-1.5, -192), u); c.beginPath(); c.arc(p[0], p[1], 1.05, 0, TAU); c.fill(); }  both(s => fill(c, F.vest2, [K(s * 14.2, -248.8, 1), C(s * 21.4, -238.9, 1), C(s * 19.4, -227), C(0, -188, 1), C(0, -194.6, 1), K(s * 12.8, -224)]));
       line([C(0, -190), B(0.4, -150), P(0, -114)], 1.6, 1.6, 1.6, F.vest2);
     }
   }
@@ -269,8 +271,9 @@
     c.save(); c.translate(0, -q.y); c.rotate(q.lean); c.scale(q.sx, q.sy);
     if (!q.bust) legs(c, q, F, J);
     if (fL) arm(c, L, q, F, '', J); if (fR) arm(c, R, q, F, '', J); if (split) { if (!fL) arm(c, L, q, F, 'up', J); if (!fR) arm(c, R, q, F, 'up', J); }
-    const up = f => { c.save(); c.translate(J.head[0], J.head[1]); c.rotate(J.tilt); c.scale(HS, HS); f(); c.restore(); };
-    behind(c, F, J); neck(c, F, J); if (!q.back) up(() => nape(c, q)); torso(c, q, F, J);
+    const up = J.up = f => { c.save(); c.translate(J.head[0], J.head[1]); c.rotate(J.tilt); c.scale(HS, HS); f(); c.restore(); };
+    const N = F.neck; J.K = N ? (x, y, k) => J.C(N.x + x * N.k, N.y - 280.2 + (y + 280.2) * N.k, k) : J.C;
+    behind(c, F, J); neck(c, J, q.back); torso(c, q, F, J);
     up(() => { if (q.back) headBack(c, F); else head(c, q, F, true); }); if (q.back) { const ring = [J.C(-20, -240), J.C(-9, -243.4), J.C(0, -244.4), J.C(9, -243.4), J.C(20, -240)]; fill(c, F.kind === 'vest' ? F.vest : F.top, [...ring, J.C(21, -230, 1), J.C(-21, -230, 1)]); brush(c, F.kind === 'vest' ? F.vestd : F.top2, ring, 2.4, 3.2, 2.4); }
     if (q.fold > 0.5 && !q.back) { arm(c, R, q, F, 'up', J); arm(c, L, q, F, 'up', J); arm(c, R, q, F, 'low', J); arm(c, L, q, F, 'low', J); sleeve(c, R, F, 'up'); }
     else { if (!fL) arm(c, L, q, F, split ? 'low' : '', J); if (!fR) arm(c, R, q, F, split ? 'low' : '', J); }
@@ -295,7 +298,7 @@
     salute: t => breathe(t, { aR: 1.36, eR: 2.0 + 0.04 * sin(t * 3), wR: 0.5, hR: 'flat', smile: 1, brow: 0.5, hip: -0.8, turn: 0.06 }),
   };
   const at = (name, t, o) => { const q = (MOVES[name] || MOVES.idle)(t); return o ? Object.assign(q, o) : q; };
-  const NUM = ['y', 'lean', 'sx', 'sy', 'turn', 'look', 'ex', 'ey', 'blink', 'brow', 'smile', 'talk', 'aL', 'eL', 'aR', 'eR', 'wL', 'wR', 'fL', 'fR', 'hip', 'bend', 'fold', 'step', 'side'];
+  const NUM = ['y', 'lean', 'sx', 'sy', 'turn', 'look', 'ex', 'ey', 'blink', 'brow', 'smile', 'talk', 'aL', 'eL', 'aR', 'eR', 'wL', 'wR', 'fL', 'fR', 'hip', 'bend', 'fold', 'nod', 'step', 'side'];
   const mix = (a, b, t) => { if (t <= 0) return a; if (t >= 1) return b; const o = Object.assign({}, t < 0.5 ? a : b); for (const k of NUM) o[k] = lerp(a[k], b[k], t); o.legs = a.legs || b.legs; return o; };
 
   function rider(c, t, o = {}) {

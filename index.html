@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <title>Gurman Singh, AI growth marketer</title>
 <meta name="description" content="Gurman Singh, AI growth marketer, 5+ years in marketing. I find your next customer.">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gurman Singh">
 <meta property="og:title" content="Gurman Singh, AI growth marketer">
@@ -111,11 +110,12 @@ canvas:focus-visible{outline-offset:-3px;outline-color:var(--paper);box-shadow:n
 #dock>*{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:52px;margin:0;padding:0;border:0;border-radius:99px;font-weight:600;font-size:16px;line-height:1;white-space:nowrap;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s,transform .35s,visibility 0s .35s,background-color .4s,color .4s,width .4s,min-width .4s,height .4s,margin .4s,font-size .4s}
 #dock.on>*{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .4s,transform .4s cubic-bezier(.2,.9,.3,1.3),visibility 0s,background-color .4s,color .4s,width .4s,min-width .4s,height .4s,margin .4s,font-size .4s}
 #dock>[hidden]{display:none}
-#chap{width:52px;background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(244,240,230,.24)}
+#chap{width:52px;padding-top:2px;flex-direction:column;gap:3px;background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(244,240,230,.24)}
 #chap .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #chap .ring rect{x:4px;y:4px;width:calc(100% - 8px);height:calc(100% - 8px);rx:22px;fill:none;stroke:var(--ring,var(--paper));stroke-width:3px;stroke-dasharray:var(--far,0) 1;transition:stroke-dasharray .7s cubic-bezier(.3,.7,.3,1),stroke .4s}
-#chap .bars{width:18px;height:13px;border-top:2.5px solid;border-bottom:2.5px solid;position:relative}
-#chap .bars::before{content:"";position:absolute;left:0;right:5px;top:2.8px;height:2.5px;background:currentColor}
+#chap .bars{width:16px;height:10px;border-top:2px solid;border-bottom:2px solid;position:relative}
+#chap .bars::before{content:"";position:absolute;left:0;right:4px;top:2px;height:2px;background:currentColor}
+#chap .mn{font-size:11px}
 .js #chname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #cnt{position:absolute;right:-5px;top:-7px;min-width:24px;height:24px;padding:0 6px;display:flex;align-items:center;justify-content:center;border-radius:99px;background:var(--hot);color:var(--ink);font-size:13px;box-shadow:0 0 0 2px var(--ink)}
 #cnt[hidden]{display:none}
@@ -149,8 +149,8 @@ canvas:focus-visible{outline-offset:-3px;outline-color:var(--paper);box-shadow:n
 #dock.solo{justify-content:flex-end}
 @media (max-width:379px){#dock>*{font-size:14.5px}#book{width:118px}#go .t{gap:7px}#go .t::after{width:7px;height:7px}}
 @media (max-width:319px){#go .t::after{display:none}}
-@media (max-width:339px){#dock{gap:6px}#dock>*{font-size:13px}#dock #chap{width:46px;height:46px}#book{width:102px}}
-@media (max-width:293px){.js:not([data-w=contact]) #dock{flex-wrap:wrap;gap:4px 6px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.js:not([data-w=contact]) #dock #go{order:-1;flex:1 0 100%;height:34px}.js:not([data-w=contact]) #dock #chap{width:40px;height:40px}.js:not([data-w=contact]) #dock #book{flex:1 1 0;width:auto;height:40px}}
+@media (max-width:339px){#dock{gap:6px}#dock>*{font-size:13px}#dock #chap{width:46px;height:46px;gap:2px}#book{width:102px}#chap .bars{width:14px;height:9px}#chap .bars::before{top:1.5px}#chap .mn{font-size:10px}#cnt{min-width:20px;height:20px;padding:0 5px;font-size:12px}}
+@media (max-width:293px){.js:not([data-w=contact]) #dock{flex-wrap:wrap;gap:4px 6px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.js:not([data-w=contact]) #dock #go{order:-1;flex:1 0 100%;height:34px}.js:not([data-w=contact]) #dock #chap{z-index:1;width:40px;height:40px;padding:0}#chap .bars{width:13px;height:7.5px;border-width:1.5px 0}#chap .bars::before{height:1.5px}#chap .mn{font-size:9px;letter-spacing:-.02em}#cnt{right:-8px;top:-6px}.js:not([data-w=contact]) #dock #book{flex:1 1 0;width:auto;height:40px}}
 
 #sheet:not([open]){display:none}
 #sheet{position:fixed;z-index:6;inset:auto 0 0 0;left:0;right:0;bottom:0;top:auto;width:100%;max-width:none;max-height:90vh;max-height:90svh;margin:0;padding:10px var(--pad) max(26px,env(safe-area-inset-bottom));border:0;border-radius:22px 22px 0 0;background:var(--ink);color:var(--paper);overflow:auto;overscroll-behavior:contain}
@@ -214,12 +214,18 @@ canvas:focus-visible{outline-offset:-3px;outline-color:var(--paper);box-shadow:n
 .js.wide:not(.short) #go.big{position:fixed;left:var(--bx);top:var(--by);width:var(--bw);min-width:0;height:var(--bh);margin:0;padding:0;overflow:visible;font-size:27px}
 .js.wide #go.big .t::after{width:14px;height:14px;border-width:4px 4px 0 0}
 .js.wide #go.big~#book{margin-left:auto}
-.js.wide:not(.short) #chap{width:auto;gap:11px;padding:0 20px 0 18px}
-.js.wide:not(.short) #chname{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+.js.wide:not(.short) #chap{width:auto;flex-direction:row;gap:11px;padding:0 20px 0 18px}
+.js.wide:not(.short) #chap .bars{width:18px;height:13px;border-width:2.5px 0}
+.js.wide:not(.short) #chap .bars::before{right:5px;top:2.8px;height:2.5px}
+.js.wide:not(.short) #chap .mn{font-size:18px}
 .js.wide:not(.short) #cnt{position:static;margin:0 -8px 0 2px}
 .js.wide #book{width:170px}
 .js.short #dock>*{height:46px;font-size:15px}
-.js.short #dock #chap{width:46px;height:46px}
+.js.short #dock #chap{width:46px;height:46px;gap:2px}
+.js.short #chap .bars{width:14px;height:9px}
+.js.short #chap .bars::before{top:1.5px}
+.js.short #chap .mn{font-size:10px}
+.js.short #cnt{min-width:20px;height:20px;padding:0 5px;font-size:12px}
 .js.short #go{min-width:168px;padding:0 18px}
 .js.short #book{width:128px}
 .js.short .line{font-size:22px}
@@ -230,6 +236,7 @@ canvas:focus-visible{outline-offset:-3px;outline-color:var(--paper);box-shadow:n
 #chapter2 blockquote{margin:18px 0 0;padding:0}
 #chapter2 blockquote p{margin:0;font:700 17px/1.35 "Courier Prime","Courier New",Courier,monospace}
 #chapter2 blockquote footer{margin-top:5px;font-size:14px}
+#chapter2 .nb{white-space:nowrap}
 #chapter2 blockquote b{text-decoration:underline;text-decoration-color:#D8382C;text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-skip-ink:none}
 html:not(.js) #chapter2 .go{display:inline-flex}
 .js[data-w=chapter2] #book{box-shadow:0 0 0 2px #EFE5D0}
@@ -245,21 +252,31 @@ html:not(.js) #chapter2 .go{display:inline-flex}
 .js #chapter2 .st::before{background:rgba(0,0,0,.26);transform:translate(2px,3px)}
 .js #chapter2 .st::after{background:#EFE5D0}
 .js #chapter2 .wraps .st{white-space:normal}
+.js #chapter2 .reel{position:absolute;left:var(--l,0);top:var(--t,0);width:var(--w,0);height:var(--h,0);border-radius:calc(var(--w,0px)*.095);transform:rotate(var(--r,0deg));transform-origin:50% 100%}
+.js #chapter2 .reel span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.js #chapter2 .beat.tall .reel{display:none}
+.js #chapter2 .reel:focus-visible{outline:3px solid #F7F1E3;outline-offset:8px}
+html:not(.js) #chapter2 .reel{display:block;margin-top:8px}
 .js #chapter2 [data-b=c2grow]:not(.tall) .note{position:relative;height:var(--nt,auto);margin-left:0}
 .js #chapter2 [data-b=c2grow]:not(.tall) .st{position:absolute;left:var(--x,0);top:var(--y,0);margin:0}
 .js #chapter2 .flat .st,.js #chapter2 .flat .cut{transform:none!important}
-.js #chapter2 .cut{position:relative;isolation:isolate;width:var(--w,92%);height:var(--h,auto);margin:0 0 16px;padding:max(min(16px,4.45vw),calc(var(--fq,18px)*1.12)) max(min(16px,4.45vw),calc(var(--fq,18px)*.95)) max(min(11px,3.06vw),calc(var(--fq,18px)*.66));color:#1B1715;transform:rotate(var(--r,0deg));transform-origin:50% 60%}
-.js #chapter2 .cut p{font-size:var(--fq,18px);line-height:1.22}
+.js #chapter2 .cut{position:relative;isolation:isolate;width:var(--w,92%);height:var(--h,auto);margin:0 0 16px;padding:calc(var(--fq,16px)*.8) calc(var(--fq,16px)*.85) calc(var(--fq,16px)*.5);color:#1B1715;transform:rotate(var(--r,0deg));transform-origin:50% 60%}
+.js #chapter2 .cut p{font-size:var(--fq,16px);line-height:1.2}
 .js #chapter2 .cut b{text-decoration:none;background:linear-gradient(#D8382C,#D8382C) 0 100%/100% 3px no-repeat}
-.js #chapter2 .cut footer{font:600 max(min(13px,3.62vw),calc(var(--fq,18px)*.8))/1.3 Sans,sans-serif;margin-top:.5em;color:#5A4F45}
+.js #chapter2 .cut footer{font:600 calc(var(--fq,16px)*.78)/1.25 Sans,sans-serif;letter-spacing:-.012em;margin:.42em -.5em 0 0;color:#5A4F45}
 .js #chapter2 .cut::before,.js #chapter2 .cut::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--shape)}
 .js #chapter2 .cut::before{background:rgba(0,0,0,.42);transform:translate(4px,6px)}
 .js #chapter2 .cut::after{background:#EFE5D0}
 .js #chapter2 .cut{--shape:polygon(0 6%,18% 0,41% 4%,70% 1%,100% 5%,99% 38%,100% 71%,98% 97%,66% 100%,37% 96%,2% 100%,1% 52%)}
-.js #chapter2 [data-b=c2said2] .cut{--shape:polygon(1% 0,33% 5%,64% 0,99% 4%,100% 48%,98% 100%,60% 95%,28% 100%,0 95%,2% 46%)}
-.js #chapter2 [data-b=c2said3] .cut{--shape:polygon(2% 4%,30% 0,58% 5%,98% 0,100% 40%,99% 95%,71% 100%,40% 95%,0 99%,1% 60%)}
+.js #chapter2 .cut~.cut{--shape:polygon(1% 0,33% 5%,64% 0,99% 4%,100% 48%,98% 100%,60% 95%,28% 100%,0 95%,2% 46%)}
+.js #chapter2 .cut~.cut~.cut{--shape:polygon(2% 4%,30% 0,58% 5%,98% 0,100% 40%,99% 95%,71% 100%,40% 95%,0 99%,1% 60%)}
 .js #chapter2 .beat:not(.tall) .cut{position:absolute;left:var(--l,0);top:var(--t,0);margin:0;display:flex;flex-direction:column;justify-content:center}
-html:not(.js) #chapter2 [data-b=c2said2] .line,html:not(.js) #chapter2 [data-b=c2said3] .line,html:not(.js) #chapter2 [data-b=c2said] .go,html:not(.js) #chapter2 [data-b=c2said2] .go{display:none}
+.js #chapter2 .post{position:absolute;left:var(--l,0);top:var(--t,0);width:var(--w,0);height:var(--h,0);transform:rotate(var(--r,0deg));transform-origin:50% 100%}
+.js #chapter2 .post span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.js #chapter2 .beat.tall .post{display:none}
+.js #chapter2 .post:focus-visible{outline:3px solid #F7F1E3;outline-offset:3px}
+html:not(.js) #chapter2 .post{display:block;margin-top:18px}
+html:not(.js) #chapter2 .post+blockquote{margin-top:4px}
 
 .js #ather .beat{opacity:0;transform:none;transition:none}
 .js #ather .beat.on{opacity:1}
@@ -267,6 +284,9 @@ html:not(.js) #chapter2 [data-b=c2said2] .line,html:not(.js) #chapter2 [data-b=c
 .js.short #ather .beat:not([data-b=krep]){width:calc(100vw - 2*var(--pad))}
 .js #ather .line{color:#0E1A14}
 .js #ather [data-b=krep] .line{transform-origin:0 0;transform:translate(var(--lx,0px),var(--ty,0px)) scale(var(--z,1));color:#F4F3EE}
+.js #ather .too{width:max-content;max-width:100%;margin:6px 0 0;font:600 min(max(18px,2.5vw),4.7vw)/1.25 Sans,sans-serif;color:#3DDC84;transform-origin:0 calc(-1*var(--tt,0px));transform:translate(var(--lx,0px),var(--ty,0px)) scale(var(--z,1))}
+.js.wide #ather .too{margin-top:8px;font-size:min(clamp(19px,1.75vw,25px),3.2vh)}
+.js.short #ather .too{margin-top:3px;font-size:15px}
 .js.wide:not(.short) #ather [data-b=krep] .line{font-size:min(clamp(30px,3.1vw,44px),5.6vh)}
 .js #ather .mk{display:block;height:var(--mk,45px);margin:7px 0 9px;overflow:hidden;color:transparent;font-size:2px;line-height:2px}
 .js #ather .own{display:block}
@@ -285,18 +305,19 @@ html:not(.js) #chapter2 [data-b=c2said2] .line,html:not(.js) #chapter2 [data-b=c
 .js #ather .plan p{margin:0}
 .js #ather .plan .up{font:600 var(--u2,13px)/1.2 Sans,sans-serif}
 .js #ather .plan .dn{margin-top:.12em;font:800 var(--d2,25px)/1.08 Bricolage,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.js:not(.wide):not(.short) #ather [data-b=k28] .dn{max-width:14em}
 .js #ather .plan .why{margin-top:.5em;font:400 var(--ws,14px)/1.34 Sans,sans-serif;text-wrap:pretty}
 #ather .nb{white-space:nowrap}
 .js #ather .inbar{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .js.wide #ather [data-b=k42] .why span{display:block}
 .js #ather [data-b=ksum] .line{width:max-content;max-width:100%;white-space:nowrap;font-size:var(--hs,26px);transform:translateX(var(--dx,0px))}
-.js #ather .on .line,.js #ather .on .up,.js #ather .on .dn,.js #ather .on .who,.js #ather .on .plan,.js #ather .on>.why,.js #ather .on .note{will-change:transform}
+.js #ather .on .line,.js #ather .on .too,.js #ather .on .up,.js #ather .on .dn,.js #ather .on .who,.js #ather .on .plan,.js #ather .on>.why,.js #ather .on .note{will-change:transform}
 .js #ather .note{position:absolute;left:0;top:var(--ny,560px);width:calc(100vw - 2*var(--pad));max-width:46em;margin:0;font-size:12.5px;line-height:1.32;text-wrap:balance;color:#0E1A14;transform:translateX(var(--dx,0px))}
 .js.wide #ather .note{max-width:none;font-size:14px}
 .js.short #ather .note{font-size:12px}
 .js #ather .close .note{font-size:12px;line-height:1.24}
 .js #ather .beat.tall{height:calc(100svh - var(--top,24px) - 70px)}
-@media (min-width:600px){.js:not(.wide) #ather .one{white-space:nowrap}}
+.js #ather .one{display:inline-block}
 .js #ather .blk{position:absolute;margin:0;padding:0;border:0;background:none;color:transparent;font-size:12px;overflow:hidden}
 .js #ather .blk:focus-visible{outline:3px solid #F4F3EE;outline-offset:-5px;box-shadow:inset 0 0 0 2px #0E1A14}
 .js #ather .beat:not(.on) .blk{visibility:hidden}
@@ -308,6 +329,9 @@ html:not(.js) #ather .blk{display:block;margin:0 0 4px;padding:0;border:0;backgr
 .js.short #wins .note{max-width:300px}
 .js:not(.wide) #wins [data-b=third] .note{max-width:calc(100% - 92px)}
 @media (max-width:345px){.js:not(.wide) #wins [data-b=third] .note{max-width:calc(100% - 62px)}}
+.js:not(.wide) #wins [data-b=won] .note{max-width:min(44ch,calc(100% - 56px))}
+.js #wins [data-b=won] .note span{display:inline-block}
+@media (min-width:500px) and (min-height:500px){.js #wins [data-b=won] .note{text-wrap:wrap}}
 .js:not(.wide) #wins [data-b=third] .line{font-size:clamp(20px,6.15vw,28px)}
 .js:not(.wide) #wins [data-b=wonme] .line{font-size:clamp(20px,6.8vw,30px)}
 @media (min-width:600px){.js:not(.wide) #wins [data-b=third] .line{max-width:76%;text-wrap:balance}.js:not(.wide) #wins [data-b=wonme] .line{font-size:46px;max-width:80%}}
@@ -320,6 +344,7 @@ html:not(.js) #wins .cue{display:none}
 .js #wins .cue{position:absolute;left:0;top:calc(100% + 4px);min-height:44px;padding:0 14px;border:2px solid #E9B44C;border-radius:0;background:#A3283F;color:#FFF9EA;font-size:15px;font-weight:600;opacity:0;pointer-events:none!important}
 .js #wins .cue:focus-visible{opacity:1;outline-color:#FFF1CF}
 @media (max-width:293px){.js:not(.wide) #wins :is([data-b=won] .line,[data-b=won] .note,[data-b=wonme] .line){max-width:calc(100vw - 86px)}.js:not(.wide) #wins [data-b=wonme] .line{font-size:18px}.js:not(.wide) #wins [data-b=won] .note{font-size:12.5px}}
+@media (max-width:250px){.js:not(.wide) #wins :is([data-b=k21],[data-b=won]) .note{font-size:12px;line-height:1.3}.js:not(.wide) #wins [data-b=k21] .line{font-size:16.5px}.js:not(.wide) #wins [data-b=won] .line{font-size:14.5px}}
 
 .js #ai-builds .beat{right:auto;width:-webkit-fit-content;width:fit-content;max-width:calc(100% - 2*var(--pad));padding:10px 14px 11px;background:#fff;border:solid #15130F;border-width:3px 4px 5px 3px;color:#15130F;transform:translateY(-14px) rotate(-2.5deg) scale(.94);transform-origin:20% 0}
 .js #ai-builds .beat.on{transform:none;transition:opacity .12s .1s,transform .45s .1s cubic-bezier(.2,1.1,.3,1.5)}
@@ -547,7 +572,7 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 
 .js.repaints{--ink-again:brightness(0) invert(.07);--paper-again:brightness(0) invert(.95)}
 .js.repaints :is(#say p:not(.po),#ather .beat:not(.dusk)>:is(.why,.note:not(.inbar)),#ather .beat:not(.dusk)>.line>:is(.up,.dn,.who),#ather [data-b=ksum]:not(.dusk)>.line,#ather [data-b=k5] .plan>p,#contact .beat>:is(.line,.job,.note),#contact .end-links a:not(.wa)),.js.repaints.gm-lit #game :is(.line,.gm-end span,.gm-again),.js.repaints[data-w=wins] #go .t{filter:var(--ink-again)}
-.js.repaints #chap .bars,.js.repaints #sheet .x::before,.js.repaints #sheet .x::after,.js.repaints:is([data-w=ather],[data-w=contact]) #go .t::after{filter:var(--paper-again)}
+.js.repaints #chap :is(.bars,.mn),.js.repaints #sheet .x::before,.js.repaints #sheet .x::after,.js.repaints:is([data-w=ather],[data-w=contact]) #go .t::after{filter:var(--paper-again)}
 .js.repaints[data-w=wins] #go,.js.repaints #ather [data-b=k5] .plan{background:none;isolation:isolate}
 .js.repaints[data-w=wins] #go::before,.js.repaints #ather [data-b=k5] .plan::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#000;filter:brightness(0) invert(.64) sepia(1) saturate(2.8) hue-rotate(2deg)}
 .js.repaints #ather [data-b=k5] .plan::after{filter:brightness(0) invert(.61) sepia(1) saturate(3.7) hue-rotate(-8deg) brightness(.95)}
@@ -583,40 +608,40 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 <div id="track">
 
 <section id="chapter2"><h2 class="ch">Chapter2</h2>
-<article class="beat" data-b="c2name" data-told="A red pop-up book. Gurman's photo, in a red turban with his arms crossed, stands up from the page. Two paper people beside him shout through megaphones."><h3 class="line">I ran Chapter2.</h3><p class="note"><span class="st">A consultancy that helped founders</span> <span class="st">get heard on LinkedIn.</span></p><a class="go" href="https://chapter2.pro/" target="_blank" rel="noopener">Visit Chapter2</a></article>
+<article class="beat" data-b="c2name" data-told="A red pop-up book. Gurman's photo, in a red turban with his arms crossed, stands up from the page. Two paper people beside him shout through megaphones. In the headline the name of Chapter2 is its own logo, in red on white paper. The logos of CEAT, Happay, ClickPost and StanceBeam lie under the words on a strip of white paper."><h3 class="line">I ran<span class="sr"> Chapter2.</span></h3><p class="note"><span class="st">We helped founders get heard on LinkedIn.</span> <span class="st">Brands I’ve worked with over the years:<span class="sr"> CEAT, Happay, ClickPost, StanceBeam.</span></span></p><a class="go" href="https://chapter2.pro/" target="_blank" rel="noopener">Visit Chapter2</a></article>
 <article class="beat" data-b="c2arr" data-told="Gurman, drawn, in a red turban and a black kurta, holding his printed scarf. Two paper teammates stand behind him, then four more pop up."><h3 class="line"><span class="num">₹46.5L</span> ARR, with no outside money.</h3><p class="note"><span class="st">Profitable from month two.</span> <span class="st">A team of 3 became 7.</span></p><a class="go" href="cv/Gurman-Singh-CV.pdf" target="_blank" rel="noopener">Get my CV</a></article>
-<article class="beat" data-b="c2vid" data-told="Three phones. The middle one is marked Real and shows Gurman's photo. The two marked AI show him drawn, talking. The logos of HeyGen and ElevenLabs stick to the page on two pieces of paper. A paper price strip below snaps, and 60% of it falls off."><h3 class="line"><span class="num">3x</span> the videos, for 60% less each.</h3><p class="note"><span class="st">AI avatars, made with <span class="sr">HeyGen and ElevenLabs.</span></span></p><a class="go" href="#ai-builds" data-go="ai-builds">My AI builds</a></article>
-<article class="beat" data-b="c2x2" data-told="A red pipe that people walk out of splits into two. Each person holds a small video card and walks to an open door."><h3 class="line"><span class="num">2x</span> qualified pipeline, from AI outreach.</h3><p class="note"><span class="st">A personal video link for each person.</span></p><a class="go" href="mailto:gurman.singh2027@mastersunion.org">Email me</a></article>
-<article class="beat" data-b="c2grow" data-told="Ten paper dolls, holding hands, pull a red page in. Then they unfold, row after row, until there are 92. The last one is the orange customer, waving. The StanceBeam logo lies beside them on a paper label."><h3 class="line"><span class="num">822%</span> more followers in 6 months.</h3><p class="note"><span class="st"><span class="sr">For StanceBeam, </span>with creators.</span> <span class="st">1M+&nbsp;views.</span> <span class="st">At my earlier venture, Mashooriya.</span></p><a class="go" href="cv/Gurman-Singh-CV.pdf" target="_blank" rel="noopener">Get my CV</a></article>
-<article class="beat" data-b="c2said" data-told="Huge letters cut out of paper stand on a red disc: high-profile clients. The quote they come from lies on top of a small pile, with two more under it. The orange customer stands on the letters and waves."><h3 class="line">What founders said.</h3>
-<blockquote class="cut"><p>"...helped me add <b>high-profile clients</b> and meet my quarterly sales targets."</p><footer>Pankaj Singh, Founder, SlydS</footer></blockquote>
-<a class="go" href="simple.html#clients">Read in full</a></article>
-<article class="beat" data-b="c2said2" data-told="The next words stand on the red disc: captures my personality. Their quote is on top of the pile now, with one more under it. The orange customer has hopped across the letters and dances beside the word my."><h3 class="line">What founders said.</h3>
-<blockquote class="cut"><p>"...aptly <b>captures my personality</b> online..."</p><footer>Dr. Aditi Kulkarni, Founder, OncoVeda</footer></blockquote>
-<a class="go" href="simple.html#clients">Read in full</a></article>
-<article class="beat" data-b="c2said3" data-told="Two huge words on the red disc: absolutely incredible. The last quote lies there alone. The orange customer does a backflip on top of the letters."><h3 class="line">What founders said.</h3>
-<blockquote class="cut"><p>"It is <b>absolutely incredible</b> what Chapter 2 can do with the tidbits I provide..."</p><footer>Madhusudhan Anand, Founder, Ambee</footer></blockquote>
+<article class="beat" data-b="c2vid" data-told="Three phones. The middle one is marked Real and shows Gurman's photo. The two marked AI show him drawn, and every other second in new clothes. The logos of HeyGen and ElevenLabs stick to the page on two pieces of paper. A paper price strip below snaps, and 60% of it falls off."><h3 class="line"><span class="num">3x</span> the videos, for 60% less each.</h3><p class="note"><span class="st">Founders film once. AI makes the rest.</span> <span class="st">Made with<span class="sr"> HeyGen and ElevenLabs.</span></span></p><a class="go" href="#ai-builds" data-go="ai-builds">My AI builds</a></article>
+<article class="beat" data-b="c2x2" data-told="An email stands up out of a red envelope. Its subject is Question for Riya, and in it plays a video: Riya’s LinkedIn page scrolls by, and in front of it, in a round window, is Gurman. A bubble says: Hi Riya. She answers: Let’s talk. After it comes one that was really sent: a plain white email with the recording in it. The name and the page of its reader are covered. Then drawn and real ones go on taking turns."><h3 class="line"><span class="num">2x</span> qualified pipeline, from AI outreach.</h3><p class="note"><span class="st">Each email had a video of me</span> <span class="st">in front of the reader’s LinkedIn.</span></p><a class="go" href="mailto:gurman.singh2027@mastersunion.org">Email me</a></article>
+<article class="beat" data-b="c2grow" data-told="Ten paper dolls, holding hands, pull a red page in. Then they unfold, row after row, until there are 92. The last one is the orange customer, waving. The StanceBeam logo lies on a paper label. Under the dolls stand three small pictures with a play sign: somebody in front of a ring light holds up a cricket bat with a sensor on it, a bat is traded for a video that gets 1M views, and a batsman hits the ball and answers a question. Each opens a reel on Instagram."><h3 class="line"><span class="num">822%</span> more followers.</h3><p class="note"><span class="st"><span class="sr">StanceBeam: </span>A cricket bat sensor.</span> <span class="st">2k to 18k while I ran it.</span></p>
+<a class="reel" data-far href="https://www.instagram.com/reel/CsvZF-2BO_e/" target="_blank" rel="noopener"><span>Tech Burner’s unpaid review.</span></a>
+<a class="reel" data-far href="https://www.instagram.com/reel/Cihvmijt9OK/" target="_blank" rel="noopener"><span>1M views from a barter deal.</span></a>
+<a class="reel" data-far href="https://www.instagram.com/reel/CXF4vndBbUx/" target="_blank" rel="noopener"><span>A Q&amp;A with Shikhar Dhawan.</span></a>
+<a class="go" href="https://www.instagram.com/reel/Cihvmijt9OK/" target="_blank" rel="noopener">Watch a reel</a></article>
+<article class="beat" data-b="c2said" data-told="Three founders. Each has a paper card with their photo, and under it the logo or the name of their company. Beside it lies a piece of paper with their own words. The orange customer jumps onto one of them and waves."><h3 class="line">What founders said.</h3>
+<a class="post" href="https://www.linkedin.com/posts/pankaj-singh-1101_we-are-ignoring-the-biggest-capital-pools-share-7444056788506939392-0W-b/" target="_blank" rel="noopener"><span>A LinkedIn post by Pankaj Singh</span></a><blockquote class="cut"><p>"...helped me add <b><span class="nb">high-profile</span> clients</b> and meet my quarterly sales targets."</p><footer>Pankaj Singh, Founder, SlydS</footer></blockquote>
+<a class="post" href="https://www.linkedin.com/posts/dr-aditi-kulkarni_5-common-misconceptions-about-ayurveda-share-7208490375848607746-4Pny/" target="_blank" rel="noopener"><span>A LinkedIn post by Dr. Aditi Kulkarni</span></a><blockquote class="cut"><p>"...aptly <b>captures my personality</b> online..."</p><footer>Dr. Aditi Kulkarni, Founder, OncoVeda</footer></blockquote>
+<a class="post" href="https://www.linkedin.com/posts/maddyanand_what-if-the-ocean-came-to-shark-tank-india-ugcPost-7178246798573010944-jH4O/" target="_blank" rel="noopener"><span>A LinkedIn post by Madhusudhan Anand</span></a><blockquote class="cut"><p>"It is <b>absolutely incredible</b> what <span class="nb">Chapter 2</span> can do with the tidbits I provide..."</p><footer>Madhusudhan Anand, Founder, Ambee</footer></blockquote>
 <a class="go" href="simple.html#clients">Read in full</a></article>
 </section>
 
 <section id="ather"><h2 class="ch">Ather</h2>
-<article class="beat" data-b="krep" data-told="A board by the road with the Ather wordmark on it: How can Ather find more customers? I wrote a report. The report stands there, thick as a book, and Gurman has stopped beside it on his scooter."><h3 class="line">How can <span class="mk">Ather</span> find more customers? <span class="own">I wrote a report.</span></h3><p class="note">62 slides, on my own. <span class="one">My rough sizing, not a forecast.</span> Independent work, not official Ather work. I interned at Ather in 2019.</p><a class="go" href="report.html">See the report</a></article>
-<article class="beat" data-b="k42" data-of data-told="Row behind row of small new scooters, 420 in all, and nobody on any of them. Each stands for 100 customers a month. Gurman rides past them. The dashboard along the top says 0 of 42,000."><h3 class="line"><span class="up">Ather needs</span> <span class="num">42,000</span> <span class="dn">more customers a month.</span></h3><p class="why"><span>By September 2027 it can build 95,000 scooters a month.</span> <span>Today it has buyers for about 53,000.</span></p><p class="note"><span class="sr">My rough sizing, not a forecast.</span> Independent work, not official Ather work.</p><a class="go" href="report.html#s15">See the maths</a></article>
-<article class="beat" data-b="k28" data-of data-told="A new store in a small town, its shutter still down. The sign on its roof says: Opening soon. A queue already stands at the door, and the orange customer at the front of it waves. Gurman has stopped beside them on his scooter. The dashboard along the top has filled up to 28,400 of 42,000."><h3 class="line"><span class="num">28,400</span> <span class="who">of them live in small towns.</span></h3><div class="plan"><p class="up">Solution 1 of 3<span class="sr">:</span></p> <p class="dn">Sell before the store opens.</p> <p class="why"><b>Why:</b> a new store takes up to a year to make money. This way it opens with buyers waiting.</p></div><p class="note inbar">My rough sizing, not a forecast.</p><a class="go" href="report.html#s26">See the plan</a></article>
-<article class="beat" data-b="k5" data-of data-told="Two piles of coins by the road. On the higher one stands a new petrol scooter: ₹4,566 a month, loan and petrol. On the lower one stands Ather’s next scooter: ₹3,591 a month, loan and charging. A price tag hangs on both. The orange customer hops from the first to the second. Gurman has stopped beside them on his scooter. The dashboard along the top has filled up to 33,700 of 42,000."><h3 class="line"><span class="num">5,300</span> <span class="who">more find electric too costly.</span></h3><div class="plan"><p class="up">Solution 2 of 3<span class="sr">:</span></p> <p class="dn">Exchange the old scooter, pay by the month.</p> <p class="why"><b>Why:</b> Ather’s next scooter costs ₹24,000 more than a new petrol one, but ₹975 less a month.</p></div><p class="note inbar">My rough sizing, not a forecast.</p><a class="go" href="report.html#s33">See the plan</a></article>
-<article class="beat" data-b="k8" data-of data-told="A delivery rider in grey on a blue work bike, with a big blue box behind the seat. On the box it says: New brand. Gurman rides beside. The dashboard along the top is full: 42,000 of 42,000."><h3 class="line"><span class="num">8,300</span> <span class="who">more are delivery riders.</span></h3><div class="plan"><p class="up">Solution 3 of 3<span class="sr">:</span></p> <p class="dn">Build them a work bike, under a new brand.</p> <p class="why"><b>Why:</b> no Ather is built for delivery work, and <span class="nb">worn-out</span> work bikes would hurt Ather’s name.</p></div><p class="note inbar">My rough sizing, not a forecast.</p><a class="go" href="report.html#s39">See the plan</a></article>
-<article class="beat" data-b="ksum" data-told="All 420 small scooters again, now with a rider on every one, sorted into three blocks as big as their share: 284 for small-town buyers, 53 for petrol scooter riders, 83 blue and grey work bikes for delivery riders. The orange customer rides among them, and Gurman waits beside them on his scooter."><h3 class="line">Where the 42,000 come from.</h3><p class="why">I talked to store staff and studied what worked outside India.</p><div class="blks"><button class="blk" data-toy><span>28,400</span> Small-town buyers</button> <button class="blk" data-toy><span>5,300</span> Petrol scooter riders</button> <button class="blk" data-toy><span>8,300</span> Delivery riders</button></div><p class="sr said" id="ath-say" role="status"></p><p class="note"><span class="one">My rough sizing, not a forecast.</span> Independent work, not official Ather work.</p><a class="go" href="report.html#sum">See the report</a></article>
+<article class="beat" data-b="krep" data-told="A board by the road with the Ather wordmark on it: How can Ather find more customers? I wrote a report. I can do this for your company too. The report stands there, thick as a book, and Gurman has stopped beside it on his scooter."><h3 class="line">How can <span class="mk">Ather</span> find more customers? <span class="own">I wrote a report.</span></h3><p class="too">I can do this for your company too.</p><a class="go" href="report.html">See the report</a></article>
+<article class="beat" data-b="k42" data-of data-told="Row behind row of small new scooters, 420 in all, and nobody on any of them. Gurman rides past them. The dashboard along the top says 0 of 42,000."><h3 class="line"><span class="up">Ather needs</span> <span class="num">42,000</span> <span class="dn">more customers a month.</span></h3><p class="why"><span>By September 2027 it can build 95,000 scooters a month.</span> <span>Today it has buyers for about 53,000.</span></p><p class="note"><span class="sr">My own estimates.</span> Independent work, not official Ather work.</p><a class="go" href="report.html#s15">See the maths</a></article>
+<article class="beat" data-b="k28" data-of data-told="A new store in a small town, its shutter still down. The sign on its roof says: Opening soon. Beside it a board with a new scooter on it says: Book now. People queue there with their phones in their hands, and the orange customer at the front says: Booked! Gurman has stopped beside them on his scooter. The dashboard along the top has filled up to 28,400 of 42,000."><h3 class="line"><span class="num">28,400</span> <span class="who">of them live in small towns.</span></h3><div class="plan"><p class="up">Solution 1 of 3<span class="sr">:</span></p> <p class="dn">Take bookings before the store opens.</p> <p class="why"><b>Why:</b> a new store takes up to a year to make money. This way it opens with buyers waiting.</p></div><p class="note inbar">My own estimates.</p><a class="go" href="report.html#s26">See the plan</a></article>
+<article class="beat" data-b="k5" data-of data-told="Two piles of coins by the road, each with a scooter on top and a paper band round it. The higher one says: New petrol scooter. It costs ₹4,566 a month, loan and petrol. The lower one says: New Ather. It costs ₹3,591 a month, loan and charging. A price tag hangs on both scooters, and the orange customer hops from the first to the second. Gurman has stopped beside them on his scooter. The dashboard along the top has filled up to 33,700 of 42,000."><h3 class="line"><span class="num">5,300</span> <span class="who">more find electric too costly.</span></h3><div class="plan"><p class="up">Solution 2 of 3<span class="sr">:</span></p> <p class="dn">Take their old scooter as part of the price.</p> <p class="why"><b>Why:</b> Ather’s next scooter costs ₹24,000 more than a new petrol one, but ₹975 less a month.</p></div><p class="note inbar">My own estimates.</p><a class="go" href="report.html#s33">See the plan</a></article>
+<article class="beat" data-b="k8" data-of data-told="A delivery rider in grey on a blue work bike, with a big blue box behind the seat. On the box it says: New brand. Gurman rides beside. The dashboard along the top is full: 42,000 of 42,000."><h3 class="line"><span class="num">8,300</span> <span class="who">more are delivery riders.</span></h3><div class="plan"><p class="up">Solution 3 of 3<span class="sr">:</span></p> <p class="dn">Build them a work bike, under a new brand.</p> <p class="why"><b>Why:</b> no Ather is built for delivery work, and <span class="nb">worn-out</span> work bikes would hurt Ather’s name.</p></div><p class="note inbar">My own estimates.</p><a class="go" href="report.html#s39">See the plan</a></article>
+<article class="beat" data-b="ksum" data-told="All 420 small scooters again, now with a rider on every one, sorted into three blocks as big as their share: 284 for small-town buyers, 53 for petrol scooter riders, 83 blue and grey work bikes for delivery riders. The orange customer rides among them, and Gurman waits beside them on his scooter."><h3 class="line">Where the 42,000 come from.</h3><p class="why">I talked to store staff and studied what worked outside India.</p><div class="blks"><button class="blk" data-toy><span>28,400</span> Small-town buyers</button> <button class="blk" data-toy><span>5,300</span> Petrol scooter riders</button> <button class="blk" data-toy><span>8,300</span> Delivery riders</button></div><p class="sr said" id="ath-say" role="status"></p><p class="note"><span class="one">My own estimates.</span> <span class="one">Independent work, not official Ather work.</span></p><a class="go" href="report.html#sum">See the report</a></article>
 </section>
 
 <section id="wins"><h2 class="ch">Wins</h2>
-<article class="beat" data-b="k21" data-told="A dark hall, and 2,100 small lights held up in it." data-mark="In front of the closed curtain hangs the emblem of the event: a stopwatch that says Reliance T.U.P XII."><h3 class="line"><span class="num">2,100</span> submissions went in.</h3><p class="note">Reliance The Ultimate Pitch XII, 2026.</p><a class="go" href="#wins" data-go="third">See the result</a></article>
+<article class="beat" data-b="k21" data-told="A dark hall, and 2,100 small lights held up in it." data-mark="In front of the closed curtain hangs the emblem of the event: a stopwatch that says Reliance T.U.P XII."><h3 class="line"><span class="num">2,100</span> submissions went in.</h3><p class="note">The Ultimate Pitch 2026, Reliance’s yearly pitch contest for India’s business schools.</p><a class="go" href="#wins" data-go="third">See the result</a></article>
 <article class="beat" data-b="third" data-mark="Beside the word 3rd hangs the emblem of the event." data-told="A drawing of Gurman at a lectern, one hand open. On the big screen above him, real photos take turns: the team of four on the event's stage with a big cheque that says Special mention by the jury, Gurman at the lectern there with both arms out, and the four with the cheque again on a red carpet. The orange customer looks on."><h3 class="line"><span class="num">3rd</span> of 2,100, for AnnaLedger, a kitchen food-waste meter.</h3><p class="note">Team of 4. I led strategy. ₹1.5L in prizes, Special Mention by the Jury.</p><button class="cue" data-wins="flash">Take a photo</button><a class="go" href="https://lnkd.in/p/ghcx9jEZ" target="_blank" rel="noopener">See the post</a></article>
-<article class="beat" data-b="won" data-told="The team photo: Gurman and his team side by side, the one in the middle holding the award. It hangs in a gold frame of light bulbs. The orange customer claps."><h3 class="line"><span class="num">Winner</span> of the Product Growth One Day Challenge.</h3><p class="note">Masters’ Union, December 2026.</p><button class="cue" data-wins="confetti">Throw confetti</button><a class="go" href="https://www.linkedin.com/in/gurman-d-singh/" target="_blank" rel="noopener">My LinkedIn</a></article>
+<article class="beat" data-b="won" data-told="The team photo: Gurman and his team side by side, the one in the middle holding the award. It hangs in a gold frame of light bulbs. The orange customer claps."><h3 class="line"><span class="num">Winner</span> of the Product Growth One Day Challenge.</h3><p class="note">One day to solve a real company’s growth problem. <span>At Masters’ Union, where I study.</span></p><button class="cue" data-wins="confetti">Throw confetti</button><a class="go" href="https://www.linkedin.com/in/gurman-d-singh/" target="_blank" rel="noopener">My LinkedIn</a></article>
 <article class="beat" data-b="wonme" data-told="Gurman's real photo. He holds the award: masters' union university, One Day Challenge, Winner. Beside him hangs a lit sign that says Chrysalis. The orange customer claps." data-mark="On the sign is the company's logo, a butterfly with coloured wings."><h3 class="line">We won it with a board pitch for Chrysalis.</h3><button class="cue" data-wins="confetti" aria-label="Throw confetti">Confetti</button><a class="go" href="cv/Gurman-Singh-CV.pdf" target="_blank" rel="noopener">Get my CV</a></article>
 </section>
 
 <section id="ai-builds"><h2 class="ch">AI builds</h2>
-<article class="beat" data-b="b1" data-told="a comic page. Gurman tells his story into a microphone, and his speech bubble is a picture of him that keeps changing: a hero, a detective, a blueprint, a computer game, a painted truck. It is the same face each time."><h3 class="line">I built comicworld.me. Tell&nbsp;it&nbsp;a&nbsp;story, AI&nbsp;draws&nbsp;it.</h3><p class="note">14 art styles. The same face in every panel. These samples were drawn for this page.</p><a class="go" href="https://comicworld.me" target="_blank" rel="noopener" data-big>Make a comic</a></article>
+<article class="beat" data-b="b1" data-told="a comic page. Gurman tells his story into a microphone, and his speech bubble is a picture of him that keeps changing: a hero, a detective, a blueprint, a computer game, a painted truck. It is the same face each time."><h3 class="line">I built comicworld.me. Tell&nbsp;it&nbsp;a&nbsp;story, AI&nbsp;draws&nbsp;it.</h3><p class="note">14 art styles. The same face in every panel. These pictures are not from the app.</p><a class="go" href="https://comicworld.me" target="_blank" rel="noopener" data-big>Make a comic</a></article>
 <article class="beat" data-b="b2" data-told="Gurman holds a stopwatch behind a board with the numbers 1 to 9, out of order. Press them from 1 to 9. If nobody does, a hand shows how."><h3 class="line">I built a gym for the mind. <span class="try">Tap 1 to 9, fast.</span></h3><p class="note">Drills for attention and memory, made with AI.</p><p class="sr" id="bd-say" role="status"></p><a class="go" href="https://mind-gym-cognitive-fitness.ai.studio" target="_blank" rel="noopener" data-big>Try Mind Gym</a></article>
 <article class="beat" data-b="b3" data-told="a big black telephone rings, and an orange customer picks it up. In its middle sits a yellow key that says CALL."><h3 class="line">I built an AI agent. It can phone you about my work.</h3><p class="note">Made on Bolna.</p><a class="go" href="https://gurman-singh-portfolio.ai.studio/#voice-agent" target="_blank" rel="noopener" data-sheet="m-call" aria-haspopup="dialog" data-big>Call my agent</a></article>
 <article class="beat" data-b="b4" data-told="an orange customer runs up to a desk with an empty chair behind it, and hands in a loan form. The clock on the wall goes round once, a stamp on a spring comes down, and the form flies back to him with a tick on it. He jumps for joy."><h3 class="line">A loan desk that answers in about 15 seconds.</h3><p class="note">An automation, tested on dummy applications.</p><a class="go" href="https://youtu.be/8JjuhnsN41U" target="_blank" rel="noopener" data-big>Watch it work</a></article>
@@ -639,12 +664,12 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 <article class="beat" data-b="end" data-told="Gurman leans out of the middle of round paper rings and waves. Eleven things he has done float round him and take turns telling about themselves. Under him it says, in handwriting: That's all folks! A strip of paper runs past with the names of the companies he worked for.">
 <h3 class="line">Gurman <span>Singh</span></h3>
 <p class="job">AI growth marketer</p>
-<p class="note" id="tally">Let’s find your next customer.</p>
+<p class="note">Let’s find your next customer.</p>
 <ul class="his">
 <li><a href="#chapter2">₹46.5L ARR at Chapter2, no outside money.</a></li>
 <li><a href="#chapter2">3x the videos, each for 60% less.</a></li>
 <li><a href="#chapter2">2x qualified pipeline, from AI outreach.</a></li>
-<li><a href="#chapter2">822% more followers in 6 months.</a></li>
+<li><a href="#chapter2">822% more followers, from about 2k to 18k.</a></li>
 <li><a href="#ather">My own 62 slides on Ather’s next customers.</a></li>
 <li><a href="#wins">3rd of 2,100, Reliance The Ultimate Pitch.</a></li>
 <li><a href="#wins">Winner, One Day Challenge, Masters’ Union.</a></li>
@@ -700,7 +725,7 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 </div>
 
 <nav id="dock" aria-label="Chapters, this picture's own link, and booking a call">
-  <button id="chap" aria-haspopup="dialog"><svg class="ring" aria-hidden="true"><rect width="100%" height="100%" pathLength="1"/></svg><span class="bars" aria-hidden="true"></span><span class="sr">Chapters. Now: </span><span id="chname">Start</span><span id="cnt" hidden><span class="sr">. </span><b>0</b><span class="sr"> customers found</span></span></button>
+  <button id="chap" aria-haspopup="dialog"><svg class="ring" aria-hidden="true"><rect width="100%" height="100%" pathLength="1"/></svg><span class="bars" aria-hidden="true"></span><span class="mn">Menu</span><span class="sr">. Chapters. Now: </span><span id="chname">Start</span><span class="sr">. </span><span id="cnt" hidden><b>0</b><span class="sr"> customers found</span></span></button>
   <a id="go" href="#contact" hidden></a>
   <a id="book" href="https://calendar.app.google/vGSEkmwfcgGWtxW98" target="_blank" rel="noopener">Book a call</a>
 </nav>
@@ -708,17 +733,17 @@ html:not(.js) .gm-show,html:not(.js) .gm-score,html:not(.js) .gm-keys,html:not(.
 
 <script src="people.js?v=291955ea" onerror="lost=1"></script>
 <script src="hero.js?v=10b038a5" onerror="lost=1"></script>
-<script src="gurman.js?v=5e750f1b" onerror="lost=1"></script>
+<script src="gurman.js?v=b64e3c96" onerror="lost=1"></script>
 <script src="scene.js?v=8b8a56ff" onerror="lost=1"></script>
-<script src="kit.js?v=0273d60d" fetchpriority="low" onerror="lost=1"></script>
-<script src="logos.js?v=ae0afda9" fetchpriority="low" onerror="lost=1"></script>
-<script src="w-chapter2.js?v=23f4a601" fetchpriority="low" onerror="lost=1"></script>
-<script src="w-ather.js?v=e20d87c4" fetchpriority="low" onerror="lost=1"></script>
+<script src="kit.js?v=3df0eb72" fetchpriority="low" onerror="lost=1"></script>
+<script src="logos.js?v=90759e28" fetchpriority="low" onerror="lost=1"></script>
+<script src="w-chapter2.js?v=d8512090" fetchpriority="low" onerror="lost=1"></script>
+<script src="w-ather.js?v=cd86106f" fetchpriority="low" onerror="lost=1"></script>
 <script src="w-wins.js?v=0c7f7110" fetchpriority="low" onerror="lost=1"></script>
-<script src="w-builds.js?v=2dcbb3ac" fetchpriority="low" onerror="lost=1"></script>
+<script src="w-builds.js?v=c77c4172" fetchpriority="low" onerror="lost=1"></script>
 <script src="w-game.js?v=de38b6c3" fetchpriority="low" onerror="lost=1"></script>
-<script src="w-end.js?v=687bed7d" fetchpriority="low" onerror="lost=1"></script>
-<script src="journey.js?v=31213384" fetchpriority="low" onerror="lost=1"></script>
+<script src="w-end.js?v=de9b6b6f" fetchpriority="low" onerror="lost=1"></script>
+<script src="journey.js?v=c15d0bc9" fetchpriority="low" onerror="lost=1"></script>
 <script src="call.js?v=c396891e" fetchpriority="low"></script>
 <script>
 (function(){var again=false;try{again=!sessionStorage.getItem('again');if(lost)sessionStorage.setItem('again','1');else sessionStorage.removeItem('again')}catch(e){}
